@@ -235,9 +235,9 @@
         <nav class="nav" aria-label="Основная навигация">
             <a href="{{ $homeUrl }}" @class(['active' => $resolvedActiveNav === 'home'])>Решение задания</a>
             <a href="{{ $snapshotsUrl }}" @class(['active' => $resolvedActiveNav === 'snapshots'])>Снимки обменников</a>
+            <a href="{{ $sessionsUrl }}" @class(['active' => $resolvedActiveNav === 'sessions'])>Переписка с ИИ</a>
             <a href="{{ $repositoriesUrl }}" @class(['active' => $resolvedActiveNav === 'repositories'])>Репозитории</a>
             <a href="{{ $issuesUrl }}" @class(['active' => $resolvedActiveNav === 'issues'])>Выявленные проблемы</a>
-            <a href="{{ $sessionsUrl }}" @class(['active' => $resolvedActiveNav === 'sessions'])>Переписка с ИИ</a>
         </nav>
     </div>
 </header>
