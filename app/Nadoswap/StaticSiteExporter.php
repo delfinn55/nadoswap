@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Nadoswap;
 
 use App\Http\Controllers\ExchangerSnapshotController;
+use App\Http\Controllers\ResearchSessionController;
 use Illuminate\Support\Facades\File;
 use InvalidArgumentException;
 
@@ -44,6 +45,26 @@ class StaticSiteExporter
         ])->render();
         $totalBytes += $this->writeFile($resolvedOutputDir.'/index.html', $homeHtml);
         $pages[] = 'index.html';
+
+        $research = app(ResearchSessionController::class);
+        $sessions = $research->sessions();
+        $pages[] = 'sessions/index.html';
+        $totalBytes += $this->writeFile($resolvedOutputDir.'/sessions/index.html', view('sessions.index', [
+            'activeNav' => 'sessions',
+            'sessions' => $sessions,
+            'navUrls' => $this->navUrls(depth: 1),
+        ])->render());
+
+        foreach ($sessions as $key => $entry) {
+            $page = "sessions/{$key}/index.html";
+            $pages[] = $page;
+            $totalBytes += $this->writeFile($resolvedOutputDir.'/'.$page, view('sessions.show', [
+                'activeNav' => 'sessions',
+                'entry' => $entry,
+                'messages' => $research->messages($key),
+                'navUrls' => $this->navUrls(depth: 2),
+            ])->render());
+        }
 
         $mmaHtml = view('multi-model-analysis', [
             'isStaticExport' => true,
@@ -102,6 +123,7 @@ class StaticSiteExporter
      *     home: string,
      *     snapshots: string,
      *     multi_model_analysis: string,
+     *     sessions: string,
      *     issues: string
      * }
      */
@@ -115,6 +137,7 @@ class StaticSiteExporter
             'home' => $rootPrefix,
             'snapshots' => $rootPrefix.'snapshots/',
             'multi_model_analysis' => $rootPrefix.'multi-model-analysis/',
+            'sessions' => $rootPrefix.'sessions/',
             'issues' => $rootPrefix.'issues/',
         ];
     }

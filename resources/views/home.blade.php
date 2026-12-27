@@ -78,6 +78,21 @@
     .demo label{display:block;line-height:1.4}
     #policy{width:100%;margin:10px 0 18px}
     .demo output{display:block;color:var(--green);font-weight:650}
+    #journal{scroll-margin-top:90px;margin:44px 0}
+    .all-sessions{background:var(--green);padding:10px 16px;color:white;border-radius:9px;text-decoration:none}
+    .all-sessions:hover{color:white;background:#044337}
+    .stages{list-style:none;padding:0;counter-reset:stage;border:1px solid var(--line);background:var(--surface);border-radius:16px}
+    .stages li{position:relative;padding:22px 22px 22px clamp(50px,7vw,78px);counter-increment:stage;min-width:0}
+    .stages li+li{border-top:1px solid var(--line)}
+    .stages li:before{content:counter(stage,decimal-leading-zero);position:absolute;left:clamp(10px,2vw,24px);top:21px;background:var(--sage);color:var(--green);width:32px;line-height:32px;border-radius:50%;text-align:center;font-size:14px;font-weight:650}
+    .stages h3{font:650 19px/1.4 var(--font-sans);overflow-wrap:anywhere}
+    .stages p{color:#415852;margin:6px 0 12px;max-width:90ch;font-size:15px;overflow-wrap:anywhere}
+    .dialog-links,.evidence{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
+    .dialog-links a{border:1px solid var(--border-strong);padding:5px 10px;border-radius:7px;text-decoration:none}
+    .dialog-links a:hover{background:var(--sage)}
+    .evidence{margin:8px 0 12px;background:var(--surface-alt);border-radius:8px;padding:10px 12px;column-gap:16px}
+    .evidence code{min-width:0}
+    .evidence b{margin-left:auto}
     .proof{border-top:1px solid var(--line);margin-top:16px}
     .proof details{border-bottom:1px solid var(--line)}
     .proof summary{overflow-wrap:anywhere}
@@ -226,8 +241,10 @@
         </div>
     </section>
 
+    @include('solution-steps')
+
     <section id="code" style="scroll-margin-top:90px">
-        <div class="section-head"><h2>Код и проверка</h2><a href="#journal">Переписка с ИИ ↓</a></div>
+        <div class="section-head"><h2>Код и проверка</h2></div>
         <p>На реконструкции старой логики тест упал на четырёх карточках. После исправления все семь тестов прошли. Расхождений в этом направлении осталось 0 из 74. Другие 70 карточек не изменились.</p>
         <p class="note">Самостоятельный пример на Laravel. Для запуска из корня проекта используйте <code>vendor/bin/phpunit tests/Unit/AmlRefundTest.php</code>.</p>
         <details>
@@ -243,10 +260,6 @@ vendor/bin/phpunit tests/Unit/AmlRefundTest.php</pre>
                     <pre>{{ file_get_contents(base_path($file)) }}</pre>
                 </details>
             @endforeach
-            <details id="journal">
-                <summary>Переписка с ИИ и проверка источников</summary>
-                @include('aml-journal')
-            </details>
         </div>
     </section>
 @endsection
