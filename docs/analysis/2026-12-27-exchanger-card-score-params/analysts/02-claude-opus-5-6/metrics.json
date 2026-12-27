@@ -1,0 +1,120 @@
+{
+  "basis": "Ручной расчёт автора по D09. analysis.py автором не запускался; значения подлежат сверке с его выводом.",
+  "coverage": {
+    "snapshots": 9,
+    "exchangers": 74,
+    "records": 666,
+    "score_changes": 71,
+    "score_change_slugs": 32,
+    "diff_rows_present": 55,
+    "diff_rows_declared_in_header": 80,
+    "dom_cards": 74,
+    "catalog_rows_with_trust_score": 41,
+    "catalog_rows_with_refund": 19
+  },
+  "formula": {
+    "latest_match": 74,
+    "latest_total": 74,
+    "all_snapshots_match": 666,
+    "all_snapshots_total": 666,
+    "mismatches": 0,
+    "condition": "секция различий полна для полей формулы",
+    "max_with_observed_weights": 81
+  },
+  "score_changes": {
+    "numeric_pairs": 58,
+    "numeric_pairs_match": 58,
+    "old_null": 13,
+    "without_cause": 11,
+    "methodology_version": "v1.3"
+  },
+  "tiers": {
+    "high": 35,
+    "moderate": 38,
+    "risk": 1,
+    "max_85_plus": 0
+  },
+  "subcounters": {
+    "refund": {
+      "match": 74,
+      "total": 74
+    },
+    "kyc_aml": {
+      "match": 74,
+      "total": 74
+    },
+    "reviews": {
+      "match": 74,
+      "total": 74,
+      "match_without_untracked_rule": 72
+    },
+    "service": {
+      "match": 74,
+      "total": 74
+    }
+  },
+  "ui": {
+    "header_color": {
+      "match": 74,
+      "total": 74
+    },
+    "verdict": {
+      "match": 74,
+      "total": 74
+    },
+    "policy_chips": {
+      "match": 74,
+      "total": 74
+    },
+    "refund_label": {
+      "match": 74,
+      "total": 74
+    },
+    "aml_label": {
+      "match": 74,
+      "total": 74
+    },
+    "kyc_label": {
+      "match": 73,
+      "total": 74,
+      "exception": "atm24pro"
+    },
+    "catalog_trust_row": {
+      "match": 41,
+      "total": 41
+    },
+    "catalog_refund_row": {
+      "match": 19,
+      "total": 19
+    },
+    "faq_trust_template": {
+      "match": 73,
+      "total": 74,
+      "exception": "alfabitorg",
+      "origin": "сводка D09"
+    }
+  },
+  "aml_check_codes": {
+    "refund_no_docs": 17,
+    "refund_after_docs": 22,
+    "service_decides": 20,
+    "no_refund": 12,
+    "not_described": 3
+  },
+  "conflicts": {
+    "scenario_e_mismatch": 19,
+    "promised_but_E_discretion": 13,
+    "E_firm_but_service_decides": 6,
+    "chip_no_docs_without_bonus": 4,
+    "bonus_without_chip_no_docs": 1,
+    "chip_no_refund_with_E_firm": 8,
+    "kyc_label_vs_mode_or_flag": 3,
+    "shown_reviews_differ_from_signal_field": 71,
+    "shown_100_plus_but_signal_false": 9,
+    "zero_of_six_but_not_described": 2
+  },
+  "catalog_availability_latest": {
+    "available": 50,
+    "unavailable": 24
+  }
+}

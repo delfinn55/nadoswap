@@ -1,0 +1,44 @@
+{
+  "cli": "agy",
+  "path": "/usr/local/bin/agy",
+  "model": "gemini-4-neon-high",
+  "effort": "high",
+  "version": "1.6.4",
+  "role": "analyst-01",
+  "operation": "analyst-01-4c44f318773d-0",
+  "snapshot": "835c6ad3d511d63c2e97a1f6e8515a2c912f8a38f0fccf59f6d5710d5094c0f4",
+  "prompt_bytes": 180677,
+  "started": 1798392897.9340181,
+  "effort_confirmed": null,
+  "model_confirmed": "gemini-4-neon-high",
+  "commands": [
+    "/usr/local/bin/agy --no-server --disable-slash-commands --sandbox --agent analyst --settings {\"permissions\": {\"deny\": [\"command(*)\", \"read_file(*)\", \"write_file(*)\", \"read_url(*)\", \"execute_url(*)\", \"mcp(*)\"]}} --input-format stream-json --output-format stream-json --model gemini-4-neon-high --effort high -p ",
+    "analysis.py < documents.json (sandbox)"
+  ],
+  "exit": 0,
+  "elapsed": 546.04,
+  "usage": {
+    "input_tokens": 70416,
+    "output_tokens": 90650
+  },
+  "estimate_usd": null,
+  "tools": [],
+  "status": "validated",
+  "files": {
+    "metrics.json": "937119f5706ce4080cfafbf05b23ca3a8a0bcb675f98c8f4033b9d7b2a4bc707",
+    "sources.json": "4676918b765fe660888479f779b662b381843a66b3ba777d4f94415eb624282a",
+    "analysis.py": "28aa8ee9a4c4012643388a8210874cdc131e178f2ad072095f5e4b4b270234a3",
+    "report.md": "f1855c9225ed3e21b4e1e8b52073475721da9ef3955502e44e7c351ec7357001",
+    "findings.json": "64a4a99c25db1966d39b60d3bc7e87c037770ad88655a109a66adbef0e3030ee",
+    "answers.json": "602643a4daf9dda64306aa42d617ead0932fc762d98e20568aad48163c82212d",
+    "claims.json": "e367647d535bc3a2b451eecf63c7de969c03e179ee81a11a85f89cf5d153cf69"
+  },
+  "total": {
+    "attempts": 1,
+    "unknown": 0,
+    "elapsed": 546.04,
+    "input_tokens": 70416,
+    "output_tokens": 90650,
+    "estimate_usd": null
+  }
+}

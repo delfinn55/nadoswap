@@ -1,0 +1,1267 @@
+{
+  "schema": {
+    "p": "profile.json",
+    "p.ri": "profile.json.refund_info",
+    "p.sc.X": "profile.json.refund_info.scenarios.X.status",
+    "p.ac": "profile.json.refund_info.aml_check",
+    "p.ki": "profile.json.kyc_info",
+    "c": "trust-signals.json.canonical_signals",
+    "s": "trust-signals.json.computed_signals",
+    "catalog": "catalog/exchangers.json, в D09 отдельные дублирующие значения представлены через p.*",
+    "dom": "извлечённый SSR профиля",
+    "cat": "извлечённый SSR каталога",
+    "status_note": "Нулевой самостоятельный вес означает достаточность модели без дополнительного слагаемого на наблюдаемой области."
+  },
+  "score_model": {
+    "question_id": "Q01",
+    "claims": [
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C07"
+    ],
+    "status": "INFERENCE",
+    "evidence": [
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S08",
+      "S09",
+      "S11",
+      "S13"
+    ],
+    "base": 50,
+    "unit": "целые баллы 0–100",
+    "parameters": [
+      {
+        "fields": [
+          "c.aml_outcome",
+          "p.ri.aml_outcome"
+        ],
+        "weights": {
+          "manual_review": 4,
+          "freeze": -14,
+          "unreported_assumed": 0,
+          "refund": null
+        },
+        "other_use": "каталожная AML-подпись и вычисленные AML-сигналы",
+        "evidence": [
+          "S04",
+          "S05",
+          "S03"
+        ]
+      },
+      {
+        "fields": [
+          "c.aml_recover_path",
+          "p.ri.aml_recover_path"
+        ],
+        "weights": {
+          "described": 8,
+          "unclear": 0,
+          "denied": 0
+        },
+        "qualification": "denied неразделим с fee_max_pct=15%, ноль является допустимым выбором",
+        "evidence": [
+          "S04",
+          "S05",
+          "S18"
+        ]
+      },
+      {
+        "fields": [
+          "c.kyc_mode",
+          "p.ki.mode"
+        ],
+        "weights": {
+          "optional": 2,
+          "depends_on_amount": 2,
+          "required": -2,
+          "unreported_assumed": 0
+        },
+        "other_use": "KYC-подпись, kyc_not_required",
+        "evidence": [
+          "S04",
+          "S06",
+          "S65"
+        ]
+      },
+      {
+        "fields": [
+          "c.kyc_refund_aml_no_kyc",
+          "p.ki.refund_aml_no_kyc"
+        ],
+        "weights": {
+          "true": 4,
+          "false": 0,
+          "null": 0
+        },
+        "evidence": [
+          "S04",
+          "S09",
+          "S13"
+        ]
+      },
+      {
+        "fields": [
+          "p.sc.A",
+          "p.sc.B",
+          "p.sc.C",
+          "p.sc.D",
+          "p.sc.E",
+          "p.sc.F"
+        ],
+        "firm_weights": {
+          "A": 1,
+          "B": 2,
+          "C": 3,
+          "D": null,
+          "E": 4,
+          "F": 3
+        },
+        "other_weights": {
+          "discretion": 0,
+          "not_covered": 0,
+          "refusal": null
+        },
+        "other_use": "числитель возвратов, подробности условий",
+        "evidence": [
+          "S08",
+          "S09",
+          "S03"
+        ]
+      },
+      {
+        "fields": [
+          "c.open_disputes_count",
+          "p.open_disputes"
+        ],
+        "weights": {
+          "0": 0,
+          "1": -6,
+          "2": -10,
+          "3_or_more": null
+        },
+        "other_use": "споры, оперативные предупреждения, счётчик отзывов",
+        "evidence": [
+          "S11",
+          "S12",
+          "S13"
+        ]
+      }
+    ],
+    "output_fields": [
+      "p.trust_score",
+      "c.trust_score",
+      "catalog.trust_score"
+    ],
+    "tier": {
+      "fields": [
+        "p.trust_tier",
+        "catalog.trust_tier"
+      ],
+      "observed": {
+        "risk": [
+          32,
+          32
+        ],
+        "moderate": [
+          38,
+          69
+        ],
+        "high": [
+          70,
+          81
+        ]
+      },
+      "thresholds": [
+        35,
+        70,
+        85
+      ],
+      "highest_server_key": null,
+      "evidence": [
+        "S03",
+        "S21",
+        "S22"
+      ]
+    },
+    "fallback": {
+      "status": "UNKNOWN",
+      "secondary_report": "Math.round(E.score/E.total*100) при нечисловом trust_score",
+      "zero_verdict_reported": "Недостаточно данных",
+      "denominator": null,
+      "evidence": [
+        "S21",
+        "S25",
+        "S26"
+      ]
+    }
+  },
+  "parameter_registry": [
+    {
+      "question_id": "Q01",
+      "claim": "C07",
+      "fields": [
+        "p.ri.fee_max_pct",
+        "p.ac.refund_fee_max_pct",
+        "p.ac.aml_refund_fee_pct",
+        "p.ac.aml_refund_fee_cap"
+      ],
+      "score": "отдельный коэффициент не требуется",
+      "ui": "строка удержания, проценты и предел суммы",
+      "qualification": "p.ri.fee_max_pct=15% связан с denied",
+      "observed_general_fee_pct": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        12,
+        15,
+        20,
+        30,
+        90
+      ],
+      "status": "INFERENCE",
+      "evidence": [
+        "S03",
+        "S18",
+        "S54"
+      ]
+    },
+    {
+      "question_id": "Q01",
+      "claim": "C07",
+      "fields": [
+        "c.kyc_required_always",
+        "p.ki.required_always",
+        "c.kyc_freeze_on_refusal",
+        "p.ki.freeze_on_refusal",
+        "c.kyc_regulator_on_refusal",
+        "p.ki.regulator_on_refusal"
+      ],
+      "score": "нет необходимого отдельного веса",
+      "ui": "условия KYC, подпись каталога и вычисленные флаги",
+      "status": "INFERENCE",
+      "evidence": [
+        "S03",
+        "S65",
+        "S39"
+      ]
+    },
+    {
+      "question_id": "Q01",
+      "claim": "C07",
+      "fields": [
+        "c.kyc_refund_standard_no_kyc",
+        "p.ki.refund_standard_no_kyc"
+      ],
+      "score": "false/null совместимы с 0, true неизвестен",
+      "ui": "наблюдаемая связь false с «Возврат только после KYC»",
+      "status": "INFERENCE",
+      "evidence": [
+        "S03",
+        "S69"
+      ]
+    },
+    {
+      "question_id": "Q01",
+      "claim": "C07",
+      "fields": [
+        "p.ri.aml_gated",
+        "p.ri.explicit_refusal",
+        "p.ki.no_kyc"
+      ],
+      "score": "независимый вклад не установлен",
+      "ui": "no_kyc участвует в проверке наличия KYC, остальные не имеют установленной активной ветви M",
+      "status": "UNKNOWN",
+      "evidence": [
+        "S03",
+        "S27",
+        "S37"
+      ]
+    },
+    {
+      "question_id": "Q01",
+      "claim": "C07",
+      "fields": [
+        "c.license_status",
+        "p.has_license",
+        "c.on_bestchange",
+        "c.on_trustpilot",
+        "c.office_address_present",
+        "c.legal_address"
+      ],
+      "score": "не требуется",
+      "ui": "лицензия в каталоге, вычисленные признаки источников и юридических сведений",
+      "status": "INFERENCE",
+      "evidence": [
+        "S03",
+        "S13",
+        "S46"
+      ]
+    },
+    {
+      "question_id": "Q01",
+      "claim": "C07",
+      "fields": [
+        "c.negative_reviews_last_7d",
+        "c.negative_reviews_last_14d",
+        "c.negative_reviews_last_30d",
+        "c.total_reviews_count",
+        "c.total_reviews_last_30d"
+      ],
+      "score": "не требуется",
+      "ui": "7d, 30d и total_reviews_count согласуются с вычисленными сигналами отзывов; 14d и total_reviews_last_30d не входят в найденную формулу счётчика",
+      "status": "INFERENCE",
+      "evidence": [
+        "S03",
+        "S13",
+        "S31"
+      ]
+    },
+    {
+      "question_id": "Q01",
+      "claim": "C07",
+      "fields": [
+        "c.delay_complaints_last_30d",
+        "c.support_silence_complaints_last_30d"
+      ],
+      "score": "не требуется",
+      "ui": "возможные исходные поля no_delay_complaints и no_support_silence",
+      "status": "INFERENCE",
+      "evidence": [
+        "S03",
+        "S29",
+        "S30"
+      ]
+    },
+    {
+      "question_id": "Q01",
+      "claim": "C07",
+      "fields": [
+        "c.eta_p50_minutes",
+        "c.eta_p90_minutes",
+        "c.avg_execution_minutes"
+      ],
+      "score": "не требуется",
+      "ui": "execution_under_30min согласуется с p50, среднее даёт контрпример catchange",
+      "status": "INFERENCE",
+      "evidence": [
+        "S13",
+        "S20"
+      ]
+    },
+    {
+      "question_id": "Q01",
+      "claim": "C07",
+      "fields": [
+        "c.resolved_issues_count",
+        "c.unresolved_issues_count",
+        "c.user_satisfaction_rate"
+      ],
+      "score": "неидентифицируемо при постоянных либо отсутствующих значениях",
+      "ui": "прямой вывод не установлен",
+      "status": "UNKNOWN",
+      "evidence": [
+        "S03",
+        "S62"
+      ]
+    },
+    {
+      "question_id": "Q01",
+      "claim": "C07",
+      "fields": [
+        "p.available",
+        "p.id",
+        "slug",
+        "cat_pos"
+      ],
+      "score": "не входят в минимальную модель",
+      "ui": "доступность, идентификация, навигация и наблюдаемый порядок каталога",
+      "status": "INFERENCE",
+      "evidence": [
+        "S03",
+        "S14",
+        "S35",
+        "S46"
+      ]
+    },
+    {
+      "question_id": "Q01",
+      "claim": "C01",
+      "fields": [
+        "route_signals"
+      ],
+      "score": "нет наблюдаемых непустых записей, вес неизвестен",
+      "ui": "не установлен",
+      "status": "UNKNOWN",
+      "evidence": [
+        "S01"
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "claim": "C10",
+      "fields": [
+        "p.refund.score",
+        "p.ri.coverage_score",
+        "c.refund_coverage_score"
+      ],
+      "rule": "число firm из 6",
+      "score": "не прибавлять второй раз",
+      "ui": "каталог, чип возвратов, счётчик",
+      "status": "INFERENCE",
+      "evidence": [
+        "S03",
+        "S27",
+        "S46"
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "claim": "C10",
+      "fields": [
+        "p.ri.has_aml",
+        "c.refund_has_aml",
+        "c.refund_summary_present",
+        "s.refund.refund_good_coverage",
+        "s.refund.refund_medium_coverage",
+        "s.refund.refund_none",
+        "s.refund.refund_has_aml"
+      ],
+      "rule": "good≥3, medium=1–2, none=0, has_aml согласуется с исходным флагом; summary_present — наличие резюме",
+      "score": "отдельный вес не установлен",
+      "ui": "сигналы и фильтры, не суммировать эти флаги вместо числа firm",
+      "status": "INFERENCE",
+      "evidence": [
+        "S03",
+        "S27",
+        "S37"
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "claim": "C11",
+      "fields": [
+        "s.aml.aml_outcome_freeze",
+        "s.aml.aml_outcome_manual_review",
+        "s.aml.aml_outcome_refund",
+        "s.aml.aml_outcome_unclear",
+        "s.kyc.kyc_not_required",
+        "s.kyc.kyc_outcome_described"
+      ],
+      "rule": "сумма true из 6",
+      "score": "не добавляются отдельно",
+      "qualification": "не все слагаемые независимо различимы",
+      "status": "INFERENCE",
+      "evidence": [
+        "S03",
+        "S28",
+        "S29"
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "claim": "C12",
+      "fields": [
+        "s.reviews.min_reviews_100",
+        "s.reviews.no_negative_7d",
+        "s.reviews_disputes.no_disputes",
+        "s.reviews_disputes.no_negative_30d",
+        "p.disputes_state"
+      ],
+      "rule": "сумма true из 4 с исключением вклада no_disputes при untracked",
+      "qualification": "при untracked также допустима гипотеза обнуления категории",
+      "status": "INFERENCE",
+      "evidence": [
+        "S03",
+        "S30",
+        "S31"
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "claim": "C13",
+      "fields": [
+        "s.quality.no_delay_complaints",
+        "s.quality.no_support_silence"
+      ],
+      "rule": "сумма true из 2",
+      "qualification": "второй положительный вклад не наблюдался",
+      "status": "INFERENCE",
+      "evidence": [
+        "S03",
+        "S28",
+        "S30"
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "claim": "C14",
+      "fields": [
+        "s.performance.execution_under_30min",
+        "s.sources.no_recent_exclusions",
+        "s.sources.on_bestchange",
+        "s.sources.on_trustpilot",
+        "s.licenses.has_license",
+        "s.legalization.has_office",
+        "s.legalization.has_legal_address"
+      ],
+      "rule": "не требуются в восстановленных четырёх счётчиках и основном балле",
+      "ui": "потенциальные строки сигналов или фильтры, точная привязка отсутствует",
+      "status": "INFERENCE",
+      "evidence": [
+        "S03",
+        "S20",
+        "S26"
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "claim": "C17",
+      "fields": [
+        "p.ac.code",
+        "p.ac.chip_term",
+        "p.ri.coverage_score",
+        "refund_info.summary",
+        "refund_info.scenarios",
+        "kyc_info.triggers",
+        "kyc_info.summary",
+        "p.ki.no_kyc",
+        "p.ki.required_always"
+      ],
+      "rule": "проверки q,L,M, наличие политик, чипы и суффикс",
+      "status": "FACT",
+      "evidence": [
+        "S27",
+        "S39"
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "claim": "C26",
+      "fields": [
+        "p.ac.aml_no_docs",
+        "p.ac.aml_no_docs_term",
+        "p.ac.aml_with_docs",
+        "p.ac.aml_with_docs_term",
+        "p.ac.aml_no_refund"
+      ],
+      "rule": "исходы и сроки с документами и без них, дедупликация причин отказа",
+      "status": "FACT",
+      "evidence": [
+        "S54",
+        "S56"
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "claim": "C26",
+      "fields": [
+        "p.ac.aml_stop_pct",
+        "p.ac.aml_stop_high_risk_pct",
+        "kyc_info.triggers",
+        "kyc_info.documents_requested",
+        "kyc_info.max_days",
+        "refund_info.aml_check.evidence",
+        "policyUrls"
+      ],
+      "rule": "пороги остановки, триггеры, документы, сроки и цитаты",
+      "status": "FACT",
+      "evidence": [
+        "S39",
+        "S54",
+        "S55",
+        "S56"
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "claim": "C26",
+      "fields": [
+        "p.ac.review_reasons"
+      ],
+      "rule": "в данных встречается refund_scenario_e_mismatch, ветвь отображения и числовой вклад не установлены",
+      "status": "UNKNOWN",
+      "evidence": [
+        "S03",
+        "S54"
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "claim": "C22",
+      "fields": [
+        "p.refund.label",
+        "p.refund.tone",
+        "p.kyc.label",
+        "p.kyc.tone",
+        "p.aml.label",
+        "p.aml.tone"
+      ],
+      "rule": "готовые значения текста и суффикса класса xc-row__value--{tone}",
+      "status": "FACT",
+      "evidence": [
+        "S46",
+        "S48"
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "claim": "C23",
+      "fields": [
+        "p.no_disputes",
+        "p.open_disputes",
+        "p.disputes_state",
+        "p.has_license",
+        "p.available",
+        "catalog.city",
+        "catalog.city_extra",
+        "catalog.summary",
+        "catalog.name",
+        "catalog.logo",
+        "catalog.domain_name",
+        "catalog.slug",
+        "catalog.url"
+      ],
+      "rule": "чипы, представление, логотип и ссылка каталога",
+      "status": "FACT",
+      "evidence": [
+        "S46",
+        "S49"
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "claim": "C20",
+      "fields": [
+        "groups[].id",
+        "groups[].title",
+        "groups[].rows[].criterion",
+        "groups[].rows[].detail",
+        "groups[].rows[].tone",
+        "groups[].rows[].result",
+        "groups[].rows[].source.label",
+        "groups[].rows[].source.url",
+        "groups[].rows[].checkedAt",
+        "groups[].rows[].disputes",
+        "groups[].rows[].disputesStale",
+        "methodologyVersion",
+        "checkedAt"
+      ],
+      "rule": "таблица получает готовую модель, версия default v1.1",
+      "status": "FACT",
+      "evidence": [
+        "S42",
+        "S26"
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "claim": "C21",
+      "fields": [
+        "listing.faq[].question",
+        "listing.faq[].answer"
+      ],
+      "rule": "фильтрация непустых пар и вывод готового текста",
+      "status": "FACT",
+      "evidence": [
+        "S35",
+        "S44"
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "claim": "C15",
+      "fields": [
+        "trust_score_history",
+        "score_changes",
+        "policy_changes"
+      ],
+      "rule": "scoreHistory и changes управляют выводом истории, график использует date и score; полная привязка policy_changes не представлена",
+      "status": "INFERENCE",
+      "evidence": [
+        "S26",
+        "S33",
+        "S67"
+      ]
+    }
+  ],
+  "surfaces": {
+    "profile": {
+      "question_id": "Q03",
+      "claims": [
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C21"
+      ],
+      "evidence": [
+        "S24",
+        "S25",
+        "S26",
+        "S27",
+        "S36",
+        "S37",
+        "S38",
+        "S39",
+        "S40",
+        "S41",
+        "S42",
+        "S44"
+      ],
+      "header_cta_score": {
+        "gte_70": "#00b774",
+        "lt_70": "#ff652b",
+        "null": {
+          "text": "—",
+          "color": "#ff652b"
+        },
+        "zero": {
+          "text": "0",
+          "color": "#ff652b"
+        }
+      },
+      "chart": {
+        "gte_70": "#00b774",
+        "lt_70": "#ff652b"
+      },
+      "verdict": {
+        "85": "Максимальный уровень доверия",
+        "70": "Высокий уровень доверия",
+        "35": "Умеренный уровень доверия",
+        "1": "Низкий уровень доверия",
+        "0": "Недостаточно данных"
+      },
+      "verdict_status": "INFERENCE",
+      "gauge": {
+        "min": 0,
+        "max": 100,
+        "arc_dasharray": "82,1",
+        "stops": [
+          [
+            0,
+            "#FF0000"
+          ],
+          [
+            0.226,
+            "#FF612A"
+          ],
+          [
+            0.5,
+            "#BCD700"
+          ],
+          [
+            0.75,
+            "#0097FF"
+          ],
+          [
+            1,
+            "#00D53F"
+          ]
+        ],
+        "tiered_track": "rgba(0, 0, 0, 0.1)",
+        "brand_track": "#EDE9FE",
+        "tiered_marker": [
+          "#fff",
+          "#28282d"
+        ],
+        "brand_marker": "#8959FF"
+      },
+      "policy_chips": {
+        "none": "Политики не найдены",
+        "refund": "Возврат: {n} из 6",
+        "no_refund": [
+          "Проверка KYC и AML: могут не вернуть",
+          "warn"
+        ],
+        "refund_no_docs": [
+          "Проверка KYC и AML: вернут без документов",
+          "good"
+        ],
+        "refund_after_docs": [
+          "Проверка KYC и AML: вернут после документов",
+          "neutral"
+        ],
+        "service_decides": [
+          "Проверка KYC и AML: решает сервис",
+          "neutral"
+        ],
+        "not_described": [
+          "Проверка KYC и AML: порядок возврата не описан",
+          "neutral"
+        ]
+      },
+      "suffix": {
+        "codes": [
+          "refund_no_docs",
+          "refund_after_docs"
+        ],
+        "requires": "chip_term.firm===true",
+        "format": "за {min–max|max} {unit}",
+        "units": [
+          "hours",
+          "days",
+          "business_days",
+          "months"
+        ]
+      },
+      "policy_styles": {
+        "neutral": {
+          "border": "rgba(0,0,0,0.04)",
+          "background": "#f7f8fa",
+          "text": "rgba(0,0,0,0.5)"
+        },
+        "good": {
+          "border": "rgba(0,183,116,0.1)",
+          "background": "rgba(0,183,116,0.06)",
+          "text": "#00b774"
+        },
+        "good-max": "good",
+        "warn": {
+          "border": "rgba(255,101,43,0.1)",
+          "background": "rgba(255,101,43,0.06)",
+          "text": "#ff652b"
+        },
+        "danger": {
+          "border": "rgba(240,29,43,0.1)",
+          "background": "rgba(240,29,43,0.06)",
+          "text": "#f01d2b"
+        }
+      },
+      "coverage_indicator": {
+        "segments": 6,
+        "zero": [
+          "#ff652b",
+          0.3
+        ],
+        "one_to_three": [
+          "currentColor",
+          0.9,
+          0.22
+        ],
+        "four_to_six": [
+          "#00b774",
+          1,
+          0.3
+        ]
+      },
+      "meta": {
+        "unavailable": "Временно недоступен",
+        "cities": "Доступно в {1+cityExtra} городе/городах",
+        "reviews": "{reviewsTotal} отзыв/отзыва/отзывов",
+        "disputes": "disputesLabel с резервом по disputesOpen"
+      },
+      "cta": {
+        "title": "Готовы перейти к {name}?",
+        "button": "Перейти к обмену",
+        "disabled": "prop disabled"
+      },
+      "signals": {
+        "default_version": "v1.1",
+        "initial_visible_groups": 2,
+        "tone_class": "xts__dot--{tone}",
+        "row_transform_status": "UNKNOWN"
+      },
+      "faq": {
+        "origin": "listing.faq",
+        "filter": "question && answer",
+        "full_generator_status": "UNKNOWN"
+      }
+    },
+    "catalog_and_similar": {
+      "question_id": "Q03",
+      "claims": [
+        "C22",
+        "C23"
+      ],
+      "evidence": [
+        "S46",
+        "S47",
+        "S49",
+        "S50",
+        "S67"
+      ],
+      "trust_text": "Trust Score {trust_score??—}",
+      "trust_class": "xc-row--{trust_tier??unknown}",
+      "value_class": "xc-row__value--{tone}",
+      "refund_positive": "{score} из 6 · {label}",
+      "refund_zero": "{label}",
+      "kyc": "kyc.label",
+      "aml": "aml.label",
+      "license": "Есть лицензия",
+      "unavailable_class": "xc-card__chip--unavailable",
+      "warning_class": "xc-card__chip--warning",
+      "disputes": {
+        "untracked": "Споры: не отслеживаются",
+        "stale_zero": "Споры: нет данных",
+        "stale_positive": "{count} спор/спора/споров · данные устарели",
+        "no_disputes": "Нет споров",
+        "open": "{count} спор/спора/споров",
+        "otherwise": null
+      },
+      "exact_class_rgb": "UNKNOWN",
+      "similar_condition": "items.length>0"
+    },
+    "direction": {
+      "question_id": "Q03",
+      "claims": [
+        "C24",
+        "C25",
+        "C26"
+      ],
+      "evidence": [
+        "S22",
+        "S39",
+        "S51",
+        "S52",
+        "S53",
+        "S54",
+        "S55",
+        "S56"
+      ],
+      "score_color": {
+        "non_number": "rgba(0,0,0,0.5)",
+        "0_to_34": "#f01d2b",
+        "35_to_69": "#ff652b",
+        "70_or_more": "#00b774"
+      },
+      "tabs": [
+        0,
+        35,
+        70,
+        85
+      ],
+      "tabs_visibility": "0 всегда, остальные если есть хотя бы один trust_score не ниже порога",
+      "roles": {
+        "both": 0,
+        "best_choice": 1,
+        "best_price": 2,
+        "other": 3
+      },
+      "badges": {
+        "is_best_choice": "Макс. доверие",
+        "is_best_price": "Лучший курс",
+        "both": "обе плашки"
+      },
+      "badge_input": "первый соответствующий id в displayedExchanges||exchanges",
+      "upstream_badge_calculation": "UNKNOWN",
+      "trust_badge_background": "rgba(0,183,116,0.1)",
+      "selection_class": "dxc--selected",
+      "conditions_class": "dxc-cond--open",
+      "price_score": "−(1−price_score)×100% при price_score<1 и отклонении ≥0.01%",
+      "successRate": "Math.round при наличии",
+      "avgProcessingTime": "ненулевое значение в минутах",
+      "refund_scenario_order": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F",
+        "E"
+      ],
+      "refund_rows": [
+        "Обещан",
+        "Решает сервис при непустой discretion",
+        "Удержание"
+      ],
+      "check_rows": [
+        "Когда остановят",
+        "Когда попросят",
+        "Что попросят",
+        "Срок проверки",
+        "С документами",
+        "Без документов",
+        "Не вернут при наличии причин"
+      ],
+      "trigger_map": {
+        "aml_risk": "AML-риск",
+        "fraud_suspicion": "подозрение на мошенничество",
+        "sof_unconfirmed": "не подтверждён источник средств",
+        "amount_threshold": "превышение суммы",
+        "recurring": "повторные переводы",
+        "multiple_transfers": "дробление переводов",
+        "card_payment": "оплата картой",
+        "jurisdiction": "страна карты"
+      },
+      "documents_map": {
+        "passport": "паспорт",
+        "selfie": "селфи с документом",
+        "sof": "источник средств",
+        "address": "подтверждение адреса",
+        "video": "видео с документом",
+        "card_photo": "фото карты"
+      },
+      "outcomes": {
+        "refund": "Вернут.",
+        "service_decides": "Решает сервис.",
+        "exchange": "Проведут обмен.",
+        "hold": "Деньги удерживают до проверки.",
+        "otherwise": "В правилах не указано."
+      },
+      "refusal_reasons": [
+        "deadline",
+        "refusal",
+        "check_result",
+        "other"
+      ],
+      "fee_rule": "AML-процент с cap либо сетевая комиссия, общий максимум только если выше или AML-процент отсутствует",
+      "risk_rule": "общий и специальный пороги, специальный 0 означает любую долю",
+      "quote_fields": [
+        "evidence[].text",
+        "evidence[].document_type",
+        "evidence[].translated_from",
+        "policyUrls"
+      ],
+      "source_date": "2026-11-12",
+      "unverified_dictionary_keys": [
+        "riskyBadge",
+        "hideRisky",
+        "bestChoice",
+        "verified"
+      ]
+    }
+  },
+  "conflict_register": [
+    {
+      "id": "K01",
+      "question_id": "Q04",
+      "claim": "C27",
+      "knowledge_item": 1,
+      "status": "FACT",
+      "finding": "v1.4 публикации, v1.3 истории, v1.1 default таблицы",
+      "evidence": [
+        "S57",
+        "S15",
+        "S42",
+        "S43"
+      ]
+    },
+    {
+      "id": "K02",
+      "question_id": "Q04",
+      "claim": "C28",
+      "knowledge_item": 2,
+      "status": "INFERENCE",
+      "finding": "manual_review +4, described +8, возврат без KYC +4. discretion является отдельным полем. denied не идентифицирован независимо.",
+      "evidence": [
+        "S04",
+        "S05",
+        "S18",
+        "S58"
+      ]
+    },
+    {
+      "id": "K03",
+      "question_id": "Q04",
+      "claim": "C29",
+      "knowledge_item": 3,
+      "status": "CALCULATED",
+      "finding": "В последнем каталоге 50 доступных и 24 недоступных. В снимке 7 доступных 49. Первичные страницы рейтинга отсутствуют.",
+      "evidence": [
+        "S14",
+        "S59",
+        "S60"
+      ]
+    },
+    {
+      "id": "K04",
+      "question_id": "Q04",
+      "claim": "C30",
+      "knowledge_item": 4,
+      "status": "INFERENCE",
+      "finding": "Текущие знаменатели 6,6,4,2. Изменено название последнего счётчика.",
+      "evidence": [
+        "S28",
+        "S45",
+        "S61"
+      ]
+    },
+    {
+      "id": "K05",
+      "question_id": "Q04",
+      "claim": "C31",
+      "knowledge_item": 5,
+      "status": "INFERENCE",
+      "finding": "В причинах штрафа наблюдается BestChange. Внутренний SLA не проверен.",
+      "evidence": [
+        "S11",
+        "S15",
+        "S62"
+      ]
+    },
+    {
+      "id": "K06",
+      "question_id": "Q04",
+      "claim": "C32",
+      "knowledge_item": 6,
+      "status": "FACT",
+      "finding": "FAQ упоминает отзывы, шаблон 73/74, отдельный вариант риска. Полный JSON-LD отсутствует.",
+      "evidence": [
+        "S45",
+        "S62"
+      ]
+    },
+    {
+      "id": "K07",
+      "question_id": "Q04",
+      "claim": "C33",
+      "knowledge_item": 7,
+      "status": "FACT",
+      "finding": "Текущий генератор использует объединённый KYC/AML-чип, старые отдельные ключи сохраняются в словаре.",
+      "evidence": [
+        "S27",
+        "S37",
+        "S63"
+      ]
+    },
+    {
+      "id": "K08",
+      "question_id": "Q04",
+      "claim": "C34",
+      "knowledge_item": 8,
+      "status": "FACT",
+      "finding": "Пять freeze распределены между тремя кодами чипов. У sapsanexcc denied и обещание возврата после документов за 7 дней.",
+      "evidence": [
+        "S18",
+        "S29",
+        "S64"
+      ]
+    },
+    {
+      "id": "K09",
+      "question_id": "Q04",
+      "claim": "C35",
+      "knowledge_item": 9,
+      "status": "FACT",
+      "finding": "alfabitorg и crystalmoney имеют optional и required_always одновременно.",
+      "evidence": [
+        "S06",
+        "S65"
+      ]
+    },
+    {
+      "id": "A01",
+      "question_id": "Q04",
+      "claim": "C36",
+      "status": "CALCULATED",
+      "finding": "Суффикс 80 у секции отличий, фактически 55 строк.",
+      "evidence": [
+        "S14"
+      ]
+    },
+    {
+      "id": "A02",
+      "question_id": "Q04",
+      "claim": "C36",
+      "status": "CALCULATED",
+      "finding": "Извлечение правой панели каталога неполно, отсутствуют все строки KYC и AML.",
+      "evidence": [
+        "S48"
+      ]
+    },
+    {
+      "id": "A03",
+      "question_id": "Q04",
+      "claim": "C37",
+      "status": "FACT",
+      "finding": "reviewsTotal не тождествен canonical total_reviews_count.",
+      "evidence": [
+        "S28",
+        "S66"
+      ]
+    },
+    {
+      "id": "A04",
+      "question_id": "Q04",
+      "claim": "C37",
+      "status": "FACT",
+      "finding": "Начальные sig_chg у onemoment и yaobmen требуют уточнения времени и семантики.",
+      "evidence": [
+        "S16",
+        "S17",
+        "S66"
+      ]
+    },
+    {
+      "id": "A05",
+      "question_id": "Q04",
+      "claim": "C33",
+      "status": "FACT",
+      "finding": "no_refund имеет warn, собственная ветвь danger не назначается M. Общая комиссия не определяет тон чипа.",
+      "evidence": [
+        "S27",
+        "S38",
+        "S69"
+      ]
+    },
+    {
+      "id": "A06",
+      "question_id": "Q04",
+      "claim": "C34",
+      "status": "INFERENCE",
+      "finding": "Код refund_no_docs и kyc_refund_aml_no_kyc не эквивалентны. Примеры cyber-money и crystalmoney.",
+      "evidence": [
+        "S65",
+        "S69"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "question_id": "Q01",
+      "status": "UNKNOWN",
+      "items": [
+        "D=firm",
+        "refusal",
+        "aml_outcome=refund",
+        "kyc_mode при no_kyc=true",
+        "kyc_refund_standard_no_kyc=true",
+        "open_disputes_count≥3",
+        "ограничение серверного результата на концах шкалы",
+        "точный знаменатель fallback",
+        "серверное имя trust_tier≥85"
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "status": "UNKNOWN",
+      "items": [
+        "реализация сборщика категорий",
+        "положительный вклад no_support_silence",
+        "эффект aml_outcome_unclear=true",
+        "untracked с положительными сигналами отзывов",
+        "цветовые пороги badge"
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "status": "UNKNOWN",
+      "items": [
+        "полные CSS каталога",
+        "генератор подписей каталога на сервере",
+        "формирование groups и result таблицы сигналов",
+        "полный FAQ",
+        "SSR направлений",
+        "вычисление is_best_choice и is_best_price до получения данных"
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "status": "UNKNOWN",
+      "items": [
+        "полные оригиналы /methodology, /rating, /faq, /about, /partners и блога",
+        "полнота межснимочного экспорта",
+        "реальная серверная версия формулы",
+        "временная семантика sig_chg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "D01": {
+    "file": "task.md",
+    "origin": "user",
+    "size": 282,
+    "sha256": "9e206b41f574d8a0971a2d552a607a3ff52ae1da265018dd46b71677027296a2",
+    "time": 1798391934.80493
+  },
+  "D02": {
+    "file": "questions.md",
+    "origin": "interview",
+    "size": 2306,
+    "sha256": "53f84a22c9da755d46e54f7392759d6408623bd59d2e78feee6f1488deac9d3d",
+    "time": 1798391934.805469
+  },
+  "D03": {
+    "file": "GLOSSARY.md",
+    "origin": "interview",
+    "size": 2124,
+    "sha256": "458212958de5f3dcb1d25cff8293db2769d471b4414afa22739a9803571b5b21",
+    "time": 1798391934.805693
+  },
+  "D04": {
+    "file": "attachments/0/nadoswap-sources.md",
+    "origin": "/Users/macmini21/Sites/nadoswap/docs/knowledge/nadoswap-sources.md",
+    "size": 7134,
+    "sha256": "c8cc57b79907c5b47b07f1674ff744b049355d18473662c8e5e8b65c794713af",
+    "time": 1798391934.810257,
+    "path": "/Users/macmini21/Sites/nadoswap/docs/knowledge/nadoswap-sources.md",
+    "binary": false
+  },
+  "D05": {
+    "file": "attachments/1/trustscore-methodology.md",
+    "origin": "/Users/macmini21/Sites/nadoswap/docs/knowledge/trustscore-methodology.md",
+    "size": 39575,
+    "sha256": "cbd724b16e395e076b5b346666ca311baab9414fd488d470d0cf68e10ae09bf1",
+    "time": 1798391934.820699,
+    "path": "/Users/macmini21/Sites/nadoswap/docs/knowledge/trustscore-methodology.md",
+    "binary": false
+  },
+  "D06": {
+    "file": "attachments/extract-0.md",
+    "origin": "https://nadoswap.com/methodology",
+    "size": 12755,
+    "sha256": "0d86703fcae0035b7c82d0a0005b67e5892c1df56817dd3173d89057f4c18886",
+    "time": 1798391934.8210828
+  },
+  "D07": {
+    "file": "attachments/extract-1.md",
+    "origin": "https://nadoswap.com/_nuxt/BFmkijY2.js",
+    "size": 6614,
+    "sha256": "8b333dd9b999e33c95a74f54d5d70231f3739f70348c648d24ca23107604d2a3",
+    "time": 1798391934.8213508
+  },
+  "D08": {
+    "file": "attachments/extract-2.md",
+    "origin": "https://nadoswap.com/_nuxt/CwQWRun5.js",
+    "size": 4726,
+    "sha256": "fcf3cf02e7355e9aa0c21bea2fcb6f88732d37f10e295c52c2e4a103bb687abf",
+    "time": 1798391934.821583
+  },
+  "D09": {
+    "file": "attachments/extract-3.md",
+    "origin": "https://nadoswap.com/_nuxt/DZutGMFw.js",
+    "size": 12113,
+    "sha256": "522a1a82b1259fc917b44641cee71082381f1f5dabd513f717b63825bf9fe4c4",
+    "time": 1798391934.8218071
+  },
+  "D10": {
+    "file": "attachments/extract-4.md",
+    "origin": "https://nadoswap.com/_nuxt/LeybThXk.js",
+    "size": 1628,
+    "sha256": "0daabbb64bec69fca9b7d2cc49bf370502e38fb30aa9eec8aaa7ad03ab3d513f",
+    "time": 1798391934.822036
+  },
+  "D11": {
+    "file": "attachments/extract-5.md",
+    "origin": "https://nadoswap.com/_nuxt/D9JA2YpB.js",
+    "size": 80399,
+    "sha256": "44b18dbdc38ef865a18dac47a46ee05cabfd6fc142727294d3baf02b2ed28169",
+    "time": 1798391934.8223271
+  },
+  "D12": {
+    "file": "attachments/extract-6.md",
+    "origin": "https://nadoswap.com/_nuxt/4_nC0-fV.js",
+    "size": 68561,
+    "sha256": "bfa4888e48fcd9350e2cd57ea2831655a9e419afb641eaab95700e39d1480437",
+    "time": 1798391934.8225942
+  },
+  "D13": {
+    "file": "attachments/extract-7.md",
+    "origin": "https://nadoswap.com/_nuxt/xbzeENFZ.js",
+    "size": 41040,
+    "sha256": "1d7e8b6757a366af5df14456fa2059aa451125220a8f421061627555f3fee944",
+    "time": 1798391934.822856
+  },
+  "D14": {
+    "file": "attachments/extract-8.md",
+    "origin": "/Users/macmini21/Sites/nadoswap/storage/app/nadoswap/20261227-165841-wrqttx/profiles_and_catalog.json",
+    "size": 140624,
+    "sha256": "026ed898cef633088a598f878416f126755481be53d5234e9aa3c0eae11a0cfc",
+    "time": 1798391934.823354
+  },
+  "D15": {
+    "file": "attachments/extract-9.md",
+    "origin": "/Users/macmini21/Sites/nadoswap/storage/app/nadoswap/all_9_snapshots_signals_and_diffs.json",
+    "size": 129440,
+    "sha256": "eb8a9b2c47f2629128c3d82a30907155908bcf2a728a39b34e249bbdd92b3cb0",
+    "time": 1798391934.823926
+  },
+  "D16": {
+    "file": "attachments/extract-10.md",
+    "origin": "/Users/macmini21/Sites/nadoswap/storage/app/nadoswap/20261227-165841-wrqttx/rendered_dom_extract.json",
+    "size": 65708,
+    "sha256": "e2d75654b3e8e10b1f22d995edfaad6122dc35098504a04590337c9237d069ac",
+    "time": 1798391934.824258
+  }
+}

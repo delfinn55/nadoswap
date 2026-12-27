@@ -1,0 +1,31 @@
+{
+  "state": "ok",
+  "data": {
+    "ok": "431828"
+  },
+  "meta": {
+    "cli": "agy",
+    "path": "/usr/local/bin/agy",
+    "model": "gemini-4-neon-high",
+    "effort": "high",
+    "version": "1.6.4",
+    "role": "preflight",
+    "operation": "probe-a679e455faf7dca5-49d7e25ce8cc",
+    "snapshot": null,
+    "prompt_bytes": 57,
+    "started": 1798390688.380467,
+    "effort_confirmed": null,
+    "model_confirmed": "gemini-4-neon-high",
+    "commands": [
+      "/usr/local/bin/agy --no-server --disable-slash-commands --sandbox --agent analyst --settings {\"permissions\": {\"deny\": [\"command(*)\", \"read_file(*)\", \"write_file(*)\", \"read_url(*)\", \"execute_url(*)\", \"mcp(*)\"]}} --input-format stream-json --output-format stream-json --model gemini-4-neon-high --effort high -p "
+    ],
+    "exit": 0,
+    "elapsed": 6.15,
+    "usage": {
+      "input_tokens": 424,
+      "output_tokens": 62
+    },
+    "estimate_usd": null,
+    "tools": []
+  }
+}

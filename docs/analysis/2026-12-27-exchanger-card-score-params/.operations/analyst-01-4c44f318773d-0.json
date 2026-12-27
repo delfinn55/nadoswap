@@ -1,0 +1,1046 @@
+{
+  "state": "ok",
+  "data": {
+    "answers": [
+      {
+        "question_id": "Q01",
+        "answer": "Основной балл trust_score (0–100) формируется по точной аддитивной формуле методики v1.3 от базы 50 за счёт 6 групп факторов: aml_outcome (manual_review +4, freeze −14), aml_recover_path (described +8, unclear/denied 0), kyc_mode (optional/depends_on_amount +2, required −2), kyc_refund_aml_no_kyc (true +4, false/null 0), твёрдых сценариев возврата firm (A +1, B +2, C +3, E +4, F +3) и открытых споров BestChange (1 спор −6, 2 спора −10), что подтверждено с 0 расхождений на 666/666 записях (9 полных снимков × 74 обменника) и на всех 58/58 переходах в 71 записи score_changes. Уровни trust_tier соответствуют порогам 85+ (максимальный, не наблюдался), 70–84 (high, 35/74), 35–69 (moderate, 38/74), 1–34 (risk, 1/74 — alfabitorg 32) и 0/null (не наблюдались; по коду в шапке/CTA/каталоге/таблице направлений выводится «—», а в блоке «Обзор надёжности», по D05, используется запасной процент true-сигналов computed_signals). Остальные присутствующие в снимках поля (комиссия возврата fee_max_pct кроме 15%, aml_check.*, kyc_required_always, kyc_freeze_on_refusal, лицензия, отзывы, жалобы на задержки, скорость ETA, флаги площадок и доступность) имеют нулевой вклад, при этом aml_recover_path=denied неразделим с fee_max_pct=15% (единственный обменник sapsanexcc), а состояния aml_outcome=refund, kyc_mode=no_kyc, D=firm, refusal и ≥3 споров в данных не встречались.",
+        "status": "CALCULATED",
+        "claims": [
+          "C01",
+          "C02",
+          "C03",
+          "C04",
+          "C05"
+        ],
+        "limitations": [
+          "В 666 записях не наблюдались trust_score ≥ 85, 0, null, aml_outcome=refund, kyc_mode=no_kyc, scenario D=firm, refusal, open_disputes≥3 и kyc_refund_standard_no_kyc=true.",
+          "Вклад aml_recover_path=denied (0) и fee_max_pct=15% (0) по данным неразделим (оба только у sapsanexcc), а абсолютные веса относительно «не описан» опираются на 1 запись score_changes (cryptoxchange).",
+          "Тело вспомогательной функции li() из D9JA2YpB.js, реализующей запасной расчёт при null, не приведено дословно в D07 и взято из D05."
+        ]
+      },
+      {
+        "question_id": "Q02",
+        "answer": "Четыре под-счётчика на карточке обменника точно воспроизведены на 74/74 обменниках (296/296 значений): «Возвраты» (X из 6) равен refund_info.coverage_score (число сценариев A–F со статусом firm); «KYC / AML» (Y из 6) — число значений true среди 6 computed_signals (4 сигнала s.aml.* + 2 сигнала s.kyc.*); «Отзывы» (Z из 4) — число true среди min_reviews_100, no_negative_7d, no_disputes и no_negative_30d с принудительным обнулением no_disputes при disputes_state=untracked (eecrypto, samurai-exchange); «Качество сервиса» (W из 2) — число true среди s.quality.no_delay_complaints и s.quality.no_support_silence (без execution_under_30min). Под-счётчики являются чисто витринными агрегатами и не участвуют в формуле trust_score, расходясь с ней по весам и знаку: в «KYC / AML» негативные aml_outcome_freeze (−14 в балле) и kyc_freeze_on_refusal (0 в балле) добавляют по +1, при этом 5/6 и 6/6 структурно недостижимы (макс. 4/6), а «Качество сервиса» фактически ограничено 1/2 (no_support_silence=unknown у 74/74).",
+        "status": "CALCULATED",
+        "claims": [
+          "C06",
+          "C07",
+          "C08"
+        ],
+        "limitations": [
+          "Правило маскирования no_disputes при disputes_state=stale по данным не проверяемо (в снимках только fresh и untracked).",
+          "Реализация функции преобразования li() в D9JA2YpB.js не включена дословно в D07, поэтому формулы под-счётчиков верифицированы эмпирически на 74/74 SSR-карточках."
+        ]
+      },
+      {
+        "question_id": "Q03",
+        "answer": "На странице обменника /{slug} (ExchangerPageHeader, ExchangerCtaCard, TrustScore/TrustGauge, ExchangerTrustSignalsTable, TrustScoreChart, ExchangerFaq) действуют двухцветная раскраска балла в шапке/CTA/графике (>=70 #00b774, <70 #ff652b; 74/74), 2 чипа политики из BFmkijY2.js:M() («Возврат: X из 6» с 6-полосным индикатором и «Проверка KYC и AML: ...» с 5 вариантами и суффиксом срока при chip_term.firm=true для refund_no_docs/refund_after_docs; 74/74), 5-ступенчатый градиент шкалы и вердикты по порогам (74/74), захардкоженная подпись «Методика v1.1» (74/74) и шаблонный FAQ (73/74 + аномалия «уровень риска» у alfabitorg). В карточке каталога /exchangers и блоке похожих (ExchangerCatalogCard) выводятся чипы доступности, городов, лицензии и споров (74/74), отдельные строки Trust Score (с классом xc-row--{trust_tier}, 41/41 заполненных cat.rows), «Возврат» (4 формулировки по coverage_score и наличию сценариев), «KYC» (5 бэкенд-подписей) и «Проверка AML» (строго по aml_outcome: 5/5 «Могут заморозить средства» и 69/69 «На усмотрение сервиса»), с сортировкой 50 доступных + 24 недоступных по убыванию trust_score. В таблице направлений (ExchangeTable, DirectionExchangerCard, DirectionExchangerConditions, TrustScoreTabs) применяются табы 35+/70+/85+, верхние плашки «Макс. доверие» и «Лучший курс» (по is_best_choice/is_best_price), трёхцветная+серая раскраска балла (#00b774/#ff652b/#f01d2b/rgba(0,0,0,0.5)), те же 2 чипа M() и раскрываемая таблица условий A()/E() с цитатами и подвалом от 12.11.2026.",
+        "status": "CALCULATED",
+        "claims": [
+          "C09",
+          "C10",
+          "C11",
+          "C12"
+        ],
+        "limitations": [
+          "В D09 отсутствует массив kyc_info.triggers, поэтому различие бэкенд-подписей «Без обязательного KYC» (atm24pro) и «KYC по риску» (nimlabeu и др.) неразделимо по колонкам D09.",
+          "В локальных снимках D09 нет SSR HTML страниц направлений, поэтому поверхность (в) установлена по коду 4_nC0-fV.js, BFmkijY2.js и словарю xbzeENFZ.js.",
+          "В D09 колонка cat.rows заполнена для 41 из 74 карточек каталога (cat.chips — для 74/74)."
+        ]
+      },
+      {
+        "question_id": "Q04",
+        "answer": "Независимая ревизия подтвердила 7 из 9 конфликтов из docs/knowledge (D05) на массиве из 9 снимков (666 записей) и 74 SSR-карточек (версии v1.4/v1.3/v1.1, расхождение весов v1.3 с /methodology, споры только BestChange, нулевой вклад отзывов при упоминании их в FAQ, несовпадение плашек /methodology и чипов, конфликт aml_check.code vs aml_outcome, конфликт «KYC обязателен» vs kyc_mode=optional у alfabitorg и crystalmoney), а по 2 пунктам (#3 и #4) подтвердила часть по данным (50+24 в каталоге снимка 8 вместо 49+25), указав на отсутствие исходных HTML /rating, /partners, /about, /faq и /blog в выгрузке. Дополнительно выявлено 9 новых расхождений и пробелов: 4-я захардкоженная дата правил (12.11.2026 в xbzeENFZ.js), инверсия знака в под-счётчике «KYC / AML» (freeze и freeze_on_refusal дают +1) и недостижимость 5/6–6/6, потолок 1/2 в «Качестве сервиса», ложноположительный сигнал aml_outcome_refund=true у 68/74 обменников с manual_review (включая 12 «могут не вернуть»), расхождение числа отзывов в шапке и canonical_signals у 71/74 обменников (9 сервисов с 575–16 404 отзывами проваливают min_reviews_100), маскирование no_disputes при untracked, флаг review_reasons=refund_scenario_e_mismatch у 19/74 обменников, зеркальный конфликт KYC у xchaingerapp, а также несогласованность цветовых схем между поверхностями, расхождение «уровень риска» vs «Низкий уровень доверия» в FAQ alfabitorg и отсутствие в коде красной зоны комиссии >=20% и зелёной плашки «Без удержания».",
+        "status": "CALCULATED",
+        "claims": [
+          "C13",
+          "C14",
+          "C15",
+          "C16"
+        ],
+        "limitations": [
+          "HTML-выгрузки страниц /rating, /partners, /about, /faq и /blog не включены в D06–D09, поэтому дословные цитаты этих страниц в Conflict Log (D05) не могут быть независимо перепроверены.",
+          "В D09 отсутствует полный текст ответов FAQ кроме шаблона доверия и аномалии alfabitorg (противоречие в FAQ sapsanexcc опирается на D05)."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "C01",
+        "question_id": "Q01",
+        "statement": "На всех 666 записях карточек (9 полных снимков × 74 обменника) и всех 58 переходах с непустым old (плюс 2 стартовые записи с cause) из 71 уникальной записи score_changes балл trust_score без единого расхождения (MAE = 0, RMSE = 0) вычисляется по формуле: TrustScore = 50 + w(aml_outcome) + w(aml_recover_path) + w(kyc_mode) + w(kyc_refund_aml_no_kyc) + sum_{s in A,B,C,E,F} w(s=firm) + w(open_disputes_count), где manual_review=+4, freeze=−14; described=+8, unclear=0, denied=0; optional/depends_on_amount=+2, required=−2; kyc_refund_aml_no_kyc=true → +4, false/null → 0; firm A=+1, B=+2, C=+3, E=+4, F=+3 (discretion/not_covered=0); open_disputes_count: 0→0, 1→−6, 2→−10.",
+        "status": "CALCULATED",
+        "evidence": [
+          "S04",
+          "S13",
+          "S14",
+          "S15",
+          "S16"
+        ],
+        "calculation": "Проверка по всем 74 строкам [EXCHANGERS_74] (снимок 8): 74/74 совпадений p.trust_score == c.trust_score == calc_score; по [CROSS_SNAPSHOT_DIFFS_80] единственное изменение балла в снимках 0..7 — ff в снимке 0 (open_disputes=2: 69−10=59 против 63 при 1 споре в снимках 1..8), что даёт 666/666 совпадений; в [SCORE_CHANGES_71] все 58/58 переходов и 60/60 записей с cause точно совпадают с суммой весов модели.",
+        "assumptions": [
+          "Предполагается аддитивность вкладов без скрытых ограничений обрезки [0, 100] внутри наблюдаемого диапазона 32–81."
+        ],
+        "alternative_explanations": [
+          "Вклад aml_recover_path=denied (0) и fee_max_pct=15% (0) может составлять (+k) и (−k), поскольку оба значения встречаются только у sapsanexcc."
+        ],
+        "limitations": [
+          "Формула подтверждена для версии v1.3 и только для комбинаций значений, наблюдаемых в 9 снимках и 71 записи score_changes."
+        ]
+      },
+      {
+        "id": "C02",
+        "question_id": "Q01",
+        "statement": "Пороги уровней доверия trust_tier в данных соответствуют разбиению: 85–100 (максимальный, в снимках отсутствует, макс. балл 81 у onlycrypto), 70–84 (high — 35 обменников, 315/666 записей), 35–69 (moderate — 38 обменников, 342/666 записей, диапазон 38–69), 1–34 (risk — 1 обменник alfabitorg с баллом 32, 9/666 записей), 0 (не наблюдался).",
+        "status": "CALCULATED",
+        "evidence": [
+          "S03",
+          "S14",
+          "S16"
+        ],
+        "calculation": "Подсчёт по p.trust_tier и p.trust_score в [EXCHANGERS_74]: high=35 (70..81), moderate=38 (38..69), risk=1 (32); в снимках 0..7 tier не менялся (у ff 59 и 63 оба moderate) -> 315 + 342 + 9 = 666 записей.",
+        "assumptions": [],
+        "alternative_explanations": [],
+        "limitations": [
+          "Значение поля trust_tier для диапазона 85–100 и для 0 в снимках не наблюдалось."
+        ]
+      },
+      {
+        "id": "C03",
+        "question_id": "Q01",
+        "statement": "При отсутствии числового балла (trust_score = null) в коде интерфейса ExchangerPageHeader и ExchangerCtaCard выводят прочерк «—» оранжевого цвета (#ff652b, т.к. (null??0) < 70), ExchangerCatalogCard выводит «—» с классом xc-row--unknown, DirectionExchangerCard выводит прочерк серого цвета rgba(0,0,0,0.5), а блок «Обзор надёжности» (TrustScore), согласно анализу D9JA2YpB.js в D05, рассчитывает запасной процент как Math.round(E.score / E.total * 100) по доле true-сигналов computed_signals и выводит «Недостаточно данных» только при значении 0.",
+        "status": "INFERENCE",
+        "evidence": [
+          "S03",
+          "S08",
+          "S10",
+          "S11"
+        ],
+        "calculation": null,
+        "assumptions": [
+          "Код вспомогательной функции li() в D9JA2YpB.js не изменялся между фиксацией D05 и выгрузкой D07 (обе 27.12.2026)."
+        ],
+        "alternative_explanations": [],
+        "limitations": [
+          "Ни в одной из 666 записей trust_score не равен null или 0; часть про Math.round(E.score/E.total*100) и «Недостаточно данных» при 0 опирается на D05, так как тело функции li() не включено в фрагмент D07."
+        ]
+      },
+      {
+        "id": "C04",
+        "question_id": "Q01",
+        "statement": "Нулевой вклад в trust_score на всех 666 записях подтверждён для полей refund_info.fee_max_pct (значения null, 0, 1, 2, 5, 10, 12, 20, 30, 90%; для 15% см. C05), refund_info.aml_gated, refund_info.has_aml, refund_info.coverage_score (как агрегат), всех полей refund_info.aml_check.*, kyc_required_always, kyc_freeze_on_refusal, kyc_regulator_on_refusal, kyc_refund_standard_no_kyc (false vs null), license_status (licensed vs no_license), всех счётчиков отзывов (total_reviews_count, total_reviews_last_30d, negative_reviews_last_7d/14d/30d), delay_complaints_last_30d, метрик скорости (eta_p50_minutes, eta_p90_minutes, avg_execution_minutes), on_bestchange, on_trustpilot, office_address_present, available и disputes_state; причём в [CROSS_SNAPSHOT_DIFFS_80] зафиксированы межснимочные изменения отзывов у 46 обменников, скорости у catchange, on_bestchange у mchanger, kyc_refund_aml_no_kyc (false→null) у ex-money и available у 5 обменников без какого-либо изменения trust_score.",
+        "status": "CALCULATED",
+        "evidence": [
+          "S04",
+          "S14",
+          "S16"
+        ],
+        "calculation": "Полная регрессия/проверка остатков формулы C01 на 666 записях даёт 0 остатка при значительной вариативности всех перечисленных полей; в [CROSS_SNAPSHOT_DIFFS_80] из 55 строк изменений 54 строки (все кроме ff в снимке 0) сохраняют неизменный trust_score.",
+        "assumptions": [],
+        "alternative_explanations": [
+          "Не исключён ненулевой вклад для ненаблюдавшихся состояний некоторых из этих полей (например, kyc_refund_standard_no_kyc=true или большое число delay_complaints)."
+        ],
+        "limitations": [
+          "Для fee_max_pct=15% нулевой вклад не отделим от aml_recover_path=denied (sapsanexcc)."
+        ]
+      },
+      {
+        "id": "C05",
+        "question_id": "Q01",
+        "statement": "Ряд параметров и состояний по данным неразделимы или не наблюдались ни в одной из 666 записей: (1) aml_recover_path=denied и fee_max_pct=15% встречаются одновременно только у sapsanexcc (суммарный вклад 0); (2) абсолютные сдвиги manual_review (+4), described (+8) и optional (+2) относительно «не описан» (0) держатся на единственной записи score_changes обменника cryptoxchange (50→73 от 2026-12-08); (3) не наблюдались aml_outcome=refund, kyc_mode=no_kyc (no_kyc=0 у 74/74), сценарий D=firm (62 not_covered, 12 discretion), статус refusal и explicit_refusal=true, open_disputes_count>=3, kyc_refund_standard_no_kyc=true, непустые route_signals (0/666), внутренние споры (unresolved/resolved_issues_count=0 у 74/74).",
+        "status": "CALCULATED",
+        "evidence": [
+          "S04",
+          "S13",
+          "S14",
+          "S15"
+        ],
+        "calculation": "Частотный анализ колонок [EXCHANGERS_74] и [SCORE_CHANGES_71]: sapsanexcc — единственная строка с denied и fee_max_pct=15; D: 62 not_covered + 12 discretion + 0 firm; no_kyc=0 (74/74); explicit_refusal=0 (74/74); route_signals_nonempty=0.",
+        "assumptions": [],
+        "alternative_explanations": [],
+        "limitations": [
+          "Без новых снимков с отсутствующими состояниями или доступа к бэкенд-коду точные веса ненаблюдавшихся значений неизвестны."
+        ]
+      },
+      {
+        "id": "C06",
+        "question_id": "Q02",
+        "statement": "Все 4 под-счётчика на карточке обменника точно (74/74 обменников, 296/296 значений) описываются правилами: (1) «Возвраты (X из 6)» = p.ri.coverage_score (количество статусов firm среди сценариев A–F); (2) «KYC / AML (Y из 6)» = количество true среди 6 computed_signals: s.aml.aml_outcome_freeze, s.aml.aml_outcome_manual_review, s.aml.aml_outcome_refund, s.aml.aml_outcome_unclear, s.kyc.kyc_not_required, s.kyc.kyc_outcome_described; (3) «Отзывы (Z из 4)» = количество true среди s.reviews.min_reviews_100, s.reviews.no_negative_7d, s.reviews_disputes.no_disputes и s.reviews_disputes.no_negative_30d, но при p.disputes_state == \"untracked\" сигнал no_disputes не засчитывается (eecrypto и samurai-exchange имеют 0/4 при s.reviews_disputes.no_disputes=1); (4) «Качество сервиса (W из 2)» = количество true среди s.quality.no_delay_complaints и s.quality.no_support_silence (сигнал s.performance.execution_under_30min в счётчик не входит: catchange и waybit при execution_under_30min=1 имеют 1/2).",
+        "status": "CALCULATED",
+        "evidence": [
+          "S10",
+          "S14"
+        ],
+        "calculation": "Поэлементная сверка 4 формул с колонкой dom.cnt по всем 74 строкам [EXCHANGERS_74]: Возвраты 74/74, KYC/AML 74/74, Отзывы 74/74 (с учётом untracked для eecrypto и samurai-exchange), Качество сервиса 74/74.",
+        "assumptions": [],
+        "alternative_explanations": [
+          "Вместо прямого обращения к p.disputes_state компонент TrustLayer передаёт объект bestchange в li(), где tracked=false отключает зачёт no_disputes."
+        ],
+        "limitations": [
+          "Поведение под-счётчика «Отзывы» при disputes_state=stale в данных не наблюдалось."
+        ]
+      },
+      {
+        "id": "C07",
+        "question_id": "Q02",
+        "statement": "Внутри computed_signals, питающих под-счётчики, на всех 74/74 обменниках подтверждены точные зависимости от канонических полей: s.aml.aml_outcome_refund == (c.aml_recover_path == \"described\") (true у 68/74); s.kyc.kyc_outcome_described == (c.kyc_freeze_on_refusal == 1) (true у 50/74, даже при regulator_on_refusal=1 и freeze_on_refusal=0 у cryptoxchange, onemoment, uachanger стоит false); s.kyc.kyc_not_required == (c.kyc_mode != \"required\" and not c.kyc_required_always) (false у 8/74: 6 с required + alfabitorg и crystalmoney с required_always=1); s.reviews.min_reviews_100 == (c.total_reviews_count >= 100) (false@0.8 у 14/74).",
+        "status": "CALCULATED",
+        "evidence": [
+          "S14"
+        ],
+        "calculation": "Проверка 4 булевых правил по всем 74 строкам [EXCHANGERS_74]: 74/74 точных совпадений для каждого из 4 сигналов.",
+        "assumptions": [],
+        "alternative_explanations": [],
+        "limitations": [
+          "Не проверяемы комбинации с ненаблюдаемыми значениями (например, aml_outcome=refund или kyc_mode=no_kyc)."
+        ]
+      },
+      {
+        "id": "C08",
+        "question_id": "Q02",
+        "statement": "Под-счётчики карточки не участвуют в вычислении trust_score и структурно с ним расходятся: «Возвраты» равновесно суммируют A–F (по 1 за каждый firm), тогда как в trust_score веса неравны (1/2/3/4/3); «KYC / AML» считает любое значение true положительным, из-за чего негативные aml_outcome_freeze (−14 в балле) и kyc_freeze_on_refusal (0 в балле) увеличивают счётчик на +1 (sapsanexcc с баллом 43 и samurai-exchange с 42 имеют KYC/AML 3/6 — столько же, сколько лидер onlycrypto с 81), а из-за взаимоисключаемости freeze/manual_review/unclear значения 5/6 и 6/6 недостижимы (макс. 4/6); «Отзывы» на 3/4 состоят из сигналов с нулевым весом в trust_score и теряют градацию числа споров; «Качество сервиса» полностью состоит из сигналов с нулевым весом и ограничено 1/2 (no_support_silence=unknown у 74/74); 11 из 23 computed_signals (s.refund.*, s.legalization.*, s.licenses.*, s.performance.*, s.sources.*) вообще не попадают ни в один под-счётчик.",
+        "status": "CALCULATED",
+        "evidence": [
+          "S14"
+        ],
+        "calculation": "Сравнение распределений dom.cnt и формулы trust_score по 74 строкам [EXCHANGERS_74]: макс. KYC/AML = 4/6 (44 обменника), 5/6 и 6/6 = 0; Качество сервиса: 0/2 = 12, 1/2 = 62, 2/2 = 0; sapsanexcc (43) и samurai-exchange (42) имеют 3/6 KYC/AML наравне с onlycrypto (81).",
+        "assumptions": [],
+        "alternative_explanations": [],
+        "limitations": []
+      },
+      {
+        "id": "C09",
+        "question_id": "Q03",
+        "statement": "Поверхность (а) — страница обменника /{slug} (D9JA2YpB.js, BFmkijY2.js, 4_nC0-fV.js, LeybThXk.js, xbzeENFZ.js) — полностью подтверждена на 74/74 SSR-карточках: (1) ExchangerPageHeader и ExchangerCtaCard выводят trustScore (или «—») с двухцветной раскраской >=70 → #00b774 (S2, 35/74), <70 → #ff652b (S0, 39/74, включая alfabitorg 32), причём в CTA нет чипа «Временно недоступен» (вместо этого дизейблится кнопка «Перейти к обмену»); (2) статус-чипы PolicySignalChips из BFmkijY2.js:M() выводят 2 чипа («Возврат: {n} из 6» с 6-полосным RefundCoverageIndicator и нейтральным стилем S1 + «Проверка KYC и AML: {ts3.chips[code]}» со стилем S4 для refund_no_docs, S3 оранжевым warn для no_refund и S1 для остальных, с суффиксом срока «за ...» при chip_term.firm===true для refund_no_docs/refund_after_docs; 74/74 совпадений с dom.ch); (3) мета-чипы шапки показывают доступность, города (1+cityExtra), внешнее число отзывов (reviewsTotal) и споры (BFmkijY2.js:O()); (4) TrustScore + TrustGauge рисуют 5-цветную дугу (#FF0000→#00D53F), вердикт по порогам (74/74 совпадений с dom.vd) и 4 под-счётчика; (5) ExchangerTrustSignalsTable выводит «27 декабря 2026 Методика v1.1 Как считается» (дефолт methodologyVersion=\"v1.1\" у 74/74) и сворачивает группы начиная с 3-й (ds=2); (6) TrustScoreChart красит точки двухцветно (>=70 #00b774 / #ff652b); (7) ExchangerFaq рендерит listing.faq (73/74 стандартный шаблон + аномалия alfabitorg).",
+        "status": "CALCULATED",
+        "evidence": [
+          "S07",
+          "S09",
+          "S10",
+          "S11",
+          "S12",
+          "S13",
+          "S14"
+        ],
+        "calculation": "Поэлементная сверка кода и словаря с SSR DOM [EXCHANGERS_74]: dom.ht (74/74), dom.hs (74/74), dom.ct пуст/совпадает с шапкой (74/74), dom.vd (74/74), dom.ch воспроизведён функцией M() с точностью 74/74, common_xts_meta_all_74 (74/74), faq_trust_template_matches (73/74 + 1 аномалия alfabitorg).",
+        "assumptions": [],
+        "alternative_explanations": [],
+        "limitations": [
+          "Тексты строк внутри раскрываемой таблицы ExchangerTrustSignalsTable и поле data.summary не выгружены пообменно в D09."
+        ]
+      },
+      {
+        "id": "C10",
+        "question_id": "Q03",
+        "statement": "Поверхность (б) — карточка каталога /exchangers и блок похожих обменников (ExchangerCatalogCard в CwQWRun5.js, ExchangerSimilarBlock в D9JA2YpB.js, BFmkijY2.js:B()) — подтверждена на 74/74 карточках по чипам и на 41/41 заполненных cat.rows: (1) чипы слева показывают «Временно недоступен» (available===false, 24/74), город «{city} +{city_extra}», «Есть лицензия» (has_license===true, 1/74 alfabitorg) и чип споров из B() («Споры: не отслеживаются» 2/74, «1 спор» с классом --warning 6/74, «Нет споров» 66/74; 74/74 совпадений с cat.chips); (2) 4 строки справа: «Trust Score» с классом xc-row--{trust_tier??\"unknown\"} (различает high/moderate/risk/unknown, 41/41 совпадений в cat.rows), «Возврат» («{score} из 6 · {label}» при score>0 или «{label}», где score>=3 → «Возврат описан» positive 22/74, score 1..2 → «Возврат описан частично» neutral 37/74, score=0 и есть discretion/has_aml → «Возврат на усмотрение сервиса» neutral 13/74, score=0 и все not_covered → «Возврат не описан» neutral 2/74), «KYC» (5 бэкенд-подписей с тонами danger/warning/neutral/positive) и «Проверка AML» (строго по aml_outcome: freeze → «Могут заморозить средства» danger 5/5, manual_review → «На усмотрение сервиса» neutral 69/69); (3) порядок каталога в снимке 8 — 50 доступных (cat_pos 1..50) + 24 недоступных (cat_pos 51..74), строго по убыванию trust_score внутри каждой группы.",
+        "status": "CALCULATED",
+        "evidence": [
+          "S07",
+          "S08",
+          "S10",
+          "S12",
+          "S14"
+        ],
+        "calculation": "Проверка 74/74 cat.chips, 41/41 непустых cat.rows, 74/74 p.refund.label/tone, 74/74 p.aml.label/tone и монотонности (available DESC, trust_score DESC) по cat_pos 1..74.",
+        "assumptions": [],
+        "alternative_explanations": [],
+        "limitations": [
+          "В D09 колонка cat.rows заполнена только у 41/74 карточек (у остальных 33 пуста).",
+          "Различие между «Без обязательного KYC» (atm24pro) и «KYC по риску» (nimlabeu и др.) не объясняется колонками D09 без поля kyc_info.triggers."
+        ]
+      },
+      {
+        "id": "C11",
+        "question_id": "Q03",
+        "statement": "Поверхность (в) — таблица направлений (ExchangeTable, DirectionExchangerCard, DirectionExchangerConditions, TrustScoreTabs в 4_nC0-fV.js, BFmkijY2.js:A()/E()/M() и словарь xbzeENFZ.js) — по клиентскому коду формирует: (1) фильтр-табы TrustScoreTabs (0 «Все», 35+, 70+, 85+, скрывающие пороги без обменников); (2) верхние плашки «Макс. доверие» (is_best_choice, фон rgba(0,183,116,0.1)) и «Лучший курс» (is_best_price), включая комбинированный режим «both», с жёстким приоритетом сортировки both(0) < best_choice(1) < best_price(2) < остальные(3); (3) трёхцветную+серую раскраску trust_score (>=70 #00b774, 35..69 #ff652b, <35 #f01d2b, не число rgba(0,0,0,0.5)); (4) те же 2 чипа политики M() («Возврат: X из 6» + «Проверка KYC и AML: ...»); (5) отрицательное отклонение курса по price_score (если <1 и отклонение >=0.01%), а также метки successRate, avgProcessingTime и лимитов; (6) раскрываемую панель DirectionExchangerConditions с таблицами refundRows (Обещан, Решает сервис, Удержание) и checkRows (Когда остановят + riskNote, Когда попросят, Что попросят, Срок проверки, С документами, Без документов, Не вернут), цитатами evidence со ссылками на документы и подвалом «единые правила от 12.11.2026».",
+        "status": "FACT",
+        "evidence": [
+          "S03",
+          "S07",
+          "S11",
+          "S12"
+        ],
+        "calculation": null,
+        "assumptions": [],
+        "alternative_explanations": [],
+        "limitations": [
+          "Локальные снимки D09 не содержат SSR HTML страниц направлений, поэтому проверка для поверхности (в) основана на коде /_nuxt/*.js и словаре RU i18n."
+        ]
+      },
+      {
+        "id": "C12",
+        "question_id": "Q03",
+        "statement": "Различие бэкенд-подписей каталога «Без обязательного KYC» (tone=positive, atm24pro) и «KYC по риску» (tone=neutral, nimlabeu и ещё 18 обменников) при полностью совпадающих в D09 полях p.ki.* (freeze_on_refusal=0, mode=optional, no_kyc=0, regulator_on_refusal=0, required_always=0) указывает на участие скрытого в таблице D09 поля kyc_info.triggers (используемого в BFmkijY2.js:L() и A()); остальные 4 правила p.kyc.label точно определяются иерархией: refund_standard_no_kyc===false → «Возврат только после KYC» (danger, 2/74) > mode==\"required\" или required_always===true → «KYC обязателен» (warning, 8/74) > freeze_on_refusal===true → «Заморозка средств при отказе от KYC» (warning, 42/74) > mode==\"depends_on_amount\" → «KYC при крупных суммах» (neutral, 2/74).",
+        "status": "INFERENCE",
+        "evidence": [
+          "S07",
+          "S14"
+        ],
+        "calculation": "По 74 строкам [EXCHANGERS_74] первые 4 ветки точно разделяют 2 + 8 + 42 + 2 = 54 обменника; оставшиеся 20 обменников имеют идентичные p.ki.* (19 «KYC по риску» + 1 atm24pro «Без обязательного KYC»).",
+        "assumptions": [
+          "На бэкенде классификация «Без обязательного KYC» vs «KYC по риску» использует массив kyc_info.triggers (например, отсутствие триггера aml_risk или пустой массив triggers)."
+        ],
+        "alternative_explanations": [
+          "Бэкенд может использовать поле kyc_info.summary или ручную метку профиля."
+        ],
+        "limitations": [
+          "Поля kyc_info.triggers и kyc_info.summary не выгружены в таблицу D09."
+        ]
+      },
+      {
+        "id": "C13",
+        "question_id": "Q04",
+        "statement": "Независимая ревизия 9 конфликтов из docs/knowledge (D05) на массиве из 9 снимков (666 записей), 71 score_changes и 74 SSR-карточек полностью подтвердила 7 пунктов (#1 версии v1.4/v1.3/v1.1; #2 веса v1.3 против /methodology v1.4; #5 споры только BestChange при 0 внутренних; #6 упоминание отзывов в 74/74 FAQ при нулевом вкладе; #7 расхождение плашек /methodology с чипами M() и строками каталога; #8 расхождение aml_check.code с aml_outcome/aml_recover_path на 5 freeze и 69 manual_review; #9 «KYC обязателен» при kyc_mode=optional у alfabitorg и crystalmoney) и уточнила 2 пункта (#3 и #4): по данным подтверждены нулевой вклад скорости/завершаемости и 4 счётчика 6/6/4/2, а в снимке 8 распределение каталога изменилось на 50 доступных + 24 недоступных (в D05 для снимка 7 было 49 + 25 из-за перехода atm24pro в available=1); однако дословные тексты страниц /rating, /partners, /about, /faq и /blog не верифицируются без их HTML в выгрузке.",
+        "status": "CALCULATED",
+        "evidence": [
+          "S05",
+          "S06",
+          "S07",
+          "S10",
+          "S12",
+          "S13",
+          "S14",
+          "S15",
+          "S16"
+        ],
+        "calculation": "Проверка всех 9 пунктов D05 на D06–D09: score_changes ver=v1.3 (71/71, 2026-11-27..2026-12-26); xts__meta v1.1 (74/74); freeze (5): 2 service_decides + 2 not_described + 1 refund_after_docs; manual_review (69): 17 refund_no_docs + 21 refund_after_docs (=38) + 18 service_decides + 12 no_refund + 1 not_described; available в снимке 8: 50/24.",
+        "assumptions": [],
+        "alternative_explanations": [],
+        "limitations": [
+          "HTML страниц /rating, /partners, /about, /faq и /blog, а также полный текст FAQ sapsanexcc не входят в D06–D09."
+        ]
+      },
+      {
+        "id": "C14",
+        "question_id": "Q04",
+        "statement": "Сверх списка docs/knowledge независимо выявлены 7 значимых расхождений в данных и вычисляемых сигналах: (1) инверсия знака в под-счётчике «KYC / AML» (aml_outcome_freeze и kyc_freeze_on_refusal добавляют по +1) и недостижимость 5/6–6/6; (2) недостижимость 2/2 в «Качестве сервиса» (no_support_silence=unknown у 74/74); (3) ложноположительный сигнал s.aml.aml_outcome_refund=true у 68/74 обменников (строго там, где aml_recover_path=described, хотя у всех 68 aml_outcome=manual_review, включая 12 с чипом «могут не вернуть» и 18 с «решает сервис», при подписи фильтра «Вернут деньги при AML-блоке»); (4) расхождение числа отзывов в шапке (reviewsTotal) и c.total_reviews_count у 71/74 обменников, из-за чего 9 обменников с 575–16 404 отзывами в шапке проваливают min_reviews_100 (bitcoinobmennik, changeproject, cripthub, crystalmoney, echange, exway, multikassa, onlycrypto, ru-bas); (5) маскирование s.reviews_disputes.no_disputes=true в под-счётчике «Отзывы» при untracked (eecrypto, samurai-exchange); (6) внутренний бэкенд-флаг несоответствия p.ac.review_reasons=[\"refund_scenario_e_mismatch\"] у 19/74 обменников; (7) зеркальный конфликт KYC у xchaingerapp (kyc_mode=required даёт −2 в балле, хотя kyc_required_always=0).",
+        "status": "CALCULATED",
+        "evidence": [
+          "S12",
+          "S14"
+        ],
+        "calculation": "Прямые подсчёты по 74 строкам [EXCHANGERS_74]: aml_outcome_refund=1 (68/74); dom.hm reviews != c.total_reviews_count (71/74; совпали только eecrypto 2, lemoonpl 1, samurai-exchange 2); dom.hm>=100 при c.total_reviews_count<100 (9/74); review_reasons=@23 (19/74); xchaingerapp (mode=required, required_always=0).",
+        "assumptions": [],
+        "alternative_explanations": [
+          "Расхождение reviewsTotal и c.total_reviews_count вероятно вызвано агрегацией отзывов с нескольких площадок для шапки при использовании подмножества (например, одной площадки или окна) в canonical_signals."
+        ],
+        "limitations": []
+      },
+      {
+        "id": "C15",
+        "question_id": "Q04",
+        "statement": "Сверх списка docs/knowledge выявлены 6 противоречий в UI-коде, словаре i18n и SSR HTML относительно /methodology: (1) четвёртая дата правил — захардкоженная строка «единые правила от 12.11.2026» в xbzeENFZ.js (ts3.checkSource/checkSourceWithQuote); (2) несогласованные цветовые палитры балла между поверхностями (2 цвета в шапке/CTA/графике — alfabitorg 32 оранжевый; класс risk в каталоге; 3 цвета + серый в таблице направлений); (3) чип no_refund («могут не вернуть») выводится оранжевым (tone=warn, #ff652b), а не красным (danger), хотя стиль danger в PolicySignalChips описан, но нигде не возвращается функцией M(); (4) расхождение названия красного уровня у alfabitorg между .verdict («Низкий уровень доверия») и FAQ («уровень риска»); (5) отсутствие в коде BFmkijY2.js/4_nC0-fV.js красной зоны комиссии возврата >=20% и зелёной плашки «Без удержания», заявленных на /methodology (хотя legacy-ключи exchange.table.signals.chips.feeNone/feeMax/amlFreeze и др. сохранились в xbzeENFZ.js, а в снимках есть fee_max_pct=0, 20, 30, 90%); (6) мелкое расхождение нейтральных стилей чипов в PolicySignalChips (border rgba(0,0,0,0.04), bg #f7f8fa) и BFmkijY2.js:G() (border rgba(0,0,0,0.06), bg rgba(0,0,0,0.04)).",
+        "status": "FACT",
+        "evidence": [
+          "S03",
+          "S07",
+          "S10",
+          "S11",
+          "S12",
+          "S13",
+          "S14"
+        ],
+        "calculation": null,
+        "assumptions": [],
+        "alternative_explanations": [],
+        "limitations": []
+      },
+      {
+        "id": "C16",
+        "question_id": "Q04",
+        "statement": "В массиве из 9 полных снимков (666 записей) зафиксированы системные пробелы наполнения и наблюдаемости: route_signals пуст в 100% записей (0/666); внутренние споры (unresolved_issues_count, resolved_issues_count) равны 0 в 100%; support_silence_complaints_last_30d, user_satisfaction_rate и legal_address равны null в 100%; метрики скорости (eta_p50_minutes, eta_p90_minutes, avg_execution_minutes) заполнены лишь у 3/74 обменников (4.1% — btcchange24com, catchange, waybit); в [SCORE_CHANGES_71] три записи от 2026-11-27 (btcchange24com, ff, multixchange) выпали из 30-дневного окна между снимками 0 и 1, а в снимках 1..8 появилась 1 новая запись (ff 2026-12-26).",
+        "status": "CALCULATED",
+        "evidence": [
+          "S13",
+          "S14",
+          "S15",
+          "S16"
+        ],
+        "calculation": "Подсчёт заполненности колонок [EXCHANGERS_74] и [SCORE_CHANGES_71]: route_signals_nonempty=0; 3/74 = 4.05% с заполненными eta/avg_execution; score_changes: 67 в all_9 + 3 только в snap 0 + 1 в snaps 1..8 = 71 уникальная запись (70 в snap 0, по 68 в snaps 1..8).",
+        "assumptions": [],
+        "alternative_explanations": [],
+        "limitations": []
+      }
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "source_id": "D01",
+        "location": "task.md, весь текст задания"
+      },
+      {
+        "id": "S02",
+        "source_id": "D04",
+        "location": "attachments/0/nadoswap-sources.md, разделы 1–3 (список /_nuxt/*.js, SSR-источники, файлы снимков)"
+      },
+      {
+        "id": "S03",
+        "source_id": "D05",
+        "location": "attachments/1/trustscore-methodology.md, раздел 1 (официальная методика v1.4, сценарии A–F, уровни доверия, запасной расчёт, плашки)"
+      },
+      {
+        "id": "S04",
+        "source_id": "D05",
+        "location": "attachments/1/trustscore-methodology.md, раздел 2 (числовые веса v1.3 и поля с нулевым вкладом)"
+      },
+      {
+        "id": "S05",
+        "source_id": "D05",
+        "location": "attachments/1/trustscore-methodology.md, разделы 3–4 (прочие разделы сайта и Conflict Log п. 1–9)"
+      },
+      {
+        "id": "S06",
+        "source_id": "D06",
+        "location": "attachments/extract-0.md (проверка актуальности https://nadoswap.com/methodology от 2026-12-27T17:24:56Z, SHA-256)"
+      },
+      {
+        "id": "S07",
+        "source_id": "D07",
+        "location": "attachments/extract-1.md, чанк BFmkijY2.js (функции g, A, q, L, M, E, Z, O, B, G)"
+      },
+      {
+        "id": "S08",
+        "source_id": "D07",
+        "location": "attachments/extract-1.md, чанк CwQWRun5.js (компонент ExchangerCatalogCard)"
+      },
+      {
+        "id": "S09",
+        "source_id": "D07",
+        "location": "attachments/extract-1.md, чанк LeybThXk.js (компонент ExchangerFaq)"
+      },
+      {
+        "id": "S10",
+        "source_id": "D07",
+        "location": "attachments/extract-1.md, чанк D9JA2YpB.js (ExchangerPageHeader, ExchangerCtaCard, TrustGauge, TrustScore, ExchangerTrustSignalsTable, TrustScoreChart, TrustLayer, ExchangerSimilarBlock, ListingExchangerPage)"
+      },
+      {
+        "id": "S11",
+        "source_id": "D07",
+        "location": "attachments/extract-1.md, чанк 4_nC0-fV.js (TrustScoreTabs, RefundCoverageIndicator, SignalChipLabel, SignalConditionContent, DirectionExchangerConditions, PolicySignalChips, DirectionExchangerCard, ExchangeTable)"
+      },
+      {
+        "id": "S12",
+        "source_id": "D08",
+        "location": "attachments/extract-2.md, словарь RU i18n xbzeENFZ.js (секции exchanger, exchangers_card, signals, exchange_table)"
+      },
+      {
+        "id": "S13",
+        "source_id": "D09",
+        "location": "attachments/extract-3.md, шапка метаданных (9 снимков, 666 записей, common_xts_meta_all_74, style_legend, faq_trust_template_matches, faq_trust_anomalies)"
+      },
+      {
+        "id": "S14",
+        "source_id": "D09",
+        "location": "attachments/extract-3.md, секции [VOCAB] и [EXCHANGERS_74] (74 обменника снимка 20261227-165841-wrqttx)"
+      },
+      {
+        "id": "S15",
+        "source_id": "D09",
+        "location": "attachments/extract-3.md, секция [SCORE_CHANGES_71] (71 уникальная запись истории изменений балла)"
+      },
+      {
+        "id": "S16",
+        "source_id": "D09",
+        "location": "attachments/extract-3.md, секция [CROSS_SNAPSHOT_DIFFS_80] (все межснимочные отличия снимков 0..7 от снимка 8)"
+      }
+    ],
+    "details": "# Полный технический разбор формирования балла TrustScore и подписей карточек Nadoswap\n\n## 1. Исходные данные и методология независимой проверки\n\nИсследование выполнено строго по переданному согласованному снимку материалов (`D01`–`D09`), без сетевых обращений и модификации файлов:\n- **База знаний (опорный материал, подлежащий проверке):** `D04` (`nadoswap-sources.md`), `D05` (`trustscore-methodology.md`, охват — 8 снимков / 592 записи).\n- **Первичные артефакты для независимой верификации:**\n  - `D06`: фиксация актуальности `https://nadoswap.com/methodology` (`v1.4 · обновлено 06.10.2026`, UTC `2026-12-27T17:24:56Z`).\n  - `D07`: исходный код 5 ключевых клиентских чанков (`BFmkijY2.js`, `CwQWRun5.js`, `LeybThXk.js`, фрагменты `D9JA2YpB.js` и `4_nC0-fV.js`).\n  - `D08`: словарь русской локализации (`xbzeENFZ.js`).\n  - `D09`: полная декодируемая выгрузка всех **9 полных снимков** `storage/app/nadoswap/*` (`2026-12-26T14:23:29Z` … `2026-12-27T16:58:41Z`, **666 записей** = 9 × 74 обменника, `0` ошибок; неполный снимок `20261227-155956-nbkjfd` исключён), **71 уникальной записи `score_changes`** и извлечённого **SSR DOM 74 страниц обменников и 74 карточек каталога**.\n- **Воспроизводимость:** все расчёты вручную проверены по таблицам `D09` и оформлены в автономный скрипт стандартной библиотеки Python 3 `extras[\"analysis.py\"]` (читает словарь документов из `stdin`, реконструирует все 9 снимков из `[EXCHANGERS_74]` + `[CROSS_SNAPSHOT_DIFFS_80]`, верифицирует формулу балла на 666 записях, 71 запись `score_changes`, 4 под-счётчика, SSR-чипы/стили/вердикты и каталог).\n\n---\n\n## 2. Q01 — Формула `trust_score`, уровни `trust_tier`, запасной расчёт и нулевые/неразделимые поля\n\n### 2.1. Точная аддитивная формула (методика `v1.3`, подтверждена на 666/666 записях)\n\n$$\\text{TrustScore} = 50 + w_{\\text{aml\\_outcome}} + w_{\\text{aml\\_recover}} + w_{\\text{kyc\\_mode}} + w_{\\text{kyc\\_aml\\_refund}} + \\sum_{s \\in \\{A,B,C,E,F\\}} w_s(\\text{firm}) + w_{\\text{disputes}}$$\n\n| Компонент | Точное поле (`profile.json` / `canonical_signals`) | Значение | Вес | Частота в снимке 8 (74) | Источник доказательства | Статус доказанности |\n|---|---|---|---:|---:|---|---|\n| База | — | всегда | `50` | 74/74 | `D05`, `D09` (`cryptoxchange`: `None → 50`) | Подтверждено на 666/666 |\n| Исход AML | `c.aml_outcome` / `p.ri.aml_outcome` | `manual_review` | `+4` | 69/74 | `D09` (`cryptoxchange` +4; `garantiya`/`btcchange24com` +18) | Подтверждено на 666/666 (сдвиг от «не описан» — по 1 записи) |\n| Исход AML | `c.aml_outcome` / `p.ri.aml_outcome` | `freeze` | `−14` | 5/74 | `D09` (`garantiya`, `btcchange24com`: `freeze→manual_review +18`) | Подтверждено на 666/666 |\n| Исход AML | `c.aml_outcome` | `not_described` / `null` | `0` | 0/74 | `D09` (`cryptoxchange` 2026-12-08) | Только по 1 переходу `score_changes` |\n| Исход AML | `c.aml_outcome` | `refund` («вернут») | `UNKNOWN` | 0/74 | — | Не наблюдалось в снимках |\n| Выход из AML | `c.aml_recover_path` / `p.ri.aml_recover_path` | `described` | `+8` | 68/74 | `D09` (`garantiya`, `btcchange24com`, `cryptoxchange`: `+8`) | Подтверждено на 666/666 |\n| Выход из AML | `c.aml_recover_path` | `unclear` | `0` | 5/74 | `D09` (`alfabitorg`, `atm24pro`, `lemoonpl`, `nimlabeu`, `samurai-exchange`) | Подтверждено на 666/666 |\n| Выход из AML | `c.aml_recover_path` | `denied` | `0` *(совместно с `fee=15%`)* | 1/74 | `D09` (`sapsanexcc`: `50−14+0+2+2+3=43`) | Неразделимо по данным с `fee_max_pct=15` |\n| Режим KYC | `c.kyc_mode` / `p.ki.mode` | `optional` / `depends_on_amount` | `+2` | 63 + 5 = 68/74 | `D09` (`cryptoxchange` +2; `crystalmoney`/`multixchange` ±4) | Подтверждено на 666/666 |\n| Режим KYC | `c.kyc_mode` / `p.ki.mode` | `required` | `−2` | 6/74 | `D09` (`crystalmoney` +4; `multixchange` ±4) | Подтверждено на 666/666 |\n| Режим KYC | `c.kyc_mode` | `no_kyc` (`p.ki.no_kyc=true`) | `UNKNOWN` | 0/74 | — | Не наблюдалось в снимках |\n| Возврат AML без KYC | `c.kyc_refund_aml_no_kyc` / `p.ki.refund_aml_no_kyc` | `true` (`1`) | `+4` | 15/74 | `D09` (`cryptoxchange` +4; `waybit` −4) | Подтверждено на 666/666 |\n| Возврат AML без KYC | `c.kyc_refund_aml_no_kyc` | `false` (`0`) / `null` | `0` | 33 + 26 = 59/74 | `D09` (`uniochangecom` `null→false` 0; `ex-money` snap 0→8 `0→null` 0) | Подтверждено на 666/666 |\n| Сценарий `A` | `p.sc.A` (`refund_info.scenarios.A.status`) | `firm` | `+1` | 25/74 | `D09` (`easyswap`, `yaobmen`, `bitcoinbox`) | Подтверждено на 666/666 |\n| Сценарий `B` | `p.sc.B` | `firm` | `+2` | 22/74 | `D09` (`ex-money` +2, `24paybanks` −2, `monetkins` ±2) | Подтверждено на 666/666 |\n| Сценарий `C` | `p.sc.C` | `firm` | `+3` | 23/74 | `D09` (`yaobmen`, `bitcoinbox`) | Подтверждено на 666/666 |\n| Сценарий `D` | `p.sc.D` | `firm` | `UNKNOWN` | 0/74 (12 `discretion`, 62 `not_covered`) | — | Не наблюдалось в снимках |\n| Сценарий `E` | `p.sc.E` | `firm` | `+4` | 38/74 | `D09` (`coins-black` −4, `waybit` −4, `bitcoinbox`) | Подтверждено на 666/666 |\n| Сценарий `F` | `p.sc.F` | `firm` | `+3` | 28/74 | `D09` (`coins-black` −3, `uniochangecom` −3, `cryptoxchange`) | Подтверждено на 666/666 |\n| Сценарии `A`–`F` | `p.sc.*` | `discretion` / `not_covered` | `0` | все прочие | `D09` | Подтверждено на 666/666 |\n| Сценарии `A`–`F` | `p.sc.*` | `refusal` (`explicit_refusal=true`) | `UNKNOWN` | 0/74 | — | Не наблюдалось в снимках |\n| Открытые споры | `c.open_disputes_count` / `p.open_disputes` | `0` / `1` / `2` | `0` / `−6` / `−10` | 68 / 6 / 0 (snap 0: `ff`=2) | `D09` (`alfabitorg`, `ff`, `onemoment`, `garantiya`, `tsunami` и др.) | Подтверждено на 666/666 и 38 записях `score_changes` |\n| Открытые споры | `c.open_disputes_count` | `≥ 3` | `UNKNOWN` | 0/74 | — | Не наблюдалось (штраф нелинейный: −6, затем −4) |\n\n**Верификация на 9 снимках и `score_changes`:**\n- Снимок 8 (`20261227-165841-wrqttx`): **74/74** совпадений `calc_score == p.trust_score == c.trust_score`.\n- Снимки 0–7 (с реконструкцией по `[CROSS_SNAPSHOT_DIFFS_80]`): единственное изменение балла — `ff` в снимке 0 (`open_disputes_count = 2` → `59`, в снимках 1–8 `open_disputes_count = 1` → `63`, `+4`). Итого **666/666** точных совпадений (`MAE = 0.0`, `RMSE = 0.0`).\n- `[SCORE_CHANGES_71]`: 71 уникальная запись (67 во всех 9 снимках, 3 только в снимке 0 от `2026-11-27`, 1 в снимках 1–8 от `2026-12-26`); 13 стартовых записей (`old=null`, из них 2 с `cause`: `onemoment` −6, `yaobmen` +6) и **58 переходов** (`old!=null`) — все **58/58** точно объясняются суммой весов модели.\n\n### 2.2. Уровни `trust_tier` и запасной расчёт (`null`/`0`)\n- `85–100`: `Максимальный уровень доверия` (`0/74`, макс. балл `81` у `onlycrypto`).\n- `70–84`: `high` → `Высокий уровень доверия` (`35/74`, `315/666`, диапазон `70–81`).\n- `35–69`: `moderate` → `Умеренный уровень доверия` (`38/74`, `342/666`, диапазон `38–69`).\n- `1–34`: `risk` → `Низкий уровень доверия` (`1/74`, `9/666` — `alfabitorg`, балл `32`).\n- `0` / `null`: не наблюдались (`0/666`). По коду `D07`: шапка/CTA показывают `—` оранжевым `#ff652b`, каталог — `—` с классом `xc-row--unknown`, таблица направлений — `—` серым `rgba(0,0,0,0.5)`. По `D05` (анализ `D9JA2YpB.js`), в блоке «Обзор надёжности» при `null` считается запасной процент `Math.round(E.score / E.total * 100)` по доле `true` в `computed_signals`, а «Недостаточно данных» выводится только при значении `0`.\n\n### 2.3. Поля с подтверждённым нулевым вкладом в `trust_score`\nПодтверждены по 666 записям (включая межснимочные изменения без сдвига балла): `refund_info.fee_max_pct` (`null, 0, 1, 2, 5, 10, 12, 20, 30, 90%`; для `15%` см. `sapsanexcc`), `refund_info.aml_gated`, `refund_info.has_aml`, `refund_info.coverage_score`, все поля `refund_info.aml_check.*`, `kyc_required_always` (у `alfabitorg` и `crystalmoney` = `1`, но балл берётся от `kyc_mode=optional` → `+2`), `kyc_freeze_on_refusal`, `kyc_regulator_on_refusal`, `kyc_refund_standard_no_kyc` (`false` vs `null`), `license_status` (`licensed` у `alfabitorg`), счётчики отзывов (`total_reviews_count` и `total_reviews_last_30d` менялись у 46 обменников между снимком 0 и 8, `negative_reviews_*` менялись у `ff`), `delay_complaints_last_30d`, метрики скорости (`eta_p50/p90`, `avg_execution_minutes` менялись у `catchange`), `on_bestchange` (менялся `0→1` у `mchanger`), `on_trustpilot`, `office_address_present`, `available` (менялся у 5 обменников), `disputes_state`.\n\n---\n\n## 3. Q02 — Формирование 4 под-счётчиков и их соотношение с `trust_score`\n\n| Под-счётчик | Точное правило формирования | Покрытие верификации | Наблюдаемый диапазон | Связь с `trust_score` |\n|---|---|---|---|---|\n| **Возвраты (`X из 6`)** | `p.ri.coverage_score` = число `firm` среди `p.sc.A..F` | **74/74** | `0/6` (12), `1/6` (16), `2/6` (21), `3/6` (11), `4/6` (10), `5/6` (4), `6/6` (0) | Частично коррелирует, но равновесный (+1 за каждый сценарий), а в `trust_score` веса неравны (`1/2/3/4/3`) |\n| **KYC / AML (`Y из 6`)** | Число `== true` среди 6 сигналов: `s.aml.aml_outcome_freeze`, `s.aml.aml_outcome_manual_review`, `s.aml.aml_outcome_refund`, `s.aml.aml_outcome_unclear`, `s.kyc.kyc_not_required`, `s.kyc.kyc_outcome_described` | **74/74** | `2/6` (7), `3/6` (23), `4/6` (44), `5/6` и `6/6` (0 — структурно недостижимы) | **Инверсия знака:** негативный `freeze` (`−14` в балле) и `kyc_freeze_on_refusal` (`0` в балле) дают **+1**; `kyc_refund_aml_no_kyc` (`+4`) не входит вообще |\n| **Отзывы (`Z из 4`)** | Число `== true` среди `s.reviews.min_reviews_100`, `s.reviews.no_negative_7d`, `s.reviews_disputes.no_disputes`, `s.reviews_disputes.no_negative_30d`, но при `p.disputes_state == \"untracked\"` сигнал `no_disputes` обнуляется (`eecrypto`, `samurai-exchange`) | **74/74** | `0/4` (3), `1/4` (10), `2/4` (2), `3/4` (16), `4/4` (43) | 3 из 4 сигналов имеют вес `0` в `trust_score`; бинарный `no_disputes` теряет разницу `−6` vs `−10` |\n| **Качество сервиса (`W из 2`)** | Число `== true` среди `s.quality.no_delay_complaints` и `s.quality.no_support_silence` (`s.performance.execution_under_30min` НЕ входит!) | **74/74** | `0/2` (12), `1/2` (62), `2/2` (0 — `no_support_silence=unknown` у 74/74) | Оба сигнала имеют вес **`0`** в `trust_score` |\n\nТочные зависимости вычисляемых сигналов (74/74): `s.aml.aml_outcome_refund == (c.aml_recover_path == \"described\")`, `s.kyc.kyc_outcome_described == (c.kyc_freeze_on_refusal == 1)`, `s.kyc.kyc_not_required == (c.kyc_mode != \"required\" and not c.kyc_required_always)`, `s.reviews.min_reviews_100 == (c.total_reviews_count >= 100)`. Остальные **11 из 23** `computed_signals` (`s.refund.*`, `s.legalization.*`, `s.licenses.*`, `s.performance.*`, `s.sources.*`) в под-счётчики не входят.\n\n---\n\n## 4. Q03 — Полная трассировка подписей, плашек, цветов и вердиктов по 3 UI-поверхностям\n\n### 4.1. Поверхность (а): Страница обменника `/{slug}`\n1. **Шапка (`ExchangerPageHeader`, `D9JA2YpB.js`):**\n   - Балл `.exh__trust`: `trustScore ?? \"—\"`, 2 цвета: `>=70` → `#00b774` (`S2`, 35/74), `<70` → `#ff652b` (`S0`, 39/74, включая `alfabitorg` 32).\n   - Чипы политики (`PolicySignalChips` в `4_nC0-fV.js` + `BFmkijY2.js:M()`): если нет данных KYC, возврата и `aml_check` → `Политики не найдены`; иначе всегда 2 чипа (74/74 совпадений с `dom.ch`):\n     - `Возврат: {n} из 6` (`n = clamp(coverage_score ?? 0, 0, 6)`), стиль `neutral` (`S1`: `border rgba(0,0,0,0.04)`, `bg #f7f8fa`, `color rgba(0,0,0,0.5)`), индикатор `RefundCoverageIndicator` из 6 полос (`0 → #ff652b`, `>=4 → #00b774`, `1..3 → currentColor`).\n     - `Проверка KYC и AML: ...` по `aml_check.code ?? \"not_described\"`: `no_refund` → `могут не вернуть` (`warn`, `S3` `#ff652b`, 12/74); `refund_no_docs` → `вернут без документов` (`good`, `S4` `#00b774`, 17/74); `refund_after_docs` → `вернут после документов` (`neutral`, `S1`, 22/74); `service_decides` → `решает сервис` (`neutral`, `S1`, 20/74); `not_described` → `порядок возврата не описан` (`neutral`, `S1`, 3/74). Суффикс `за {срок}` (`g(chip_term, true, \"ru\")`) добавляется только при `chip_term.firm === true` и `code ∈ {refund_no_docs, refund_after_docs}`.\n   - Мета-чипы `.exh__meta-chips`: `Временно недоступен` (`available === false`), `Доступно в {1+cityExtra} городе/городах`, `{reviewsTotal} отзыв(а/ов)`, споры по `BFmkijY2.js:O()` (`Споры: не отслеживаются` / `Споры: нет данных` / `{n} спор(а/ов) · данные устарели` / `{n} спор(а/ов)` / `Нет споров`).\n2. **Блок CTA (`ExchangerCtaCard`, `D9JA2YpB.js`):** чип `TrustScore {trustScore ?? \"—\"}` (те же 2 цвета, 74/74 совпадений с шапкой), заголовок `Готовы перейти к {name}?`, те же `PolicySignalChips`, мета-чипы **без** `Временно недоступен`, кнопка `Перейти к обмену` (`disabled` при недоступности).\n3. **Обзор надёжности (`TrustScore` + `TrustGauge`, `D9JA2YpB.js`):** полукруг с 5-точечным градиентом (`#FF0000` 0%, `#FF612A` 22.6%, `#BCD700` 50%, `#0097FF` 75%, `#00D53F` 100%), число `Math.round(percent)`, вердикт `.verdict` (74/74 совпадений с `dom.vd`), `summary` и 4 якорные карточки под-счётчиков (`#trust-sig-{anchor}`).\n4. **Таблица сигналов (`ExchangerTrustSignalsTable`, `D9JA2YpB.js`):** мета-строка `27 декабря 2026 Методика v1.1 Как считается` (74/74, дефолт `v1.1`), 4 колонки, цветная точка `.xts__dot--{tone}`, первые 2 группы открыты (`ds=2`), подстроки цитат открытых споров.\n5. **График и журнал (`TrustScoreChart`, `TrustChangelog`):** 2-цветная раскраска точек (`>=70 #00b774 / #ff652b`).\n6. **FAQ (`ExchangerFaq`, `LeybThXk.js`):** массив `listing.faq` с бэкенда; 73/74 соответствуют единому шаблону доверия, у `alfabitorg` вместо «низкий уровень» выведено **`уровень риска`**.\n\n### 4.2. Поверхность (б): Карточка каталога `/exchangers` и «Похожие обменники» (`ExchangerCatalogCard`, `CwQWRun5.js`)\n- **Чипы (`.xc-card__chips`, 74/74 совпадений с `cat.chips`):** `Временно недоступен` (`--unavailable`, 24/74), `{city}` / `{city} +{city_extra}`, `Есть лицензия` (`has_license`, 1/74 `alfabitorg`), споры из `BFmkijY2.js:B()` (`--warning` при `tracked && open_disputes > 0`, 6/74).\n- **4 строки (`.xc-row`):**\n  - `Trust Score`: класс `xc-row--{trust_tier ?? \"unknown\"}`, значение `trust_score ?? \"—\"` (41/41 заполненных `cat.rows` совпадают).\n  - `Возврат`: префикс `{score} из 6 · ` при `score > 0`, 4 бэкенд-подписи (`Возврат описан` positive при `>=3`; `Возврат описан частично` neutral при `1..2`; `Возврат на усмотрение сервиса` neutral при `0` с `discretion`/`has_aml`; `Возврат не описан` neutral при `0` и всех `not_covered` — 74/74).\n  - `KYC`: 5 бэкенд-подписей (`Возврат только после KYC` danger — 2; `KYC обязателен` warning — 8; `Заморозка средств при отказе от KYC` warning — 42; `KYC при крупных суммах` neutral — 2; `KYC по риску` neutral — 19; `Без обязательного KYC` positive — 1 `atm24pro`, отличие от `nimlabeu` неразделимо без `kyc_info.triggers`).\n  - `Проверка AML`: строго по `aml_outcome` (`Могут заморозить средства` danger 5/5; `На усмотрение сервиса` neutral 69/69).\n- **Сортировка каталога (снимок 8):** 50 доступных (`cat_pos 1..50`) + 24 недоступных (`cat_pos 51..74`), внутри групп строго по убыванию `trust_score`.\n\n### 4.3. Поверхность (в): Таблица направлений (`ExchangeTable`, `DirectionExchangerCard`, `DirectionExchangerConditions`, `TrustScoreTabs` в `4_nC0-fV.js` и `BFmkijY2.js`)\n- **Фильтр `TrustScoreTabs`:** сегменты `0` (`Все`), `35+`, `70+`, `85+` (динамически скрываются, если нет обменников выше порога).\n- **Верхние плашки направления:** по `is_best_choice` (`Макс. доверие`, фон `rgba(0,183,116,0.1)`) и `is_best_price` (`Лучший курс`), с принудительной сортировкой `both (0) → best_choice (1) → best_price (2) → остальные (3)`.\n- **Балл TrustScore:** 3 цвета + серый (`>=70 #00b774`, `35..69 #ff652b`, `<35 #f01d2b`, `null rgba(0,0,0,0.5)`).\n- **Чипы политики:** та же функция `BFmkijY2.js:M()`.\n- **Отклонение курса:** по `price_score < 1` при отклонении `>= 0.01%`.\n- **Панель `DirectionExchangerConditions` (`BFmkijY2.js:A()/E()`):**\n  - Блок возврата: `Обещан` (сценарии `firm` в порядке `A,B,C,D,F,E`), `Решает сервис` (`discretion`, если есть), `Удержание` (`aml_refund_fee_pct`, `aml_refund_fee_cap`, `refund_fee_max_pct`/`fee_max_pct`, без цветовой подсветки).\n  - Блок проверки KYC/AML: `Когда остановят` (`aml_stop_pct`, `aml_stop_high_risk_pct` + `riskNote`), `Когда попросят` (`kyc_info.triggers`), `Что попросят` (`kyc_info.documents_requested`), `Срок проверки` (`kyc_info.max_days`), `С документами` (`aml_with_docs` + term), `Без документов` (`aml_no_docs` + term), `Не вернут` (`aml_no_refund`: `deadline`/`refusal`/`check_result`/`other`), цитаты `evidence` со ссылками `policyUrls` и подвал с датой **`единые правила от 12.11.2026`**.\n\n---\n\n## 5. Q04 — Ревизия Conflict Log (`docs/knowledge`) и новые расхождения\n\n### 5.1. Итоги проверки 9 конфликтов из `D05`\n1. **#1 (Версии `v1.4` vs `v1.3` vs `v1.1`):** ПОДТВЕРЖДЕНО на 9 снимках (71/71 `score_changes` = `v1.3`, 74/74 `.xts__meta` = `v1.1`, `/methodology` = `v1.4`), плюс найдена 4-я дата `12.11.2026` в `xbzeENFZ.js`.\n2. **#2 (Веса `v1.3` vs `/methodology` `v1.4`):** ПОДТВЕРЖДЕНО на 666/666 записях и 58/58 переходах.\n3. **#3 (Определение TrustScore и ранжирование на `/rating`, `/partners`, `/about`):** ЧАСТИЧНО ПОДТВЕРЖДЕНО (нулевой вес скорости/завершаемости доказан на 666 записях; каталог в снимке 8 — 50+24 вместо 49+25; тексты самих страниц `/rating`, `/partners`, `/about` не входят в `D06`–`D09`).\n4. **#4 (Счётчики в блоге vs карточки):** ПОДТВЕРЖДЕНО на 74/74 карточках (`6/6/4/2`; текст статьи блога — по `D05`).\n5. **#5 (Споры `/faq` vs BestChange):** ПОДТВЕРЖДЕНО на 666/666 записях (`unresolved/resolved_issues_count=0`, 38/38 споровых `score_changes` — BestChange).\n6. **#6 (Отзывы в FAQ vs расчёт балла):** ПОДТВЕРЖДЕНО на 74/74 карточках и 666 записях.\n7. **#7 (Плашки `/methodology` vs фактические чипы):** ПОДТВЕРЖДЕНО по коду и 74/74 SSR HTML (в `xbzeENFZ.js` найдены неиспользуемые legacy-ключи).\n8. **#8 (`aml_check.code` vs `aml_outcome`/`aml_recover_path`):** ПОДТВЕРЖДЕНО на 74/74 (5 `freeze`: 2 `service_decides`, 2 `not_described`, 1 `refund_after_docs`; 69 `manual_review`: 17 `refund_no_docs`, 21 `refund_after_docs`, 18 `service_decides`, 12 `no_refund`, 1 `not_described`).\n9. **#9 («KYC обязателен» vs `kyc_mode=optional`):** ПОДТВЕРЖДЕНО (`alfabitorg`, `crystalmoney`), плюс найден зеркальный случай `xchaingerapp` (`kyc_mode=required`, `required_always=0`).\n\n### 5.2. Новые расхождения и пробелы, выявленные независимо\n- **Инверсия знака в `KYC / AML` (`Y из 6`)** и структурный потолок `4/6` (невозможность `5/6` и `6/6`).\n- **Потолок `1/2` в «Качестве сервиса»** (`no_support_silence=unknown` у 74/74).\n- **Подмена семантики `s.aml.aml_outcome_refund`** (68/74 `true` при `manual_review`, включая 12 `no_refund`).\n- **Два разных числа отзывов у 71/74 обменников** (`reviewsTotal` в шапке vs `c.total_reviews_count`), из-за чего 9 обменников с 575–16 404 отзывами проваливают `min_reviews_100`.\n- **Маскирование `no_disputes=true` при `untracked`** в под-счётчике «Отзывы» (`eecrypto`, `samurai-exchange`).\n- **Флаг `p.ac.review_reasons=[\"refund_scenario_e_mismatch\"]` у 19/74 обменников.**\n- **Разные цветовые палитры балла на 3 поверхностях**, оранжевый `no_refund`, `уровень риска` vs `Низкий уровень доверия` в FAQ `alfabitorg`, отсутствие красной зоны комиссии `>=20%` и зелёной плашки «Без удержания», несовпадение нейтральных стилей чипа в `PolicySignalChips` и `BFmkijY2.js:G()`.\n- **Пробелы данных:** `route_signals` пуст (0/666), 0 внутренних споров, 100% null по `support_silence`/`user_satisfaction_rate`/`legal_address`, скорость заполнена только у 3/74 (4.1%).\n\n---\n\n## 6. Рекомендации по устранению расхождений\n1. Синхронизировать отображаемую версию методики (`v1.1` → актуальная, убрать хардкод `12.11.2026` и привести `/methodology` в соответствие с фактической формулой `v1.3` либо внедрить `v1.4`).\n2. Исправить агрегацию под-счётчика `KYC / AML` (исключить `aml_outcome_freeze` и взаимоисключающие флаги из положительной суммы; пересчитать знаменатель).\n3. Выровнять `s.aml.aml_outcome_refund` и фильтр «Вернут деньги при AML-блоке» с реальным `aml_outcome`/`aml_check.code`, а также разобрать 19 обменников с `refund_scenario_e_mismatch` и расхождения `kyc_mode` vs `kyc_required_always` (`alfabitorg`, `crystalmoney`, `xchaingerapp`).\n4. Унифицировать трёхцветную палитру TrustScore (включая красный `#f01d2b` для `<35` в шапке, CTA и на графике) и формулировку `risk` между `.verdict` и FAQ.\n5. Убрать упоминание влияния отзывов из шаблона FAQ либо отразить в формуле, а также синхронизировать источник числа отзывов между шапкой и `canonical_signals.total_reviews_count`.",
+    "extras": {
+      "analysis.py": "import json\nimport re\nimport sys\nfrom collections import Counter\n\n\ndef find_dataset_text(docs):\n    for doc in docs.values():\n        text = doc.get(\"text\", \"\")\n        if \"[VOCAB]\" in text and \"[EXCHANGERS_74]\" in text:\n            return text\n    raise RuntimeError(\"Dataset document with [VOCAB] and [EXCHANGERS_74] not found\")\n\n\ndef parse_dataset(text):\n    lines = text.splitlines()\n    sections = {}\n    cur = None\n    meta = []\n    for line in lines:\n        if line.startswith(\"[\") and line.endswith(\"]\"):\n            cur = line[1:-1]\n            sections[cur] = []\n        elif cur is None:\n            meta.append(line)\n        else:\n            if line.strip():\n                sections[cur].append(line)\n\n    vocab = {}\n    for line in sections[\"VOCAB\"]:\n        k, v = line.split(\"=\", 1)\n        vocab[k] = v\n\n    def decode_row(cols, raw_line):\n        parts = raw_line.split(\"|\")\n        return {c: vocab.get(p, p) for c, p in zip(cols, parts)}\n\n    ex_cols = sections[\"EXCHANGERS_74\"][0].split(\"|\")\n    exchangers = [decode_row(ex_cols, ln) for ln in sections[\"EXCHANGERS_74\"][1:]]\n\n    sc_cols = sections[\"SCORE_CHANGES_71\"][0].split(\"|\")\n    score_changes = [decode_row(sc_cols, ln) for ln in sections[\"SCORE_CHANGES_71\"][1:]]\n\n    df_cols = sections[\"CROSS_SNAPSHOT_DIFFS_80\"][0].split(\"|\")\n    diffs = [decode_row(df_cols, ln) for ln in sections[\"CROSS_SNAPSHOT_DIFFS_80\"][1:]]\n\n    return meta, vocab, exchangers, score_changes, diffs\n\n\ndef calc_trust_score(row):\n    score = 50\n    score += {\"manual_review\": 4, \"freeze\": -14, \"\": 0}[row[\"c.aml_outcome\"]]\n    score += {\"described\": 8, \"unclear\": 0, \"denied\": 0, \"\": 0}[row[\"c.aml_recover_path\"]]\n    score += {\"optional\": 2, \"depends_on_amount\": 2, \"required\": -2, \"\": 0}[row[\"c.kyc_mode\"]]\n    if row[\"c.kyc_refund_aml_no_kyc\"] == \"1\":\n        score += 4\n    for sc, w in ((\"A\", 1), (\"B\", 2), (\"C\", 3), (\"E\", 4), (\"F\", 3)):\n        if row[f\"p.sc.{sc}\"] == \"firm\":\n            score += w\n    disp = int(row[\"c.open_disputes_count\"] or \"0\")\n    if disp == 1:\n        score -= 6\n    elif disp == 2:\n        score -= 10\n    elif disp > 2:\n        raise ValueError(f\"Unexpected disputes count: {disp}\")\n    return score\n\n\ndef expected_tier(score):\n    if score >= 85:\n        return \"max\"\n    if score >= 70:\n        return \"high\"\n    if score >= 35:\n        return \"moderate\"\n    if score >= 1:\n        return \"risk\"\n    return \"none\"\n\n\ndef expected_verdict(score):\n    if score >= 85:\n        return \"Максимальный уровень доверия\"\n    if score >= 70:\n        return \"Высокий уровень доверия\"\n    if score >= 35:\n        return \"Умеренный уровень доверия\"\n    if score >= 1:\n        return \"Низкий уровень доверия\"\n    return \"Недостаточно данных\"\n\n\nUNITS = {\n    \"hours\": (\"час\", \"часа\", \"часов\"),\n    \"days\": (\"день\", \"дня\", \"дней\"),\n    \"business_days\": (\"рабочий день\", \"рабочих дня\", \"рабочих дней\"),\n    \"months\": (\"месяц\", \"месяца\", \"месяцев\"),\n}\n\n\ndef fmt_chip_term(term):\n    s = term[\"max\"]\n    if isinstance(s, int) or (isinstance(s, float) and s.is_integer()):\n        si = int(s)\n        p = 2 if 11 <= si % 100 <= 14 else (0 if si % 10 == 1 else (1 if 2 <= si % 10 <= 4 else 2))\n        u_str = str(si)\n    else:\n        p = 1\n        u_str = str(s).replace(\".\", \",\")\n    unit_word = UNITS[term[\"unit\"]][p]\n    mn = term.get(\"min\")\n    if mn is not None and mn != s:\n        mn_str = str(int(mn)) if (isinstance(mn, int) or (isinstance(mn, float) and mn.is_integer())) else str(mn).replace(\".\", \",\")\n        rng = f\"{mn_str}–{u_str}\"\n    else:\n        rng = u_str\n    return f\"за {rng} {unit_word}\"\n\n\nTS3_CHIPS = {\n    \"no_refund\": (\"Проверка KYC и AML: могут не вернуть\", \"S3\"),\n    \"refund_no_docs\": (\"Проверка KYC и AML: вернут без документов\", \"S4\"),\n    \"refund_after_docs\": (\"Проверка KYC и AML: вернут после документов\", \"S1\"),\n    \"service_decides\": (\"Проверка KYC и AML: решает сервис\", \"S1\"),\n    \"not_described\": (\"Проверка KYC и AML: порядок возврата не описан\", \"S1\"),\n}\n\n\ndef expected_policy_chips(row):\n    cov = max(0, min(6, int(row[\"p.ri.coverage_score\"] or \"0\")))\n    code = row[\"p.ac.code\"] or \"not_described\"\n    label, style = TS3_CHIPS[code]\n    suffix = \"\"\n    if row[\"p.ac.chip_term\"]:\n        ct = json.loads(row[\"p.ac.chip_term\"])\n        if ct.get(\"firm\") is True and code in (\"refund_no_docs\", \"refund_after_docs\"):\n            suffix = \" \" + fmt_chip_term(ct)\n    return f\"Возврат: {cov} из 6 [S1]; {label}{suffix} [{style}]\"\n\n\nSC_MAP = {\n    \"неверная сумма или сеть\": 1,\n    \"задержка платежа\": 2,\n    \"сбой обменника\": 3,\n    \"после AML-проверки\": 4,\n    \"отмена до обработки\": 3,\n}\n\n\ndef parse_cause_delta(cause):\n    total = 0\n    unknown = []\n    for raw_part in cause.split(\"; \"):\n        part = raw_part.strip()\n        if not part:\n            continue\n        if part.startswith(\"Исход AML:\"):\n            body = part.split(\":\", 1)[1].split(\"(\")[0].strip()\n            a, b = [x.strip() for x in body.split(\"→\")]\n            mp = {\"не описан\": 0, \"решает сервис\": 4, \"заморозка\": -14}\n            total += mp[b] - mp[a]\n        elif part.startswith(\"Выход из AML-проверки:\"):\n            body = part.split(\":\", 1)[1].split(\"(\")[0].strip()\n            a, b = [x.strip() for x in body.split(\"→\")]\n            mp = {\"не описан\": 0, \"описан\": 8}\n            total += mp[b] - mp[a]\n        elif part.startswith(\"KYC:\"):\n            body = part.split(\":\", 1)[1].split(\"(\")[0].strip()\n            a, b = [x.strip() for x in body.split(\"→\")]\n            mp = {\"не описан\": 0, \"по риску или сумме\": 2, \"обязателен всем\": -2}\n            total += mp[b] - mp[a]\n        elif part.startswith(\"Возврат по AML без KYC:\"):\n            body = part.split(\":\", 1)[1].split(\"(\")[0].strip()\n            a, b = [x.strip() for x in body.split(\"→\")]\n            mp = {\"не описано\": 0, \"нет\": 0, \"да\": 4}\n            total += mp[b] - mp[a]\n        elif part.startswith(\"Возврат обещан твёрдо:\"):\n            for name in re.findall(\"«([^»]+)»\", part):\n                total += SC_MAP[name]\n        elif part.startswith(\"Возврат больше не обещан твёрдо:\"):\n            for name in re.findall(\"«([^»]+)»\", part):\n                total -= SC_MAP[name]\n        elif part.startswith(\"Открыто споров на BestChange: 2\"):\n            total -= 10\n        elif part.startswith(\"Открыт спор на BestChange\"):\n            total -= 6\n        elif part.startswith(\"Спор на BestChange разрешён\"):\n            total += 4 if \"+4\" in part else 6\n        else:\n            unknown.append(part)\n    return total, unknown\n\n\ndef main():\n    docs = json.load(sys.stdin)\n    text = find_dataset_text(docs)\n    _, _, exchangers, score_changes, diffs = parse_dataset(text)\n\n    by_slug = {r[\"slug\"]: r for r in exchangers}\n    diff_by_snap = {i: [] for i in range(9)}\n    for d in diffs:\n        diff_by_snap[int(d[\"snap\"])].append(d)\n\n    total_666 = 0\n    formula_matches_666 = 0\n    tier_matches_666 = 0\n    diff_consistency_errors = 0\n    tier_counts_666 = Counter()\n    non_score_diff_rows = 0\n\n    for snap_id in range(9):\n        snap_rows = {slug: dict(row) for slug, row in by_slug.items()}\n        for d in diff_by_snap[snap_id]:\n            row = snap_rows[d[\"slug\"]]\n            has_score_chg = False\n            for item in d[\"changes_vs_latest\"].split(\"; \"):\n                col, rest = item.split(\"=\", 1)\n                old_v, new_v = rest.split(\"->\", 1)\n                if row.get(col) != new_v:\n                    diff_consistency_errors += 1\n                row[col] = old_v\n                if col in (\"p.trust_score\", \"c.trust_score\"):\n                    has_score_chg = True\n            if not has_score_chg:\n                non_score_diff_rows += 1\n        for row in snap_rows.values():\n            total_666 += 1\n            pred = calc_trust_score(row)\n            actual_p = int(row[\"p.trust_score\"])\n            actual_c = int(row[\"c.trust_score\"])\n            if pred == actual_p == actual_c:\n                formula_matches_666 += 1\n            if expected_tier(actual_p) == row[\"p.trust_tier\"]:\n                tier_matches_666 += 1\n            tier_counts_666[row[\"p.trust_tier\"]] += 1\n\n    sc_total = len(score_changes)\n    sc_transitions = 0\n    sc_transition_matches = 0\n    sc_with_cause = 0\n    sc_unknown_clauses = 0\n    sc_ver_counts = Counter()\n    sc_snaps_counts = Counter()\n    for r in score_changes:\n        sc_ver_counts[r[\"ver\"]] += 1\n        sc_snaps_counts[r[\"snaps\"]] += 1\n        if r[\"cause\"]:\n            sc_with_cause += 1\n            delta, unk = parse_cause_delta(r[\"cause\"])\n            sc_unknown_clauses += len(unk)\n            if r[\"old\"] != \"\":\n                sc_transitions += 1\n                if delta == int(r[\"new\"]) - int(r[\"old\"]):\n                    sc_transition_matches += 1\n\n    sub_matches = Counter()\n    dom_matches = Counter()\n    cat_rows_nonempty = 0\n    cat_rows_matches = 0\n    cat_chips_matches = 0\n    signal_rule_matches = Counter()\n    aml_code_by_outcome = {\"freeze\": Counter(), \"manual_review\": Counter()}\n    reviews_mismatch = 0\n    reviews_ge100_fail_min100 = []\n    review_reasons_mismatch = 0\n    kyc_always_vs_optional = []\n    kyc_req_vs_not_always = []\n    sub_dists = {k: Counter() for k in (\"refunds\", \"kyc_aml\", \"reviews\", \"service\")}\n\n    for r in exchangers:\n        score = int(r[\"p.trust_score\"])\n        firm_cnt = sum(1 for sc in \"ABCDEF\" if r[f\"p.sc.{sc}\"] == \"firm\")\n        cov = int(r[\"p.ri.coverage_score\"])\n        aml_kyc_cnt = sum(\n            1 for k in (\n                \"s.aml.aml_outcome_freeze\", \"s.aml.aml_outcome_manual_review\",\n                \"s.aml.aml_outcome_refund\", \"s.aml.aml_outcome_unclear\",\n                \"s.kyc.kyc_not_required\", \"s.kyc.kyc_outcome_described\",\n            ) if r[k] == \"1\"\n        )\n        rev_cnt = sum(\n            1 for k in (\"s.reviews.min_reviews_100\", \"s.reviews.no_negative_7d\", \"s.reviews_disputes.no_negative_30d\")\n            if r[k] == \"1\"\n        )\n        if r[\"s.reviews_disputes.no_disputes\"] == \"1\" and r[\"p.disputes_state\"] != \"untracked\":\n            rev_cnt += 1\n        qual_cnt = sum(\n            1 for k in (\"s.quality.no_delay_complaints\", \"s.quality.no_support_silence\")\n            if r[k] == \"1\"\n        )\n        pred_cnt = f\"{cov}/6,{aml_kyc_cnt}/6,{rev_cnt}/4,{qual_cnt}/2\"\n        act_parts = r[\"dom.cnt\"].split(\",\")\n        pred_parts = pred_cnt.split(\",\")\n        for idx, name in enumerate((\"refunds\", \"kyc_aml\", \"reviews\", \"service\")):\n            if act_parts[idx] == pred_parts[idx]:\n                sub_matches[name] += 1\n            sub_dists[name][act_parts[idx]] += 1\n        if pred_cnt == r[\"dom.cnt\"] and firm_cnt == cov:\n            sub_matches[\"all_4\"] += 1\n\n        if r[\"dom.ht\"] == r[\"p.trust_score\"]:\n            dom_matches[\"ht\"] += 1\n        if r[\"dom.hs\"] == (\"S2\" if score >= 70 else \"S0\"):\n            dom_matches[\"hs\"] += 1\n        if r[\"dom.vd\"] == expected_verdict(score):\n            dom_matches[\"vd\"] += 1\n        if r[\"dom.ch\"] == expected_policy_chips(r):\n            dom_matches[\"ch\"] += 1\n        if r[\"dom.ct\"] == \"\":\n            dom_matches[\"ct_same_as_hdr\"] += 1\n\n        chips = r[\"cat.chips\"]\n        unavail_ok = (\"Временно недоступен [--unavailable]\" in chips) == (r[\"p.available\"] == \"0\")\n        lic_ok = (\"Есть лицензия []\" in chips) == (r[\"p.has_license\"] == \"1\")\n        if r[\"p.disputes_state\"] == \"untracked\":\n            disp_ok = \"Споры: не отслеживаются []\" in chips\n        elif int(r[\"p.open_disputes\"]) > 0:\n            disp_ok = f\"{r['p.open_disputes']} спор [--warning]\" in chips\n        else:\n            disp_ok = \"Нет споров []\" in chips\n        if unavail_ok and lic_ok and disp_ok:\n            cat_chips_matches += 1\n\n        if r[\"cat.rows\"]:\n            cat_rows_nonempty += 1\n            parts = r[\"cat.rows\"].split(\"; \")\n            t_ok = parts[0] == f\"Trust Score {score} [--{r['p.trust_tier']}  --trust]\"\n            r_ok = True\n            if len(parts) > 1 and parts[1].startswith(\"Возврат \"):\n                rs = int(r[\"p.refund.score\"])\n                exp_r = f\"Возврат {rs} из 6 · {r['p.refund.label']} []\" if rs > 0 else f\"Возврат {r['p.refund.label']} []\"\n                r_ok = parts[1] == exp_r\n            if t_ok and r_ok:\n                cat_rows_matches += 1\n\n        if (r[\"s.aml.aml_outcome_refund\"] == \"1\") == (r[\"c.aml_recover_path\"] == \"described\"):\n            signal_rule_matches[\"aml_outcome_refund_eq_described\"] += 1\n        if (r[\"s.kyc.kyc_outcome_described\"] == \"1\") == (r[\"c.kyc_freeze_on_refusal\"] == \"1\"):\n            signal_rule_matches[\"kyc_outcome_described_eq_freeze\"] += 1\n        if (r[\"s.kyc.kyc_not_required\"] == \"1\") == (r[\"c.kyc_mode\"] != \"required\" and r[\"c.kyc_required_always\"] != \"1\"):\n            signal_rule_matches[\"kyc_not_required_rule\"] += 1\n        if (r[\"s.reviews.min_reviews_100\"] == \"1\") == (int(r[\"c.total_reviews_count\"]) >= 100):\n            signal_rule_matches[\"min_reviews_100_rule\"] += 1\n\n        if r[\"p.aml.label\"] == (\"Могут заморозить средства\" if r[\"c.aml_outcome\"] == \"freeze\" else \"На усмотрение сервиса\"):\n            dom_matches[\"cat_aml_label\"] += 1\n\n        aml_code_by_outcome[r[\"c.aml_outcome\"]][r[\"p.ac.code\"] or \"not_described\"] += 1\n        if r[\"p.ac.review_reasons\"]:\n            review_reasons_mismatch += 1\n        if r[\"c.kyc_required_always\"] == \"1\" and r[\"c.kyc_mode\"] == \"optional\":\n            kyc_always_vs_optional.append(r[\"slug\"])\n        if r[\"c.kyc_required_always\"] != \"1\" and r[\"c.kyc_mode\"] == \"required\":\n            kyc_req_vs_not_always.append(r[\"slug\"])\n\n        m_rev = re.search(\"([0-9]+) отзыв\", r[\"dom.hm\"])\n        if m_rev:\n            hdr_rev = int(m_rev.group(1))\n            c_rev = int(r[\"c.total_reviews_count\"])\n            if hdr_rev != c_rev:\n                reviews_mismatch += 1\n            if hdr_rev >= 100 and c_rev < 100:\n                reviews_ge100_fail_min100.append({\"slug\": r[\"slug\"], \"hdr\": hdr_rev, \"canonical\": c_rev})\n\n    ordered = sorted(exchangers, key=lambda x: int(x[\"cat_pos\"]))\n    avail_cnt = sum(1 for x in ordered if x[\"p.available\"] == \"1\")\n    sort_ok = all(\n        (int(ordered[i][\"p.available\"]), int(ordered[i][\"p.trust_score\"])) >=\n        (int(ordered[i + 1][\"p.available\"]), int(ordered[i + 1][\"p.trust_score\"]))\n        for i in range(len(ordered) - 1)\n    )\n\n    out = {\n        \"snapshots_records\": total_666,\n        \"formula_matches_666\": formula_matches_666,\n        \"tier_matches_666\": tier_matches_666,\n        \"diff_rows_total\": len(diffs),\n        \"diff_rows_without_score_change\": non_score_diff_rows,\n        \"diff_consistency_errors\": diff_consistency_errors,\n        \"tier_counts_666\": dict(tier_counts_666),\n        \"score_changes\": {\n            \"total\": sc_total,\n            \"transitions\": sc_transitions,\n            \"transition_matches\": sc_transition_matches,\n            \"with_cause\": sc_with_cause,\n            \"unknown_clauses\": sc_unknown_clauses,\n            \"versions\": dict(sc_ver_counts),\n            \"snaps_presence\": dict(sc_snaps_counts),\n        },\n        \"sub_counters_74\": dict(sub_matches),\n        \"sub_counter_distributions\": {k: dict(v) for k, v in sub_dists.items()},\n        \"signal_derivations_74\": dict(signal_rule_matches),\n        \"ssr_card_matches_74\": dict(dom_matches),\n        \"catalog_verification\": {\n            \"cat_chips_matches\": cat_chips_matches,\n            \"cat_rows_nonempty\": cat_rows_nonempty,\n            \"cat_rows_matches\": cat_rows_matches,\n            \"available_count\": avail_cnt,\n            \"unavailable_count\": len(ordered) - avail_cnt,\n            \"sort_by_available_then_score_ok\": sort_ok,\n        },\n        \"discrepancies\": {\n            \"aml_code_by_outcome\": {k: dict(v) for k, v in aml_code_by_outcome.items()},\n            \"review_reasons_scenario_e_mismatch_count\": review_reasons_mismatch,\n            \"kyc_always_vs_optional\": kyc_always_vs_optional,\n            \"kyc_required_vs_not_always\": kyc_req_vs_not_always,\n            \"header_vs_canonical_reviews_mismatch\": reviews_mismatch,\n            \"header_ge100_but_fail_min100\": reviews_ge100_fail_min100,\n        },\n    }\n    print(json.dumps(out, ensure_ascii=False, indent=2))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "metrics.json": {
+        "dataset_coverage": {
+          "full_snapshots": 9,
+          "exchangers_per_snapshot": 74,
+          "total_card_records": 666,
+          "removed_incomplete_snapshots": 1,
+          "snapshot_window_utc": {
+            "first": "2026-12-26T14:23:29Z",
+            "latest": "2026-12-27T16:58:41Z"
+          },
+          "catalog_vs_profile_diffs": 0,
+          "route_signals_nonempty_records": 0,
+          "internal_disputes_nonzero_records": 0,
+          "speed_metrics_populated_exchangers": 3
+        },
+        "trust_score_formula_v1_3": {
+          "records_checked": 666,
+          "exact_matches": 666,
+          "discrepancies": 0,
+          "accuracy_pct": 100.0,
+          "mae": 0.0,
+          "rmse": 0.0,
+          "observed_score_range": {
+            "min": 32,
+            "max": 81
+          },
+          "tier_distribution_latest_74": {
+            "max_85_plus": 0,
+            "high_70_84": 35,
+            "moderate_35_69": 38,
+            "risk_1_34": 1,
+            "zero_or_null": 0
+          },
+          "tier_distribution_all_666": {
+            "high": 315,
+            "moderate": 342,
+            "risk": 9
+          }
+        },
+        "score_changes_verification": {
+          "unique_records": 71,
+          "records_in_all_9_snapshots": 67,
+          "records_only_in_snap_0": 3,
+          "records_only_in_snaps_1_to_8": 1,
+          "initial_records_old_null": 13,
+          "transitions_old_not_null": 58,
+          "transition_formula_matches": 58,
+          "transition_discrepancies": 0,
+          "methodology_v1_3_count": 71
+        },
+        "sub_counters_verification_74": {
+          "refunds_out_of_6_matches": 74,
+          "kyc_aml_out_of_6_matches": 74,
+          "reviews_out_of_4_matches": 74,
+          "service_quality_out_of_2_matches": 74,
+          "total_subcounter_values_matched": 296,
+          "total_subcounter_values_checked": 296,
+          "kyc_aml_max_observed": 4,
+          "service_quality_max_observed": 1
+        },
+        "ssr_and_catalog_verification_74": {
+          "header_trust_score_matches": 74,
+          "header_two_color_style_matches": 74,
+          "cta_matches_header_trust": 74,
+          "verdict_label_matches": 74,
+          "policy_chips_M_exact_matches": 74,
+          "xts_meta_v1_1_count": 74,
+          "faq_standard_template_matches": 73,
+          "faq_anomalies_count": 1,
+          "catalog_chips_matches": 74,
+          "catalog_rows_present": 41,
+          "catalog_rows_matches": 41,
+          "catalog_aml_label_matches": 74,
+          "catalog_available_latest": 50,
+          "catalog_unavailable_latest": 24,
+          "catalog_sort_order_exact": true
+        },
+        "conflict_counts_latest_74": {
+          "freeze_exchangers_total": 5,
+          "freeze_with_non_freeze_header_chip": 5,
+          "manual_review_exchangers_total": 69,
+          "manual_review_with_aml_outcome_refund_true": 68,
+          "manual_review_with_no_refund_chip": 12,
+          "review_reasons_scenario_e_mismatch": 19,
+          "kyc_required_always_with_optional_mode": 2,
+          "kyc_required_mode_with_not_always": 1,
+          "header_vs_canonical_reviews_mismatch": 71,
+          "header_ge_100_reviews_failing_min_reviews_100": 9,
+          "untracked_disputes_masked_in_reviews_counter": 2
+        }
+      },
+      "findings.json": {
+        "trust_score_parameters": [
+          {
+            "field": "c.aml_outcome / p.ri.aml_outcome",
+            "impact_area": [
+              "trust_score",
+              "catalog_aml_row",
+              "computed_signals"
+            ],
+            "rule": {
+              "manual_review": 4,
+              "freeze": -14,
+              "not_described": 0,
+              "refund": "UNKNOWN"
+            },
+            "evidence": [
+              "D05",
+              "D09"
+            ],
+            "proof_status": "подтверждено на 666/666 (manual_review/freeze); 1 запись score_changes (not_described); не наблюдалось (refund)"
+          },
+          {
+            "field": "c.aml_recover_path / p.ri.aml_recover_path",
+            "impact_area": [
+              "trust_score",
+              "computed_signals"
+            ],
+            "rule": {
+              "described": 8,
+              "unclear": 0,
+              "denied": "0 (неразделимо с fee_max_pct=15%)"
+            },
+            "evidence": [
+              "D05",
+              "D09"
+            ],
+            "proof_status": "подтверждено на 666/666 (described/unclear); неразделимо по данным (denied на sapsanexcc)"
+          },
+          {
+            "field": "c.kyc_mode / p.ki.mode",
+            "impact_area": [
+              "trust_score",
+              "catalog_kyc_row",
+              "computed_signals"
+            ],
+            "rule": {
+              "optional": 2,
+              "depends_on_amount": 2,
+              "required": -2,
+              "not_described": 0,
+              "no_kyc": "UNKNOWN"
+            },
+            "evidence": [
+              "D05",
+              "D09"
+            ],
+            "proof_status": "подтверждено на 666/666 (optional/depends_on_amount/required); 1 запись (not_described); не наблюдалось (no_kyc)"
+          },
+          {
+            "field": "c.kyc_refund_aml_no_kyc / p.ki.refund_aml_no_kyc",
+            "impact_area": [
+              "trust_score"
+            ],
+            "rule": {
+              "true": 4,
+              "false": 0,
+              "null": 0
+            },
+            "evidence": [
+              "D05",
+              "D09"
+            ],
+            "proof_status": "подтверждено на 666/666 и score_changes (cryptoxchange, waybit, uniochangecom)"
+          },
+          {
+            "field": "p.sc.A..F (refund_info.scenarios.*.status)",
+            "impact_area": [
+              "trust_score",
+              "subcounter_refunds",
+              "policy_chips",
+              "direction_conditions"
+            ],
+            "rule": {
+              "A_firm": 1,
+              "B_firm": 2,
+              "C_firm": 3,
+              "D_firm": "UNKNOWN",
+              "E_firm": 4,
+              "F_firm": 3,
+              "discretion": 0,
+              "not_covered": 0,
+              "refusal": "UNKNOWN"
+            },
+            "evidence": [
+              "D05",
+              "D07",
+              "D09"
+            ],
+            "proof_status": "подтверждено на 666/666 (A,B,C,E,F); не наблюдалось (D=firm, refusal)"
+          },
+          {
+            "field": "c.open_disputes_count / p.open_disputes",
+            "impact_area": [
+              "trust_score",
+              "subcounter_reviews",
+              "header_meta_chips",
+              "catalog_chips"
+            ],
+            "rule": {
+              "0": 0,
+              "1": -6,
+              "2": -10,
+              "ge_3": "UNKNOWN"
+            },
+            "evidence": [
+              "D05",
+              "D07",
+              "D09"
+            ],
+            "proof_status": "подтверждено на 666/666 и 38 записях score_changes; не наблюдалось (>=3)"
+          },
+          {
+            "field": "p.ri.fee_max_pct",
+            "impact_area": [
+              "direction_conditions"
+            ],
+            "rule": "0 в trust_score для null,0,1,2,5,10,12,20,30,90%; 15% неразделимо с denied (sapsanexcc)",
+            "evidence": [
+              "D07",
+              "D09"
+            ],
+            "proof_status": "подтверждено на 666/666 (кроме 15% — неразделимо)"
+          },
+          {
+            "field": "p.ac.* (refund_info.aml_check.*)",
+            "impact_area": [
+              "policy_chips",
+              "direction_conditions"
+            ],
+            "rule": "0 в trust_score; code и chip_term формируют чип «Проверка KYC и AML» и строки DirectionExchangerConditions",
+            "evidence": [
+              "D07",
+              "D08",
+              "D09"
+            ],
+            "proof_status": "подтверждено на 666/666 и 74/74 SSR HTML"
+          },
+          {
+            "field": "c.kyc_required_always / p.ki.required_always",
+            "impact_area": [
+              "catalog_kyc_row",
+              "computed_signals",
+              "subcounter_kyc_aml"
+            ],
+            "rule": "0 в trust_score; обнуляет s.kyc.kyc_not_required и задаёт «KYC обязателен» в каталоге",
+            "evidence": [
+              "D09"
+            ],
+            "proof_status": "подтверждено на 666/666 (в т.ч. alfabitorg и crystalmoney с mode=optional)"
+          },
+          {
+            "field": "c.kyc_freeze_on_refusal / p.ki.freeze_on_refusal",
+            "impact_area": [
+              "catalog_kyc_row",
+              "computed_signals",
+              "subcounter_kyc_aml"
+            ],
+            "rule": "0 в trust_score; тождественно равен s.kyc.kyc_outcome_described (+1 в KYC/AML!) и задаёт «Заморозка средств при отказе от KYC»",
+            "evidence": [
+              "D09"
+            ],
+            "proof_status": "подтверждено на 74/74 и 666/666"
+          },
+          {
+            "field": "c.kyc_regulator_on_refusal / p.ki.regulator_on_refusal",
+            "impact_area": [
+              "direction_conditions_legacy"
+            ],
+            "rule": "0 в trust_score; не влияет на s.kyc.kyc_outcome_described",
+            "evidence": [
+              "D09"
+            ],
+            "proof_status": "подтверждено на 666/666"
+          },
+          {
+            "field": "c.kyc_refund_standard_no_kyc / p.ki.refund_standard_no_kyc",
+            "impact_area": [
+              "catalog_kyc_row"
+            ],
+            "rule": "0 в trust_score для false/null; при false задаёт «Возврат только после KYC» (danger) в каталоге (bitok777, changeproject)",
+            "evidence": [
+              "D09"
+            ],
+            "proof_status": "подтверждено на 666/666 (true не наблюдалось)"
+          },
+          {
+            "field": "c.license_status / p.has_license",
+            "impact_area": [
+              "catalog_chips",
+              "computed_signals"
+            ],
+            "rule": "0 в trust_score; чип «Есть лицензия» в каталоге (alfabitorg)",
+            "evidence": [
+              "D07",
+              "D09"
+            ],
+            "proof_status": "подтверждено на 666/666"
+          },
+          {
+            "field": "c.total_reviews_count, total_reviews_last_30d, negative_reviews_last_7d/14d/30d",
+            "impact_area": [
+              "computed_signals",
+              "subcounter_reviews"
+            ],
+            "rule": "0 в trust_score; формируют min_reviews_100, no_negative_7d, no_negative_30d",
+            "evidence": [
+              "D09"
+            ],
+            "proof_status": "подтверждено на 666/666 (динамика по 46 обменникам с нулевой дельтой балла)"
+          },
+          {
+            "field": "c.delay_complaints_last_30d",
+            "impact_area": [
+              "computed_signals",
+              "subcounter_service_quality"
+            ],
+            "rule": "0 в trust_score; формирует s.quality.no_delay_complaints (1/2 vs 0/2)",
+            "evidence": [
+              "D09"
+            ],
+            "proof_status": "подтверждено на 666/666"
+          },
+          {
+            "field": "c.eta_p50_minutes, eta_p90_minutes, avg_execution_minutes",
+            "impact_area": [
+              "computed_signals"
+            ],
+            "rule": "0 в trust_score; не входят в под-счётчик «Качество сервиса»",
+            "evidence": [
+              "D09"
+            ],
+            "proof_status": "подтверждено на 666/666 (3/74 заполнены, динамика у catchange с нулевой дельтой)"
+          },
+          {
+            "field": "c.on_bestchange, c.on_trustpilot, c.office_address_present",
+            "impact_area": [
+              "computed_signals"
+            ],
+            "rule": "0 в trust_score; не входят в 4 под-счётчика",
+            "evidence": [
+              "D09"
+            ],
+            "proof_status": "подтверждено на 666/666"
+          },
+          {
+            "field": "p.available",
+            "impact_area": [
+              "header_meta_chips",
+              "cta_button_disabled",
+              "catalog_chips",
+              "catalog_sort"
+            ],
+            "rule": "0 в trust_score; чип «Временно недоступен», дизейбл CTA, делит каталог на 50 доступных + 24 недоступных",
+            "evidence": [
+              "D07",
+              "D09"
+            ],
+            "proof_status": "подтверждено на 666/666 и 74/74 SSR"
+          },
+          {
+            "field": "p.disputes_state",
+            "impact_area": [
+              "header_meta_chips",
+              "cta_meta_chips",
+              "catalog_chips",
+              "subcounter_reviews"
+            ],
+            "rule": "0 в trust_score; при untracked показывает «Споры: не отслеживаются» и обнуляет no_disputes в под-счётчике «Отзывы»",
+            "evidence": [
+              "D07",
+              "D09"
+            ],
+            "proof_status": "подтверждено на 74/74 (fresh/untracked; stale не наблюдалось)"
+          },
+          {
+            "field": "route_signals",
+            "impact_area": [
+              "none_observed"
+            ],
+            "rule": "пусто во всех 666 записях",
+            "evidence": [
+              "D09"
+            ],
+            "proof_status": "не наблюдалось в снимках"
+          }
+        ],
+        "sub_counters": [
+          {
+            "name": "Возвраты",
+            "denominator": 6,
+            "formula": "p.ri.coverage_score = count(p.sc.A..F == 'firm')",
+            "verified": "74/74",
+            "in_trust_score": false
+          },
+          {
+            "name": "KYC / AML",
+            "denominator": 6,
+            "formula": "count(true in [s.aml.aml_outcome_freeze, s.aml.aml_outcome_manual_review, s.aml.aml_outcome_refund, s.aml.aml_outcome_unclear, s.kyc.kyc_not_required, s.kyc.kyc_outcome_described])",
+            "verified": "74/74",
+            "in_trust_score": false,
+            "anomaly": "негативный freeze и freeze_on_refusal дают +1; 5/6 и 6/6 недостижимы"
+          },
+          {
+            "name": "Отзывы",
+            "denominator": 4,
+            "formula": "count(true in [min_reviews_100, no_negative_7d, no_negative_30d]) + (1 if no_disputes==true and disputes_state!='untracked' else 0)",
+            "verified": "74/74",
+            "in_trust_score": false
+          },
+          {
+            "name": "Качество сервиса",
+            "denominator": 2,
+            "formula": "count(true in [s.quality.no_delay_complaints, s.quality.no_support_silence])",
+            "verified": "74/74",
+            "in_trust_score": false,
+            "anomaly": "no_support_silence=unknown у 74/74 (макс. 1/2); execution_under_30min не входит"
+          }
+        ],
+        "ui_surfaces": {
+          "exchanger_page_slug": {
+            "components": [
+              "ExchangerPageHeader",
+              "ExchangerCtaCard",
+              "TrustGauge",
+              "TrustScore",
+              "ExchangerTrustSignalsTable",
+              "TrustScoreChart",
+              "TrustChangelog",
+              "ExchangerFaq"
+            ],
+            "score_color_rule": "2 цвета в шапке/CTA/графике: >=70 #00b774, <70 #ff652b (null -> '—' #ff652b); TrustGauge — 5-точечный градиент #FF0000->#00D53F",
+            "policy_chips": "BFmkijY2.js:M() + PolicySignalChips (4_nC0-fV.js): Возврат X из 6 [S1] + Проверка KYC и AML [S4/S3/S1] + суффикс chip_term.firm",
+            "verified": "74/74 SSR HTML"
+          },
+          "catalog_and_similar": {
+            "components": [
+              "ExchangerCatalogCard",
+              "ExchangerSimilarBlock"
+            ],
+            "score_color_rule": "CSS класс xc-row--{trust_tier ?? 'unknown'} (различает high/moderate/risk/unknown)",
+            "rows": [
+              "Trust Score",
+              "Возврат",
+              "KYC",
+              "Проверка AML"
+            ],
+            "chips": [
+              "Временно недоступен",
+              "Город +extra",
+              "Есть лицензия",
+              "Споры из BFmkijY2.js:B()"
+            ],
+            "verified": "74/74 cat.chips, 41/41 cat.rows, 74/74 cat_pos"
+          },
+          "direction_table": {
+            "components": [
+              "TrustScoreTabs",
+              "ExchangeTable",
+              "DirectionExchangerCard",
+              "DirectionExchangerConditions",
+              "SignalConditionContent"
+            ],
+            "score_color_rule": "3 цвета + серый: >=70 #00b774, 35..69 #ff652b, <35 #f01d2b, не число rgba(0,0,0,0.5)",
+            "direction_badges": [
+              "Макс. доверие (is_best_choice)",
+              "Лучший курс (is_best_price)",
+              "both"
+            ],
+            "policy_chips": "BFmkijY2.js:M()",
+            "conditions_panel": "BFmkijY2.js:A()/E(): refundRows, checkRows, evidence blockquotes, футер 12.11.2026",
+            "verified": "установлено по коду 4_nC0-fV.js, BFmkijY2.js и словарю xbzeENFZ.js (нет SSR HTML направлений в снимках)"
+          }
+        },
+        "discrepancies": [
+          {
+            "id": "D-01",
+            "source": "docs/knowledge #1 + расширение",
+            "summary": "4 несогласованные версии/даты методики: v1.4 (06.10.2026) на /methodology, v1.3 в 71/71 score_changes, v1.1 в 74/74 .xts__meta, 12.11.2026 в xbzeENFZ.js ts3.checkSource",
+            "status": "подтверждено"
+          },
+          {
+            "id": "D-02",
+            "source": "docs/knowledge #2",
+            "summary": "Расхождение качественного описания /methodology (v1.4) и фактических весов v1.3 (manual_review +4, described +8, kyc_refund_aml_no_kyc +4, denied 0 совместно с fee=15%)",
+            "status": "подтверждено на 666/666"
+          },
+          {
+            "id": "D-03",
+            "source": "docs/knowledge #3",
+            "summary": "Несоответствие альтернативных описаний TrustScore/ранжирования; в снимке 8 каталог делит 50 доступных + 24 недоступных (тексты /rating, /partners, /about не в D06–D09)",
+            "status": "частично подтверждено"
+          },
+          {
+            "id": "D-04",
+            "source": "docs/knowledge #4",
+            "summary": "Счётчики 6/6/4/2 на 74/74 карточках против /methodology (описан только возврат) и блога",
+            "status": "подтверждено на карточках (блог по D05)"
+          },
+          {
+            "id": "D-05",
+            "source": "docs/knowledge #5",
+            "summary": "Единственный наблюдаемый источник споров — BestChange (0 внутренних споров во всех 666 записях)",
+            "status": "подтверждено"
+          },
+          {
+            "id": "D-06",
+            "source": "docs/knowledge #6",
+            "summary": "74/74 FAQ утверждают учёт отзывов в TrustScore при нулевом весе отзывов в 666 записях",
+            "status": "подтверждено"
+          },
+          {
+            "id": "D-07",
+            "source": "docs/knowledge #7",
+            "summary": "Плашки /methodology не совпадают с объединённым чипом M() и строками каталога; в xbzeENFZ.js остались неиспользуемые legacy-ключи",
+            "status": "подтверждено"
+          },
+          {
+            "id": "D-08",
+            "source": "docs/knowledge #8 + новое",
+            "summary": "Конфликт aml_check.code vs aml_outcome/aml_recover_path (5 freeze и 69 manual_review) + флаг review_reasons=refund_scenario_e_mismatch у 19/74 обменников",
+            "status": "подтверждено"
+          },
+          {
+            "id": "D-09",
+            "source": "docs/knowledge #9 + новое",
+            "summary": "alfabitorg и crystalmoney: «KYC обязателен» при kyc_mode=optional (+2); зеркально xchaingerapp: kyc_mode=required (−2) при required_always=0",
+            "status": "подтверждено"
+          },
+          {
+            "id": "D-10",
+            "source": "новое",
+            "summary": "Инверсия знака в под-счётчике «KYC / AML» (freeze и freeze_on_refusal дают +1) и структурный потолок 4/6",
+            "status": "подтверждено на 74/74"
+          },
+          {
+            "id": "D-11",
+            "source": "новое",
+            "summary": "Потолок 1/2 в «Качестве сервиса» (no_support_silence=unknown у 74/74)",
+            "status": "подтверждено на 74/74"
+          },
+          {
+            "id": "D-12",
+            "source": "новое",
+            "summary": "s.aml.aml_outcome_refund=true у 68/74 обменников с manual_review (в т.ч. 12 no_refund и 18 service_decides) при фильтре «Вернут деньги при AML-блоке»",
+            "status": "подтверждено на 74/74"
+          },
+          {
+            "id": "D-13",
+            "source": "новое",
+            "summary": "Два числа отзывов (reviewsTotal в шапке != c.total_reviews_count у 71/74); 9 обменников с 575–16 404 отзывами проваливают min_reviews_100",
+            "status": "подтверждено на 74/74"
+          },
+          {
+            "id": "D-14",
+            "source": "новое",
+            "summary": "Маскирование no_disputes=true в под-счётчике «Отзывы» при untracked (eecrypto, samurai-exchange)",
+            "status": "подтверждено на 74/74"
+          },
+          {
+            "id": "D-15",
+            "source": "новое",
+            "summary": "Несогласованные цветовые палитры TrustScore (2 цвета в шапке/CTA/графике vs risk в каталоге vs 3 цвета+серый в таблице направлений), оранжевый no_refund, расхождение «уровень риска» vs «Низкий уровень доверия» в FAQ alfabitorg, отсутствие красной зоны комиссии >=20% и зелёной плашки «Без удержания»",
+            "status": "подтверждено по коду и 74/74 SSR"
+          }
+        ]
+      }
+    },
+    "received": "695edda1"
+  },
+  "meta": {
+    "cli": "agy",
+    "path": "/usr/local/bin/agy",
+    "model": "gemini-4-neon-high",
+    "effort": "high",
+    "version": "1.6.4",
+    "role": "analyst-01",
+    "operation": "analyst-01-4c44f318773d-0",
+    "snapshot": "835c6ad3d511d63c2e97a1f6e8515a2c912f8a38f0fccf59f6d5710d5094c0f4",
+    "prompt_bytes": 180677,
+    "started": 1798392897.9340181,
+    "effort_confirmed": null,
+    "model_confirmed": "gemini-4-neon-high",
+    "commands": [
+      "/usr/local/bin/agy --no-server --disable-slash-commands --sandbox --agent analyst --settings {\"permissions\": {\"deny\": [\"command(*)\", \"read_file(*)\", \"write_file(*)\", \"read_url(*)\", \"execute_url(*)\", \"mcp(*)\"]}} --input-format stream-json --output-format stream-json --model gemini-4-neon-high --effort high -p "
+    ],
+    "exit": 0,
+    "elapsed": 546.04,
+    "usage": {
+      "input_tokens": 70416,
+      "output_tokens": 90650
+    },
+    "estimate_usd": null,
+    "tools": []
+  }
+}

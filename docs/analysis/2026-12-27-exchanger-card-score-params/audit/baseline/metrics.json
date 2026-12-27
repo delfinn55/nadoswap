@@ -1,0 +1,219 @@
+{
+  "execution": {
+    "status": "UNKNOWN",
+    "script_executed": false,
+    "reason": "Инструменты запрещены прямым указанием пользователя. Результаты запуска отсутствуют.",
+    "programmatic_matches": null,
+    "programmatic_mismatches": null
+  },
+  "coverage": {
+    "status": "FACT",
+    "source": "S01",
+    "generated_utc": "2026-12-27T17:24:56Z",
+    "latest_snapshot": "20261227-165841-wrqttx",
+    "complete_snapshots": 9,
+    "reported_profiles": 666,
+    "individual_latest_rows": 74,
+    "reported_catalog_diff_vs_profile": 0,
+    "reported_route_signals_nonempty": 0,
+    "raw_profile_files_received": 0,
+    "raw_html_files_received": 0,
+    "direction_dom_rows_received": 0,
+    "removed_incomplete_snapshot": "20261227-155956-nbkjfd"
+  },
+  "cross_snapshot": {
+    "status": "CALCULATED",
+    "sources": [
+      "S13",
+      "S14"
+    ],
+    "section_name_suffix": 80,
+    "actual_rows": 55,
+    "rows_by_snapshot": [
+      49,
+      2,
+      2,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "score_difference_rows": 1,
+    "score_difference_slug": "ff",
+    "first_score": 59,
+    "latest_score": 63,
+    "available_by_snapshot_expected": [
+      50,
+      48,
+      48,
+      50,
+      50,
+      49,
+      50,
+      49,
+      50
+    ]
+  },
+  "score": {
+    "status": "INFERENCE",
+    "claims": [
+      "C02",
+      "C03",
+      "C04",
+      "C05"
+    ],
+    "verification": "Ручная сверка последнего среза и перенос через список отличий, без машинного запуска",
+    "expected_matches": 666,
+    "expected_total": 666,
+    "expected_mismatches": 0,
+    "expected_accuracy": 1,
+    "actual_script_matches": null,
+    "sum_latest": 5009,
+    "sum_first": 5005,
+    "sum_reconstructed_all": 45077,
+    "latest_min": 32,
+    "latest_max": 81,
+    "latest_tiers": {
+      "risk": 1,
+      "moderate": 38,
+      "high": 35
+    },
+    "latest_available": 50,
+    "latest_unavailable": 24,
+    "latest_manual_review": 69,
+    "latest_freeze": 5,
+    "latest_denied": 1,
+    "latest_fee_15_pct": 1,
+    "observed_zero": 0,
+    "observed_null": 0,
+    "observed_85_or_above": 0,
+    "scenario_D": {
+      "firm": 0,
+      "not_covered": 62,
+      "discretion": 12
+    },
+    "condition": "Полнота предоставленных межснимочных различий"
+  },
+  "score_changes": {
+    "status": "CALCULATED",
+    "sources": [
+      "S15",
+      "S16",
+      "S17"
+    ],
+    "unique_rows": 71,
+    "numeric_old_new": 58,
+    "missing_old": 13,
+    "missing_old_with_cause": 2,
+    "missing_old_without_cause": 11,
+    "rows_with_numeric_cause": 60,
+    "version_v1_3_rows": 71,
+    "occurrences_by_snapshot": [
+      70,
+      68,
+      68,
+      68,
+      68,
+      68,
+      68,
+      68,
+      68
+    ],
+    "total_occurrences": 614,
+    "direct_delta_verification_ceiling": 58,
+    "expected_direct_delta_matches": {
+      "value": 58,
+      "status": "INFERENCE"
+    },
+    "expected_direct_delta_mismatches": {
+      "value": 0,
+      "status": "INFERENCE"
+    },
+    "replay_target": 71,
+    "replay_matches": null,
+    "replay_mismatches": null
+  },
+  "counters": {
+    "status": "INFERENCE",
+    "claims": [
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14"
+    ],
+    "observed_ssr_cards": 74,
+    "observed_ssr_fractions": 296,
+    "independently_observed_historical_ssr_fractions": 0,
+    "expected_matches_latest": {
+      "refund": 74,
+      "kyc_aml": 74,
+      "reviews_adjusted": 74,
+      "service": 74
+    },
+    "expected_mismatches_latest": {
+      "refund": 0,
+      "kyc_aml": 0,
+      "reviews_adjusted": 0,
+      "service": 0
+    },
+    "raw_reviews_candidate_expected_matches": 72,
+    "raw_reviews_counterexamples": [
+      "eecrypto",
+      "samurai-exchange"
+    ],
+    "actual_machine_results": null
+  },
+  "ssr": {
+    "status": "INFERENCE",
+    "sources": [
+      "S03",
+      "S34",
+      "S43",
+      "S45",
+      "S48"
+    ],
+    "card_rows": 74,
+    "catalog_chip_rows": 74,
+    "catalog_trust_rows_available": 40,
+    "catalog_trust_rows_missing": 34,
+    "catalog_refund_rows_available": 18,
+    "catalog_refund_rows_missing": 56,
+    "catalog_kyc_rows_available": 0,
+    "catalog_aml_rows_available": 0,
+    "catalog_exact_css_available": false,
+    "header_number_expected_matches": 74,
+    "header_color_expected_matches": 74,
+    "verdict_expected_matches": 74,
+    "policy_chip_pair_expected_matches": 74,
+    "catalog_chips_expected_matches": 74,
+    "cta_compression_distinct_values": 0,
+    "catalog_trust_expected_matches_on_available": 40,
+    "catalog_refund_expected_matches_on_available": 18,
+    "policy_code_counts_manual": {
+      "no_refund": 12,
+      "refund_no_docs": 17,
+      "refund_after_docs": 22,
+      "service_decides": 20,
+      "not_described": 3
+    },
+    "faq_template_reported": {
+      "matches": 73,
+      "total": 74
+    },
+    "faq_individual_texts_available": 2,
+    "xts_meta_reported_v1_1": 74,
+    "machine_results": null
+  },
+  "quality_limits": {
+    "all_666_raw_json_independently_read": false,
+    "all_71_numeric_deltas_possible": false,
+    "all_74_catalog_right_panels_present": false,
+    "all_74_faq_texts_present": false,
+    "complete_frontend_mapper_present": false,
+    "full_methodology_html_present": false,
+    "server_calculation_code_present": false
+  }
+}

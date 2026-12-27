@@ -1,0 +1,44 @@
+{
+  "cli": "claude",
+  "path": "/usr/local/bin/claude",
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "version": "2.1.352 (Claude Code)",
+  "role": "analyst-02",
+  "operation": "analyst-02-4c44f318773d-0",
+  "snapshot": "835c6ad3d511d63c2e97a1f6e8515a2c912f8a38f0fccf59f6d5710d5094c0f4",
+  "prompt_bytes": 180677,
+  "started": 1798392898.118072,
+  "effort_confirmed": null,
+  "model_confirmed": "claude-opus-5-6",
+  "commands": [
+    "/usr/local/bin/claude --safe-mode --no-session-persistence --strict-mcp-config --tools  --output-format json --model claude-opus-5-6 --effort high -p",
+    "analysis.py < documents.json (sandbox)"
+  ],
+  "exit": 0,
+  "elapsed": 514.39,
+  "usage": {
+    "input_tokens": 90184,
+    "output_tokens": 69185
+  },
+  "estimate_usd": 2.0894313999999996,
+  "tools": [],
+  "status": "validated",
+  "files": {
+    "metrics.json": "ce161cdd36c6e8f84bd41073ac47885e60285d073d44c0a2bcc9bf401ef08e13",
+    "sources.json": "71ef9ddeda71934ccb367f2fe50e365fbc5183d3a950cdd18b07edec870c5672",
+    "analysis.py": "7eb632aeff69aa212851261c4ceb5af8947981113c0a2fd75b5d12aa97db5003",
+    "report.md": "a2f02cac123cecf63fa62a72be11acb3d6b5f3d39f29e2a0b464db2de9fe717c",
+    "findings.json": "9320ce9bd4c73a8245aa98eea1239c8686444e0c7eb90e5bd2f4481c323d6e51",
+    "answers.json": "629ca9a87c9b25fb44202fb47177dfa9c88a5f4aa79bf3bbad4461b4fe531539",
+    "claims.json": "1919c40db091879d24658cb56330f3c6da80e905eacdd089d8e58fa42be590bf"
+  },
+  "total": {
+    "attempts": 1,
+    "unknown": 0,
+    "elapsed": 514.39,
+    "input_tokens": 90184,
+    "output_tokens": 69185,
+    "estimate_usd": 2.089431
+  }
+}

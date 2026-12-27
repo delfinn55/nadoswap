@@ -1,0 +1,31 @@
+{
+  "state": "ok",
+  "data": {
+    "ok": "311986"
+  },
+  "meta": {
+    "cli": "claude",
+    "path": "/usr/local/bin/claude",
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "version": "2.1.352 (Claude Code)",
+    "role": "preflight",
+    "operation": "probe-016c5d3cb08724b7-49d7e25ce8cc",
+    "snapshot": null,
+    "prompt_bytes": 57,
+    "started": 1798390695.305968,
+    "effort_confirmed": null,
+    "model_confirmed": "claude-opus-5-6",
+    "commands": [
+      "/usr/local/bin/claude --safe-mode --no-session-persistence --strict-mcp-config --tools  --output-format json --model claude-opus-5-6 --effort high -p"
+    ],
+    "exit": 0,
+    "elapsed": 7.02,
+    "usage": {
+      "input_tokens": 2556,
+      "output_tokens": 12
+    },
+    "estimate_usd": 0.0156178,
+    "tools": []
+  }
+}

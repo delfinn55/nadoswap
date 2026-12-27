@@ -1,0 +1,549 @@
+[
+  {
+    "author": "A",
+    "id": "C01",
+    "question_id": "Q01",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D09 [EXCHANGERS_74] и [CROSS_SNAPSHOT_DIFFS_80]. Контрольные суммы 5009 и 5005, единственное изменение балла у ff.",
+      "D09 ex-money меняет false на null без изменения вклада."
+    ],
+    "method": "Независимый расчёт по группам каталога, проверка изменившихся входов и перенос на девять снимков при полноте отличий."
+  },
+  {
+    "author": "A",
+    "id": "C02",
+    "question_id": "Q01",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D09 [SCORE_CHANGES_71]. 58 числовых пар, 13 пустых old, 11 пустых cause, 60 непустых причин.",
+      "D09 cryptoxchange +23, garantiya +26, waybit −8, ff −10 и +4."
+    ],
+    "method": "Разделение прямых дельт, частичных событий и начальных состояний. Совместимость всех событий не приравнена к 71 числовой разности."
+  },
+  {
+    "author": "A",
+    "id": "C03",
+    "question_id": "Q01",
+    "checked": true,
+    "verdict": "PARTIAL",
+    "evidence": [
+      "D09 exway=64, barskiydvorobmencom=65, tochkaobmena=67, mint-change=69, runtoram=67, lemonchik=68 подтверждают относительные веса.",
+      "D09 lemoonpl=56 при эквивалентном режиме KYC подтверждает разность described−unclear=8. Та же разность видна у garantiya и btcchange24com."
+    ],
+    "method": "Восстановление относительных коэффициентов по карточкам. Привязка базы и абсолютного исхода AML зависит от начальной истории, но разность выхода из AML имеет дополнительные подтверждения."
+  },
+  {
+    "author": "A",
+    "id": "C04",
+    "question_id": "Q01",
+    "checked": true,
+    "verdict": "PARTIAL",
+    "evidence": [
+      "D09 наблюдаются 35 high, 38 moderate, 1 risk.",
+      "D07 TrustScoreTabs содержит 35,70,85. D05 §1.4 описывает верхний уровень от 85."
+    ],
+    "method": "Сопоставление диапазонов. Правило high для всех значений ≥70 и полная определённость серверного tier не следуют из наблюдений."
+  },
+  {
+    "author": "A",
+    "id": "C05",
+    "question_id": "Q01",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D05 §1.4 сообщает Math.round(E.score/E.total*100) и вердикт при нуле.",
+      "D07 ExchangerPageHeader и ExchangerCtaCard используют ?? и порог 70.",
+      "D09 alfabitorg имеет 8 true из 23, условное округление даёт 35."
+    ],
+    "method": "Проверка корректности ссылки на вторичный источник и условного числового примера. Реализация fallback независимо не доказана."
+  },
+  {
+    "author": "A",
+    "id": "C06",
+    "question_id": "Q01",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D09 catchange 64+12=76 при комиссии 90%, ff 69−6=63, alfabitorg 38−6=32.",
+      "D09 sapsanexcc является единственным совместным наблюдением denied и 15%."
+    ],
+    "method": "Проверка нулевых остатков минимальной модели и неидентифицируемости постоянных признаков. Независимый причинный ноль не утверждается."
+  },
+  {
+    "author": "A",
+    "id": "C07",
+    "question_id": "Q01",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D09 onlycrypto имеет manual_review, described, optional, U=true и пять наблюдаемых firm.",
+      "D09 50+4+8+2+4+13=81."
+    ],
+    "method": "Максимизация аддитивной модели по доступным значениям без экстраполяции на неизвестные состояния."
+  },
+  {
+    "author": "A",
+    "id": "C08",
+    "question_id": "Q02",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D09 p.sc.A–F, p.ri.coverage_score, p.refund.score, c.refund_coverage_score и dom.cnt.",
+      "D09 27+27+26+43+28=151, распределение 12/16/21/11/10/4."
+    ],
+    "method": "Подсчёт firm и сопоставление с первой дробью на 74 карточках."
+  },
+  {
+    "author": "A",
+    "id": "C09",
+    "question_id": "Q02",
+    "checked": true,
+    "verdict": "PARTIAL",
+    "evidence": [
+      "D09 сумма шести сигналов 5+69+68+0+66+50=258, распределение 6/26/42.",
+      "D09 freeze+manual_review всегда равно 1, unclear всегда false. D07 не содержит определения li()."
+    ],
+    "method": "Проверка формулы и эквивалентной суммы с константой. Самостоятельное увеличение счётчика из-за freeze и универсальное ограничение не идентифицированы."
+  },
+  {
+    "author": "A",
+    "id": "C10",
+    "question_id": "Q02",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D09 eecrypto и samurai-exchange имеют untracked, no_disputes=true и 0/4.",
+      "D09 60+55+57+68−2=238."
+    ],
+    "method": "Проверка конкурирующих правил 72/74 и 74/74. Подтверждено как эмпирическое описание выборки."
+  },
+  {
+    "author": "A",
+    "id": "C11",
+    "question_id": "Q02",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D09 no_support_silence=unknown на 74 карточках, no_delay_complaints=true на 62.",
+      "D09 catchange и waybit имеют execution_under_30min=true при 1/2."
+    ],
+    "method": "Сопоставление 62 единичных и 12 нулевых числителей, проверка указанной автором альтернативы."
+  },
+  {
+    "author": "A",
+    "id": "C12",
+    "question_id": "Q02",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D09 sapsanexcc=43, mint-change=69, cryptoxchange=73, moneyport=75 при одинаковом @98.",
+      "D09 nimlabeu=38, lemoonpl=56, xchaingerapp=60 при @111."
+    ],
+    "method": "Контрпримеры любой детерминированной формуле только из четырёх дробей. Нулевой дополнительный вклад трактуется в рамках наблюдаемой модели."
+  },
+  {
+    "author": "A",
+    "id": "C13",
+    "question_id": "Q03",
+    "checked": true,
+    "verdict": "PARTIAL",
+    "evidence": [
+      "D07 ExchangerPageHeader и ExchangerCtaCard используют #00b774 и #ff652b при пороге 70.",
+      "D07 недоступность отображает шапка, CTA принимает disabled без отдельного чипа.",
+      "D09 alfabitorg=32 и S0, недоступны 24 профиля."
+    ],
+    "method": "Раздельное чтение компонентов. Общий перечень мета-чипов автора требует исключения недоступности из CTA."
+  },
+  {
+    "author": "A",
+    "id": "C14",
+    "question_id": "Q03",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D07 BFmkijY2.js M и g, 4_nC0-fV.js PolicySignalChips.",
+      "D08 ts3.chips. D09 распределение 17/22/20/12/3 и стили S1/S3/S4."
+    ],
+    "method": "Сопоставление условий генератора, словаря, текстов и стилей наблюдаемых чипов."
+  },
+  {
+    "author": "A",
+    "id": "C15",
+    "question_id": "Q03",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D07 TrustScore и TrustGauge содержат Math.round и пять остановок градиента.",
+      "D09 dom.vd согласуется с 35 высокими, 38 умеренными и одним низким уровнем."
+    ],
+    "method": "Статическая трассировка рендера и сопоставление наблюдаемых вердиктов с уровнями."
+  },
+  {
+    "author": "A",
+    "id": "C16",
+    "question_id": "Q03",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D07 ExchangerTrustSignalsTable содержит ds=2, xts__dot--{tone}, methodologyVersion default v1.1.",
+      "D07 TrustLayer не передаёт версию. D09 common_xts_meta_all_74."
+    ],
+    "method": "Трассировка свойств, вызова компонента и общей SSR-строки."
+  },
+  {
+    "author": "A",
+    "id": "C17",
+    "question_id": "Q03",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D07 ListingExchangerPage фильтрует listing.faq, LeybThXk.js передаёт question и answer.",
+      "D09 faq_trust_template_matches=73/74, примеры 111obmen и alfabitorg."
+    ],
+    "method": "Сравнение доступных ответов с баллами и дробями, без распространения проверки на отсутствующие тексты."
+  },
+  {
+    "author": "A",
+    "id": "C18",
+    "question_id": "Q03",
+    "checked": true,
+    "verdict": "PARTIAL",
+    "evidence": [
+      "D07 CwQWRun5.js показывает чипы и четыре строки с готовыми label/tone.",
+      "D09 cat.rows содержит 41 балл и 19 возвратов.",
+      "D07 ExchangerSimilarBlock вызывает ya с item, полный импорт отсутствует."
+    ],
+    "method": "Проверка доступного SSR и кода. Тождество компонента похожих карточек остаётся обоснованным предположением."
+  },
+  {
+    "author": "A",
+    "id": "C19",
+    "question_id": "Q03",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D09 распределение возвратов 10/2/37/25, AML 5/69.",
+      "D09 atm24pro имеет «Без обязательного KYC» при ожидаемом простым правилом «KYC по риску»."
+    ],
+    "method": "Сопоставление эмпирической иерархии с label/tone. Подтверждены заявленные автором 74/74, 74/74 и 73/74, без утверждения о точном серверном алгоритме."
+  },
+  {
+    "author": "A",
+    "id": "C20",
+    "question_id": "Q03",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D07 DirectionExchangerCard задаёт четыре ветви цвета, ExchangeTable выбирает первые флаги и сортирует роли.",
+      "D07 BFmkijY2.js A/E и DirectionExchangerConditions. D08 названия плашек и строк."
+    ],
+    "method": "Проверка видимых условий JS и локализации в пределах заявленного автором кодового подтверждения."
+  },
+  {
+    "author": "A",
+    "id": "C21",
+    "question_id": "Q04",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D06 v1.4 от 2026-10-06.",
+      "D09 ver=v1.3 у 71 события и общая подпись v1.1 у 74 карточек.",
+      "D07 default v1.1."
+    ],
+    "method": "Сопоставление трёх разных источников обозначений версии."
+  },
+  {
+    "author": "A",
+    "id": "C22",
+    "question_id": "Q04",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D09 p.ac.review_reasons=@23 у 19 карточек.",
+      "D09 13 случаев E=discretion с refund в одном из исходов и 6 E=firm без такого исхода."
+    ],
+    "method": "Проверка равенства флага исключающему ИЛИ двух признаков. Учтено различие между исходом в aml_check и окончательным чипом."
+  },
+  {
+    "author": "A",
+    "id": "C23",
+    "question_id": "Q04",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D09 из 17 refund_no_docs и 14 положительных U совпадают 13.",
+      "D09 исключения catchange, crystalmoney, metka, onemoment и cyber-money.",
+      "D09 восемь E=firm среди двенадцати no_refund."
+    ],
+    "method": "Пересечение множеств по code, kyc_refund_aml_no_kyc и p.sc.E."
+  },
+  {
+    "author": "A",
+    "id": "C24",
+    "question_id": "Q04",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D09 шесть required и два optional с required_always=true.",
+      "D09 alfabitorg=32, crystalmoney=68, xchaingerapp=60."
+    ],
+    "method": "Сопоставление восьми подписей с полями и перерасчёт трёх исключительных комбинаций. Вывод относится к наблюдаемой выборке."
+  },
+  {
+    "author": "A",
+    "id": "C25",
+    "question_id": "Q04",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D09 dom.hm и c.total_reviews_count совпадают только у eecrypto, lemoonpl, samurai-exchange.",
+      "D09 девять случаев видимого числа ≥100 при отрицательном min_reviews_100, включая cripthub 16404/95 и changeproject 7982/84."
+    ],
+    "method": "Независимое сравнение двух чисел и проверка флага порога."
+  },
+  {
+    "author": "A",
+    "id": "C26",
+    "question_id": "Q04",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D09 lemoonpl и xchaingerapp имеют шесть not_covered, dom.ch с 0 из 6 и p.refund.label «Возврат не описан».",
+      "D05 §1.2 различает эти понятия. D07 M создаёт числовой чип."
+    ],
+    "method": "Сравнение сценариев, двух представлений и пересказа методики."
+  },
+  {
+    "author": "A",
+    "id": "C27",
+    "question_id": "Q04",
+    "checked": true,
+    "verdict": "PARTIAL",
+    "evidence": [
+      "D09 68 described с aml_outcome_refund=true и 50/24 доступности.",
+      "D09 снимок 7 содержит отличие atm24pro.",
+      "D06 не содержит полный текст методики. D09 даёт только два отдельных ответа FAQ."
+    ],
+    "method": "Ревизия всех девяти пунктов. Эмпирические части согласуются, но общий вывод о подтверждении конфликтов и их семантики требует дополнительных ограничений."
+  },
+  {
+    "author": "A",
+    "id": "C28",
+    "question_id": "Q04",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D09 49+2+2+1+1=55 строк отличий.",
+      "D06 содержит только сведения о версии. D07 не содержит тело li() и CSS каталога. D08 представляет часть локализации. D09 не содержит DOM направлений."
+    ],
+    "method": "Инвентаризация реально представленных материалов и подсчёт строк."
+  },
+  {
+    "author": "B",
+    "id": "C01",
+    "question_id": "Q01",
+    "checked": true,
+    "verdict": "PARTIAL",
+    "evidence": [
+      "D09 модель согласуется с 666 реконструированными баллами, суммы 5005 и 5009.",
+      "D09 58 числовых переходов и два старта с причинами, у которых отсутствует old.",
+      "D09 только один совместный случай denied и комиссии 15%."
+    ],
+    "method": "Подтверждена числовая модель, MAE и RMSE на реконструированной выборке. Два старта не дают независимых дельт, а версия текущего серверного алгоритма не установлена."
+  },
+  {
+    "author": "B",
+    "id": "C02",
+    "question_id": "Q01",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D09 35×9=315, 38×9=342, 1×9=9.",
+      "D05 §1.4 описывает диапазоны, D07 TrustScoreTabs подтверждает пороги интерфейса."
+    ],
+    "method": "Проверка распределения наблюдаемых уровней и отсутствия перехода ff через границу."
+  },
+  {
+    "author": "B",
+    "id": "C03",
+    "question_id": "Q01",
+    "checked": true,
+    "verdict": "PARTIAL",
+    "evidence": [
+      "D07 ExchangerPageHeader и ExchangerCtaCard выводят оранжевый прочерк при null.",
+      "D07 CwQWRun5.js независимо обрабатывает trust_score и trust_tier.",
+      "D05 сообщает fallback и прочерк направления. В D07 виден цвет нечислового значения, полный рендер отсутствует."
+    ],
+    "method": "Разделение null и 0, независимых проверок значения и класса, первичного кода и вторичного пересказа."
+  },
+  {
+    "author": "B",
+    "id": "C04",
+    "question_id": "Q01",
+    "checked": true,
+    "verdict": "PARTIAL",
+    "evidence": [
+      "D09 54 из 55 строк отличий не содержат изменения балла.",
+      "D09 изменения суммарных отзывов относятся к 47 сервисам, у 46 балл стабилен.",
+      "D09 catchange, mchanger, ex-money и пять сервисов с изменениями available."
+    ],
+    "method": "Проверка вариативности и остатков. Утверждение о доказанном самостоятельном нуле каждого признака сильнее доступных данных."
+  },
+  {
+    "author": "B",
+    "id": "C05",
+    "question_id": "Q01",
+    "checked": true,
+    "verdict": "PARTIAL",
+    "evidence": [
+      "D09 sapsanexcc, D=62 not_covered и 12 discretion, no_kyc=0, нулевые issues.",
+      "D09 garantiya и btcchange24com также содержат «не описан → описан (+8)»."
+    ],
+    "method": "Проверка отсутствующих состояний и факторов неразделимости. Уникальность cryptoxchange как доказательства разности described и unclear опровергается другими событиями."
+  },
+  {
+    "author": "B",
+    "id": "C06",
+    "question_id": "Q02",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D09 dom.cnt и s.* дают суммы числителей 151,258,238,62.",
+      "D09 eecrypto и samurai-exchange требуют поправки на untracked.",
+      "D09 catchange и waybit не допускают дополнительного единичного вклада скорости."
+    ],
+    "method": "Сопоставление 74 наборов из четырёх дробей. Подтверждено как описание наблюдаемых значений."
+  },
+  {
+    "author": "B",
+    "id": "C07",
+    "question_id": "Q02",
+    "checked": true,
+    "verdict": "CONFIRMED",
+    "evidence": [
+      "D09 68 aml_outcome_refund=true, 50 kyc_outcome_described=true, 66 kyc_not_required=true, 60 min_reviews_100=true.",
+      "D09 cryptoxchange, onemoment, uachanger имеют regulator_on_refusal без положительного kyc_outcome_described."
+    ],
+    "method": "Проверка четырёх булевых равенств в пределах имеющейся выборки. Точный алгоритм их создания вне наблюдаемой области не установлен."
+  },
+  {
+    "author": "B",
+    "id": "C08",
+    "question_id": "Q02",
+    "checked": true,
+    "verdict": "PARTIAL",
+    "evidence": [
+      "D09 максимум Y=4 наблюдается у 42 обменников, а не у 44.",
+      "D09 freeze+manual_review=1, unclear всегда false, no_support_silence всегда unknown.",
+      "D09 sapsanexcc, samurai-exchange и onlycrypto действительно имеют 3/6."
+    ],
+    "method": "Пересчёт частот и проверка альтернатив с константой. Наблюдаемые максимумы нельзя переносить на все возможные состояния."
+  },
+  {
+    "author": "B",
+    "id": "C09",
+    "question_id": "Q03",
+    "checked": true,
+    "verdict": "PARTIAL",
+    "evidence": [
+      "D07 подтверждает двухцветный балл, шкалу, свойства CTA, default таблицы и рендер FAQ.",
+      "D09 содержит 74 dom.ht, dom.hs, dom.vd, dom.ch и сжатое dom.ct.",
+      "D09 не содержит индивидуальных строк таблицы, стилей CTA, графика и полных FAQ."
+    ],
+    "method": "Разделение подтверждения по коду и по SSR. Полная проверка всей поверхности на 74/74 карточках невозможна."
+  },
+  {
+    "author": "B",
+    "id": "C10",
+    "question_id": "Q03",
+    "checked": true,
+    "verdict": "PARTIAL",
+    "evidence": [
+      "D07 ExchangerCatalogCard и B. D09 подтверждает 74 набора чипов, 41 строку балла, 19 строк возврата и 50/24 доступности.",
+      "D09 правильные категории возврата 25/37/10/2 и шесть подписей KYC.",
+      "D09 позиции 3 и 4 имеют одинаковый балл 78."
+    ],
+    "method": "Пересчёт категорий и проверка сортировки. Строгое убывание опровергается совпадающими баллами, а строки AML/KYC доступны только как модель данных."
+  },
+  {
+    "author": "B",
+    "id": "C11",
+    "question_id": "Q03",
+    "checked": true,
+    "verdict": "PARTIAL",
+    "evidence": [
+      "D07 TrustScoreTabs, DirectionExchangerCard, ExchangeTable, DirectionExchangerConditions и BFmkijY2.js A/E/M.",
+      "D08 directionMaxTrustBadge, bestPriceBadge и ts3.rows.",
+      "D07 M допускает один чип при отсутствии политик, а часть импортов и рендера обрезана."
+    ],
+    "method": "Кодовая трассировка порогов, ролей и строк. Безусловный вывод двух чипов и полный рендер всех вычисляемых меток не установлены."
+  },
+  {
+    "author": "B",
+    "id": "C12",
+    "question_id": "Q03",
+    "checked": true,
+    "verdict": "PARTIAL",
+    "evidence": [
+      "D09 первые четыре группы подписей KYC действительно имеют 2+8+42+2=54 карточки.",
+      "D09 atm24pro и nimlabeu имеют совпадающие выгруженные p.ki.* при разных подписях.",
+      "D09 cryptoxchange и moneyport отличаются от atm24pro по refund_aml_no_kyc, cryptoxchange также по regulator_on_refusal."
+    ],
+    "method": "Сравнение полных доступных векторов KYC. Утверждение об идентичности всех двадцати строк неверно. Роль triggers остаётся гипотезой."
+  },
+  {
+    "author": "B",
+    "id": "C13",
+    "question_id": "Q04",
+    "checked": true,
+    "verdict": "PARTIAL",
+    "evidence": [
+      "D06 подтверждает v1.4, D07 default v1.1, D09 историю v1.3 и распределения 5/69, 50/24.",
+      "D09 содержит два отдельных FAQ, а D06 не содержит полного текста /methodology.",
+      "D05 является единственным источником части утверждений о внешних страницах."
+    ],
+    "method": "Раздельная проверка девяти пунктов. Обобщение о семи полностью подтверждённых конфликтах не обосновано."
+  },
+  {
+    "author": "B",
+    "id": "C14",
+    "question_id": "Q04",
+    "checked": true,
+    "verdict": "PARTIAL",
+    "evidence": [
+      "D09 подтверждает 68 described, 71 различие числа отзывов, 9 пороговых исключений, 19 меток E и xchaingerapp.",
+      "D08 использует подпись «Вернут деньги при AML-блоке».",
+      "D09 не содержит фактических исходов возвратов и ненаблюдавшихся комбинаций сигналов."
+    ],
+    "method": "Проверка чисел и альтернативных интерпретаций. Риск вводящей в заблуждение подписи подтверждён, всеобщая ложноположительность и универсальные потолки не доказаны."
+  },
+  {
+    "author": "B",
+    "id": "C15",
+    "question_id": "Q04",
+    "checked": true,
+    "verdict": "PARTIAL",
+    "evidence": [
+      "D08 checkSource и checkSourceWithQuote содержат 12.11.2026.",
+      "D07 M назначает no_refund тон warn, функции G и PolicySignalChips имеют разные нейтральные стили.",
+      "D09 alfabitorg имеет оранжевый балл 32 и разные формулировки уровня в FAQ и обзоре."
+    ],
+    "method": "Сверка кода, словаря и SSR. Дата AML-правил не доказывает отдельную версию формулы. Отсутствие ветвей в переданном коде не доказывает их отсутствие во всём приложении."
+  },
+  {
+    "author": "B",
+    "id": "C16",
+    "question_id": "Q04",
+    "checked": true,
+    "verdict": "PARTIAL",
+    "evidence": [
+      "D09 сообщает route_signals_nonempty=0, нулевые issues и пустые support_silence, user_satisfaction_rate, legal_address.",
+      "D09 метрики скорости имеются у btcchange24com, catchange, waybit. 3/74≈4,05%.",
+      "D09 67 событий all_9, три только в снимке 0 и одно в снимках 1–8."
+    ],
+    "method": "Подсчёт заполненности и состава истории. Объяснение выпадения событий именно 30-дневным окном правдоподобно, но правило окна в данных не задано."
+  }
+]

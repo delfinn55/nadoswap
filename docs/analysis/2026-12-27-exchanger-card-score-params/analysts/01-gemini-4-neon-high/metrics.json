@@ -1,0 +1,91 @@
+{
+  "dataset_coverage": {
+    "full_snapshots": 9,
+    "exchangers_per_snapshot": 74,
+    "total_card_records": 666,
+    "removed_incomplete_snapshots": 1,
+    "snapshot_window_utc": {
+      "first": "2026-12-26T14:23:29Z",
+      "latest": "2026-12-27T16:58:41Z"
+    },
+    "catalog_vs_profile_diffs": 0,
+    "route_signals_nonempty_records": 0,
+    "internal_disputes_nonzero_records": 0,
+    "speed_metrics_populated_exchangers": 3
+  },
+  "trust_score_formula_v1_3": {
+    "records_checked": 666,
+    "exact_matches": 666,
+    "discrepancies": 0,
+    "accuracy_pct": 100.0,
+    "mae": 0.0,
+    "rmse": 0.0,
+    "observed_score_range": {
+      "min": 32,
+      "max": 81
+    },
+    "tier_distribution_latest_74": {
+      "max_85_plus": 0,
+      "high_70_84": 35,
+      "moderate_35_69": 38,
+      "risk_1_34": 1,
+      "zero_or_null": 0
+    },
+    "tier_distribution_all_666": {
+      "high": 315,
+      "moderate": 342,
+      "risk": 9
+    }
+  },
+  "score_changes_verification": {
+    "unique_records": 71,
+    "records_in_all_9_snapshots": 67,
+    "records_only_in_snap_0": 3,
+    "records_only_in_snaps_1_to_8": 1,
+    "initial_records_old_null": 13,
+    "transitions_old_not_null": 58,
+    "transition_formula_matches": 58,
+    "transition_discrepancies": 0,
+    "methodology_v1_3_count": 71
+  },
+  "sub_counters_verification_74": {
+    "refunds_out_of_6_matches": 74,
+    "kyc_aml_out_of_6_matches": 74,
+    "reviews_out_of_4_matches": 74,
+    "service_quality_out_of_2_matches": 74,
+    "total_subcounter_values_matched": 296,
+    "total_subcounter_values_checked": 296,
+    "kyc_aml_max_observed": 4,
+    "service_quality_max_observed": 1
+  },
+  "ssr_and_catalog_verification_74": {
+    "header_trust_score_matches": 74,
+    "header_two_color_style_matches": 74,
+    "cta_matches_header_trust": 74,
+    "verdict_label_matches": 74,
+    "policy_chips_M_exact_matches": 74,
+    "xts_meta_v1_1_count": 74,
+    "faq_standard_template_matches": 73,
+    "faq_anomalies_count": 1,
+    "catalog_chips_matches": 74,
+    "catalog_rows_present": 41,
+    "catalog_rows_matches": 41,
+    "catalog_aml_label_matches": 74,
+    "catalog_available_latest": 50,
+    "catalog_unavailable_latest": 24,
+    "catalog_sort_order_exact": true
+  },
+  "conflict_counts_latest_74": {
+    "freeze_exchangers_total": 5,
+    "freeze_with_non_freeze_header_chip": 5,
+    "manual_review_exchangers_total": 69,
+    "manual_review_with_aml_outcome_refund_true": 68,
+    "manual_review_with_no_refund_chip": 12,
+    "review_reasons_scenario_e_mismatch": 19,
+    "kyc_required_always_with_optional_mode": 2,
+    "kyc_required_mode_with_not_always": 1,
+    "header_vs_canonical_reviews_mismatch": 71,
+    "header_ge_100_reviews_failing_min_reviews_100": 9,
+    "untracked_disputes_masked_in_reviews_counter": 2
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "D01": {
+    "file": "task.md",
+    "origin": "user",
+    "size": 282,
+    "sha256": "9e206b41f574d8a0971a2d552a607a3ff52ae1da265018dd46b71677027296a2",
+    "time": 1798392324.913683
+  },
+  "D02": {
+    "file": "questions.md",
+    "origin": "interview",
+    "size": 2306,
+    "sha256": "53f84a22c9da755d46e54f7392759d6408623bd59d2e78feee6f1488deac9d3d",
+    "time": 1798392324.9139972
+  },
+  "D03": {
+    "file": "GLOSSARY.md",
+    "origin": "interview",
+    "size": 2252,
+    "sha256": "9cbbda3ea26730705f7d5bd2dc50ed839e277d662ef908abcfa82e1a0606d97a",
+    "time": 1798392324.914233
+  },
+  "D04": {
+    "file": "attachments/0/nadoswap-sources.md",
+    "origin": "/Users/macmini21/Sites/nadoswap/docs/knowledge/nadoswap-sources.md",
+    "size": 7134,
+    "sha256": "c8cc57b79907c5b47b07f1674ff744b049355d18473662c8e5e8b65c794713af",
+    "time": 1798392324.9184341,
+    "path": "/Users/macmini21/Sites/nadoswap/docs/knowledge/nadoswap-sources.md",
+    "binary": false
+  },
+  "D05": {
+    "file": "attachments/1/trustscore-methodology.md",
+    "origin": "/Users/macmini21/Sites/nadoswap/docs/knowledge/trustscore-methodology.md",
+    "size": 39575,
+    "sha256": "cbd724b16e395e076b5b346666ca311baab9414fd488d470d0cf68e10ae09bf1",
+    "time": 1798392324.92886,
+    "path": "/Users/macmini21/Sites/nadoswap/docs/knowledge/trustscore-methodology.md",
+    "binary": false
+  },
+  "D06": {
+    "file": "attachments/extract-0.md",
+    "origin": "https://nadoswap.com/methodology",
+    "size": 422,
+    "sha256": "95ee3a0b1f773a3b40f26874287465adc6318eaaffc635d03e22d69339815abc",
+    "time": 1798392324.929198
+  },
+  "D07": {
+    "file": "attachments/extract-1.md",
+    "origin": "https://nadoswap.com/_nuxt/frontend-card-score-chunks.js",
+    "size": 47006,
+    "sha256": "e16ca36be2575959b496158ffcc3b44f43318a9e2c9d7d5702b9b7ced6cad8e5",
+    "time": 1798392324.9294841
+  },
+  "D08": {
+    "file": "attachments/extract-2.md",
+    "origin": "https://nadoswap.com/_nuxt/xbzeENFZ.js",
+    "size": 11200,
+    "sha256": "ec200b8b739d1ecb270d2bf413b1b8b05d9e02abec1fcb06e6ac16f1c779d70b",
+    "time": 1798392324.929745
+  },
+  "D09": {
+    "file": "attachments/extract-3.md",
+    "origin": "/Users/macmini21/Sites/nadoswap/storage/app/nadoswap/all_9_snapshots_and_dom.txt",
+    "size": 56170,
+    "sha256": "f977f0c72ff9a16110fde64004cea938dd6b23f9cd271fda26eaa80cb02fab62",
+    "time": 1798392324.9299579
+  }
+}

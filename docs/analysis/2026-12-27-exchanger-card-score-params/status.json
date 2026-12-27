@@ -1,0 +1,21 @@
+{
+  "root": "/Users/macmini21/Sites/nadoswap/docs/analysis/2026-12-27-exchanger-card-score-params",
+  "run_id": "a9a57dd09d9c",
+  "state": "complete",
+  "error": null,
+  "updated": 1798395076.142473,
+  "session": "mma-exchanger-card-score-params-a9a57dd09d9c",
+  "attach": "/opt/homebrew/bin/tmux attach -t mma-exchanger-card-score-params-a9a57dd09d9c",
+  "stage": "done",
+  "results": {
+    "analyst-01": {
+      "ok": true,
+      "attempt": "4c44f318773d"
+    },
+    "analyst-02": {
+      "ok": true,
+      "attempt": "4c44f318773d"
+    }
+  },
+  "report": "/Users/macmini21/Sites/nadoswap/docs/analysis/2026-12-27-exchanger-card-score-params/audit/2-final-report.md"
+}

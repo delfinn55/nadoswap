@@ -1,0 +1,44 @@
+{
+  "cli": "codex",
+  "path": "/Users/macmini21/.nvm/versions/node/v24.22.3/bin/codex",
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "version": "codex-cli 0.180.0",
+  "role": "auditor",
+  "operation": "auditor-4c44f318773d-0",
+  "snapshot": "835c6ad3d511d63c2e97a1f6e8515a2c912f8a38f0fccf59f6d5710d5094c0f4",
+  "prompt_bytes": 180685,
+  "started": 1798393444.1782641,
+  "effort_confirmed": null,
+  "model_confirmed": null,
+  "commands": [
+    "/Users/macmini21/.nvm/versions/node/v24.22.3/bin/codex exec --ignore-user-config --ignore-rules --ephemeral --skip-git-repo-check --web-search disabled --no-subagents --disable shell_tool --disable apps --disable plugins --disable browser_use --disable computer_use --disable image_generation --disable view_image --disable goals --disable memories --disable sleep_tool --disable tool_suggest --disable hooks -c skills.include_instructions=false -s read-only --json --model gpt-6.3-astra --effort high",
+    "analysis.py < documents.json (sandbox)"
+  ],
+  "exit": 0,
+  "elapsed": 848.39,
+  "usage": {
+    "input_tokens": 69828,
+    "output_tokens": 41995
+  },
+  "estimate_usd": null,
+  "tools": [],
+  "status": "validated",
+  "files": {
+    "metrics.json": "fdaebf5f532b55ac88227a6765cee9c27da1c90579ae0e22e12e146665a99ffc",
+    "sources.json": "848c77ae81c01d2c0a156db08ff7a81713c3378d5a99b03039a93c3cba369ec4",
+    "analysis.py": "01d62d06ef3b9c57f40d07de3302d0438f9ad7cd525a7cc22b1618749a69fddf",
+    "report.md": "2b88244e5a418259ffd6931c59a22b3effb043abf50b04a36095a9e210769b1c",
+    "findings.json": "03c0140c244914386e4be69d36534f6b9739502e1a595259c38ef1430affa1db",
+    "answers.json": "320eb2abb508dbca3774a600a48a0c80581f7af22dda145f46e42fd31b2a3320",
+    "claims.json": "3c782e5f7aed1745420edba0624862301f62f028ecbafb3a18cb24902112b959"
+  },
+  "total": {
+    "attempts": 1,
+    "unknown": 0,
+    "elapsed": 848.39,
+    "input_tokens": 69828,
+    "output_tokens": 41995,
+    "estimate_usd": null
+  }
+}

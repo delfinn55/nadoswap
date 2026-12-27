@@ -1,0 +1,31 @@
+{
+  "state": "ok",
+  "data": {
+    "ok": "672364"
+  },
+  "meta": {
+    "cli": "codex",
+    "path": "/Users/macmini21/.nvm/versions/node/v24.22.3/bin/codex",
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "version": "codex-cli 0.180.0",
+    "role": "preflight",
+    "operation": "probe-cf4231b1efe333c6-49d7e25ce8cc",
+    "snapshot": null,
+    "prompt_bytes": 57,
+    "started": 1798390702.5110168,
+    "effort_confirmed": null,
+    "model_confirmed": null,
+    "commands": [
+      "/Users/macmini21/.nvm/versions/node/v24.22.3/bin/codex exec --ignore-user-config --ignore-rules --ephemeral --skip-git-repo-check --web-search disabled --no-subagents --disable shell_tool --disable apps --disable plugins --disable browser_use --disable computer_use --disable image_generation --disable view_image --disable goals --disable memories --disable sleep_tool --disable tool_suggest --disable hooks -c skills.include_instructions=false -s read-only --json --model gpt-6.3-astra --effort high"
+    ],
+    "exit": 0,
+    "elapsed": 5.96,
+    "usage": {
+      "input_tokens": 7089,
+      "output_tokens": 11
+    },
+    "estimate_usd": null,
+    "tools": []
+  }
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "S01",
+    "source_id": "D09",
+    "location": "секция [EXCHANGERS_74], столбцы p.*, c.*, s.* с декодированием [VOCAB]"
+  },
+  {
+    "id": "S02",
+    "source_id": "D09",
+    "location": "секция [CROSS_SNAPSHOT_DIFFS_80] и строки total_records, snapshots, route_signals_nonempty"
+  },
+  {
+    "id": "S03",
+    "source_id": "D09",
+    "location": "[EXCHANGERS_74], столбцы p.sc.A–F, p.ri.aml_outcome, p.ri.aml_recover_path, p.ki.mode, p.ki.refund_aml_no_kyc, p.open_disputes, p.trust_score"
+  },
+  {
+    "id": "S04",
+    "source_id": "D09",
+    "location": "секция [SCORE_CHANGES_71]"
+  },
+  {
+    "id": "S05",
+    "source_id": "D05",
+    "location": "разделы 1.2–1.5, 2.1–2.3 и 4 (пп. 1–9)"
+  },
+  {
+    "id": "S06",
+    "source_id": "D09",
+    "location": "[EXCHANGERS_74], столбцы dom.* и cat.*; строки style_legend, common_xts_meta_all_74, faq_trust_*"
+  },
+  {
+    "id": "S07",
+    "source_id": "D07",
+    "location": "D9JA2YpB.js: ExchangerPageHeader, ExchangerCtaCard, TrustGauge, TrustScore, ExchangerTrustSignalsTable, TrustLayer, ListingExchangerPage; LeybThXk.js: ExchangerFaq"
+  },
+  {
+    "id": "S08",
+    "source_id": "D07",
+    "location": "CwQWRun5.js: ExchangerCatalogCard; 4_nC0-fV.js: DirectionExchangerCard, ExchangeTable, TrustScoreTabs"
+  },
+  {
+    "id": "S09",
+    "source_id": "D07",
+    "location": "BFmkijY2.js: функции g, A, M, E, O, B, G; 4_nC0-fV.js: PolicySignalChips, RefundCoverageIndicator, DirectionExchangerConditions; TrustLayer: вызов li()"
+  },
+  {
+    "id": "S10",
+    "source_id": "D05",
+    "location": "раздел 1.4, примечание «Запасной расчёт при null»"
+  },
+  {
+    "id": "S11",
+    "source_id": "D08",
+    "location": "exchangers_card.card, exchange_table.signals.ts3.*, exchange_table.signals.chips, directionMaxTrustBadge, bestPriceBadge"
+  },
+  {
+    "id": "S12",
+    "source_id": "D07",
+    "location": "D9JA2YpB.js: ExchangerSimilarBlock, рендер ya с item"
+  },
+  {
+    "id": "S13",
+    "source_id": "D06",
+    "location": "строка «Версия на странице»"
+  }
+]
