@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <title>Статический экспорт проекта · NadoSwap</title>
+    <style>
+        :root {
+            --bg: #fbf7ec;
+            --surface: #fffdf7;
+            --surface-alt: #f4eee0;
+            --surface-hover: #f7f1e3;
+            --border: #e5dec9;
+            --border-strong: #d5ccb3;
+            --text: #2e3438;
+            --heading: #263036;
+            --muted: #6f6a5c;
+            --accent: #8c5a2b;
+            --accent-hover: #734820;
+            --accent-soft: #f2e8d5;
+            --accent-ring: rgba(140, 90, 43, 0.18);
+            --code-bg: #f3ecdc;
+            --pos-bg: #e7f0e4;
+            --pos-text: #2f5c37;
+            --neu-bg: #f1ebdd;
+            --neu-text: #595448;
+            --neg-bg: #f6e3df;
+            --neg-text: #8c342b;
+            --warn-bg: #f8eccf;
+            --warn-text: #865718;
+            --font-serif: Georgia, serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        * { box-sizing: border-box; }
+        html { scrollbar-gutter: stable; }
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.53;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3 {
+            color: var(--heading);
+            font-family: var(--font-serif);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.88em;
+            background: var(--code-bg);
+            color: var(--heading);
+            padding: 1px 6px;
+            border-radius: 5px;
+        }
+        a {
+            color: var(--accent);
+        }
+        a:hover {
+            color: var(--accent-hover);
+        }
+        .report-select {
+            appearance: none;
+            display: block;
+            min-width: 0;
+            max-width: 100%;
+            min-height: 46px;
+            padding: 10px 40px 10px 14px;
+            border: 1px solid #9db7ab;
+            border-radius: 8px;
+            background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='m4 7 5 5 5-5' fill='none' stroke='%23006c55' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+            color: var(--heading);
+            font: inherit;
+            line-height: 1.4;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+        .report-select:is(:hover, :focus-visible, :open) { border-color: var(--accent); }
+        .report-select option {
+            color: var(--heading);
+            background: var(--surface);
+            font: inherit;
+        }
+        .report-select option:checked {
+            background: #e7eddf;
+            color: var(--accent-hover);
+            font-weight: 600;
+        }
+        @supports (appearance: base-select) {
+            @media (forced-colors: none) {
+                .report-select, .report-select::picker(select) { appearance: base-select; }
+                .report-select::picker-icon { display: none; }
+                .report-select::picker(select) {
+                    inline-size: anchor-size(width);
+                    min-inline-size: 0;
+                    margin-block: 5px;
+                    padding: 5px;
+                    background: var(--surface);
+                    border: 1px solid var(--border-strong);
+                    border-radius: 12px;
+                    box-shadow: 0 8px 24px #152f2c1a;
+                }
+                .report-select option {
+                    padding: 10px;
+                    min-height: 44px;
+                    border-radius: 7px;
+                    gap: 8px;
+                    white-space: normal;
+                    cursor: pointer;
+                }
+                .report-select option::checkmark { order: 1; margin-left: auto; color: var(--accent); }
+                .report-select option:not(:checked):hover { background: var(--surface-hover); }
+                .report-select option:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+            }
+        }
+        @media (forced-colors: active) {
+            .report-select { appearance: auto; background-image: none; padding-right: 10px; }
+        }
+        .topbar {
+            --border: #e5dec9;
+            --muted: #516662;
+            --heading: #152f2c;
+            --surface-alt: #e7eddf;
+            --accent-hover: #034339;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(251, 247, 236, 0.94);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+        .topbar-inner {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 28px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .brand {
+            display: grid;
+            place-items: center;
+            flex: 0 0 44px;
+            height: 44px;
+            border-radius: 12px;
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav a {
+            display: inline-flex;
+            align-items: center;
+            height: 34px;
+            padding: 0 13px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            text-decoration: none;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .nav a:hover {
+            color: var(--heading);
+            background: var(--surface-alt);
+        }
+        .nav a.active {
+            color: var(--accent-hover);
+            background: var(--accent-soft);
+        }
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 26px 28px 48px;
+        }
+        @media (max-width: 920px) {
+            .topbar { position: static; }
+            .topbar-inner {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 10px 16px 8px;
+                gap: 4px 16px;
+            }
+            .nav {
+                flex-wrap: wrap;
+                gap: 4px;
+                margin-left: -7px;
+            }
+            .nav a {
+                padding: 0 7px;
+                font-size: 13px;
+            }
+        }
+        @media (max-width: 560px) {
+            .nav {
+                width: 100%;
+            }
+            .container {
+                padding: 22px 16px 40px;
+            }
+        }
+    </style>
+    <style>
+    :root{--heading:#152f2c;--text:#223d37;--accent:#006c55;--accent-hover:#044337;--muted:#516662;--border:#d9dfd9;--surface-alt:#e8eee9;--code-bg:#e5eee9}
+    .container{max-width:1220px}
+    .research{max-width:1000px;margin:12px auto 48px}
+    .research a{text-underline-offset:3px}
+    .heading,.tools,.topics,.meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+    .heading{justify-content:space-between;margin:20px 0 12px}
+    .heading h1{font:normal clamp(32px,4vw,52px)/1.1 var(--font-serif);letter-spacing:-.035em;margin:0;flex:1 1 450px}
+    .download{background:var(--accent);color:white;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600}
+    .download:hover{background:var(--accent-hover);color:white}
+    .meta,.desc{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+    .tools{margin:24px 0 16px}
+    .tools input{flex:1 1 230px;min-width:0;min-height:46px;background:var(--surface);color:var(--heading);border:1px solid #9db7ab;border-radius:8px;padding:10px 14px;font:inherit;line-height:1.4}
+    .tools select{flex:0 1 200px;background-color:var(--surface)}
+    @media(max-width:520px){.tools select{flex-basis:100%}}
+    .entry{display:grid;grid-template-columns:155px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--border)}
+    .entry[hidden]{display:none}
+    .entry h2{margin:0;font:650 20px/1.3 var(--font-sans)}
+    .entry h2 a{color:var(--heading);text-decoration:none}
+    .entry h2 a:hover{text-decoration:underline}
+    .tag{display:inline-block;padding:4px 10px;border-radius:6px;background:#dceee5;color:#005943;font-weight:650;font-size:13px}
+    .tag[data-source="Claude Code"]{background:#f7e7dd;color:#883f23}
+    .tag[data-source="Antigravity"]{background:#e7e8fa;color:#41488a}
+    .topics{margin-top:12px;gap:7px}
+    .topics a{border:1px solid #ced9d4;padding:5px 10px;border-radius:8px;font-size:14px;text-decoration:none;background:white}
+    .topics a:hover{border-color:var(--accent)}
+    .chapter{font:600 16px var(--font-sans);text-align:center;margin:36px 0 18px;scroll-margin-top:90px}
+    .chapter:target{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
+    .bubble{border-radius:16px 16px 16px 3px;margin:14px 0;padding:18px 22px;background:white;border:1px solid var(--border);width:fit-content;max-width:89%;overflow-wrap:anywhere;line-height:1.6}
+    .bubble.user{margin-left:auto;background:#e0f0e8;border-color:#c8e2d4;border-radius:16px 16px 3px 16px;max-width:80%}
+    .speaker{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:6px}
+    .bubble p{margin:8px 0}
+    .bubble :last-child{margin-bottom:0}
+    .bubble :is(h1,h2,h3,h4){font:650 17px/1.35 var(--font-sans);margin:16px 0 8px}
+    .bubble pre,.bubble table{display:block;overflow:auto;max-width:100%;background:#f4f7f5;border-radius:8px;padding:12px;border-collapse:collapse}
+    .bubble pre code{padding:0;background:none}
+    .bubble td,.bubble th{padding:6px 10px;border:1px solid var(--border);min-width:100px;vertical-align:top}
+    .bubble blockquote{margin:10px 0;padding-left:12px;border-left:3px solid #7bad9c}
+    .bubble ul,.bubble ol{padding-left:22px}
+    .bubble img{display:none}
+    .research :focus-visible{outline:3px solid #148764;outline-offset:3px}
+    @media(max-width:800px){
+        .entry{grid-template-columns:1fr;gap:8px}.bubble,.bubble.user{padding:14px;max-width:94%}
+        .entry .desc{display:inline;margin-left:8px}
+    }
+</style>
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="../../" class="brand">
+            <img src="../../favicon.svg" width="38" height="38" alt="NadoSwap Test — на главную">
+        </a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a href="../../" class="">Решение задания</a>
+            <a href="../../snapshots/" class="">Снимки обменников</a>
+            <a href="../../repositories/" class="">Репозитории</a>
+            <a href="../../issues/" class="">Выявленные проблемы</a>
+            <a href="../../sessions/" class="active">Переписка с ИИ</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="research" id="start">
+    <a href="../../sessions/">← Все сессии</a>
+    <div class="heading">
+        <h1>Статический экспорт проекта</h1>
+            </div>
+    <div class="meta">
+        <span class="tag" data-source="Antigravity">Antigravity</span>
+        <span>27.12.2026</span><span>fbbde298-1c66-445b-b12f-33fc310faefa</span>
+    </div>
+        <nav class="topics" aria-label="Темы диалога">
+        <a href="#part-0">Публикация и локальная версия</a>    </nav>
+                <h2 class="chapter" id="part-0">Публикация и локальная версия</h2>        <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>если выложить проект на github как проще всего запустить его в интернете?</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Antigravity</div>
+            <p>Судя по проекту (README.md, composer.json), это <strong>Laravel 13 (PHP 8.3+/8.4) без БД, без Redis и без обязательной сборки фронтенда</strong>. Главная особенность — данные хранятся на локальном диске в <code>storage/app/nadoswap/</code> (сейчас ~155 МБ), а эта папка добавлена в .gitignore.</p>
+<p>От этого напрямую зависит выбор хостинга:</p>
+<h3>1. Самый быстрый способ из GitHub — <strong>Railway</strong> (или <strong>Render</strong>) + <code>Dockerfile</code></h3>
+<p>Подключаете GitHub-репозиторий, сервис сам собирает контейнер при каждом <code>git push</code> и выдаёт HTTPS-домен.</p>
+<ul>
+<li><strong>Важно:</strong> для этого проекта нужен <strong>Persistent Volume</strong> (постоянный диск), примонтированный в <code>storage/app/nadoswap</code>, иначе при каждом редеплое или перезапуске контейнера все собранные снимки пропадут.</li>
+<li>На <strong>Railway</strong> можно подключить Volume и запускать сборщик (CollectNadoswapCommand.php) по расписанию (Cron). По цене обычно выходит около $5/мес.</li>
+<li>На <strong>Render</strong> бесплатный тариф не поддерживает постоянный диск — для хранения снимков понадобится платный план (от ~$7/мес).</li>
+<li><strong>Laravel Cloud</strong> — самый нативный вариант для Laravel с деплоем из GitHub в пару кликов, но файловая система там эфемерная: чтобы снимки не исчезали, их пришлось бы перенести в S3/R2 (с доработкой кода).</li>
+</ul>
+<h3>2. Самый удобный и выгодный вариант для работы с файлами — <strong>VPS + Coolify</strong> (или <strong>Dokploy</strong>)</h3>
+<p>Берёте недорогой VPS (от ~$3–5/мес) и ставите на него <strong>Coolify</strong> одной командой.</p>
+<ul>
+<li>Подключаете свой GitHub-репозиторий — получаете автодеплой по <code>git push</code> и автоматический HTTPS (как на Railway/Vercel).</li>
+<li>Диск на VPS постоянный (обычно сразу 20–40 ГБ), можно без ограничений хранить снимки и настроить обычный <code>cron</code> для обновления данных.</li>
+</ul>
+<h3>3. Если нужно просто бесплатно показать готовые страницы (без сбора на сервере)</h3>
+<p>Если сайт нужен как витрина/отчёт (например, показать <code>/multi-model-analysis</code> и текущий срез <code>/snapshots</code>) и запускать парсинг на сервере не требуется:</p>
+<ul>
+<li>Можно выгрузить готовые страницы в статический HTML и бесплатно опубликовать через <strong>GitHub Pages</strong> или <strong>Cloudflare Pages</strong> прямо из репозитория.</li>
+</ul>
+<hr />
+<h3>Что важно учесть перед выкладкой на сервер</h3>
+<ol>
+<li><strong>Папка со снимками не попадёт в GitHub</strong> — <code>/storage/app/nadoswap</code> указан в .gitignore. После деплоя страница <code>/snapshots</code> будет пустой, пока вы не запустите команду сбора уже на сервере или не скопируете существующие снимки туда вручную (<code>rsync</code>/<code>scp</code>).</li>
+<li><strong>Переменные окружения</strong> (в панели хостинга, на основе .env.example):
+<ul>
+<li><code>APP_ENV=production</code></li>
+<li><code>APP_DEBUG=false</code></li>
+<li><code>APP_KEY=</code> (сгенерировать <code>php artisan key:generate --show</code>)</li>
+<li><code>APP_URL=https://ваш-домен</code></li>
+</ul>
+</li>
+<li><strong>Production <code>Dockerfile</code></strong>: сейчас в проекте есть только dev-контейнер в <code>.devcontainer/</code>, поэтому для деплоя через Railway/Render/Coolify лучше добавить небольшой production <code>Dockerfile</code> (например, на PHP 8.4 + FrankenPHP или PHP-FPM + Nginx).</li>
+<li><strong>Доступ</strong>: если проект личный и не должен индексироваться/открываться всем подряд, проще всего закрыть его Basic Auth на уровне хостинга или Cloudflare Access.</li>
+</ol>
+<p>Если определитесь, какой вариант вам ближе (<strong>Railway</strong>, <strong>VPS + Coolify</strong> или <strong>статический экспорт на GitHub Pages</strong>), могу сразу подготовить нужный <code>Dockerfile</code> и конфиги для деплоя.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>@[Quote] давай рассмотрим этот вариант. Он вообще реализуем?</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Antigravity</div>
+            <p>Да, этот вариант <strong>полностью реализуем</strong>, и конкретно для вашего проекта он ложится идеально — в браузере сохранится <strong>100% текущего функционала</strong>.</p>
+<h3>Почему это сработает без боли</h3>
+<ul>
+<li>В routes/web.php всего 3 страницы: <code>/</code>, <code>/snapshots</code> и <code>/multi-model-analysis</code>.</li>
+<li>Нет БД, форм отправки данных, сессий, API-запросов и Vite-сборки — все стили и JS уже встроены в Blade-шаблоны (app.blade.php, index.blade.php, multi-model-analysis.blade.php), из внешних файлов только favicon.svg.</li>
+<li>Поиск по таблице, сортировка по столбцам и форматирование дат в <code>&lt;select&gt;</code> уже работают целиком в браузере (чистый JS).</li>
+<li><strong>Размер:</strong> вместо 155 МБ сырых файлов в <code>storage/app/nadoswap/</code>, готовый HTML всех 5 снимков займёт примерно <strong>1–2 МБ</strong>.</li>
+</ul>
+<hr />
+<h3>Единственные 2 нюанса, которые нужно учесть при экспорте</h3>
+<ol>
+<li>
+<p><strong>Переключение снимков (<code>/snapshots?snapshot=...</code>)</strong>
+Сейчас стрелки и <code>&lt;select&gt;</code> в index.blade.php отправляют GET-запрос с параметром <code>?snapshot=&lt;id&gt;</code>. Статический хостинг не обрабатывает query-параметры на сервере.
+<strong>Решение:</strong> экспортировать каждый снимок в отдельный путь:</p>
+<ul>
+<li><code>dist/index.html</code> (главная)</li>
+<li><code>dist/multi-model-analysis/index.html</code></li>
+<li><code>dist/snapshots/index.html</code> (снимок по умолчанию)</li>
+<li><code>dist/snapshots/&lt;id&gt;/index.html</code> (для каждого снимка)
+А в экспорте переписать ссылки стрелок и <code>onchange</code> у <code>&lt;select&gt;</code> на переход по этим статическим путям.</li>
+</ul>
+</li>
+<li>
+<p><strong>Относительные ссылки</strong>
+На <strong>GitHub Pages</strong> без своего домена сайт открывается в подпапке (<code>https://&lt;user&gt;.github.io/&lt;repo&gt;/</code>), поэтому абсолютные пути вроде <code>/favicon.svg</code> или <code>/snapshots</code> сломаются.
+<strong>Решение:</strong> при экспорте формировать относительные ссылки (<code>./snapshots/</code>, <code>../favicon.svg</code>) — тогда сайт одинаково корректно заработает и на GitHub Pages, и на Cloudflare Pages, и даже при открытии локально.
+<em>(Папка <code>docs/</code> у вас уже занята <code>docs/knowledge</code>, поэтому лучше выгружать статику в отдельную папку вроде <code>dist/</code>.)</em></p>
+</li>
+</ol>
+<hr />
+<h3>Как будет выглядеть работа с этим</h3>
+<ol>
+<li>Локально собираете новый снимок (<code>php artisan nadoswap:collect</code>), если нужно обновить данные.</li>
+<li>Запускаете одну команду, например <code>php artisan nadoswap:export-static</code>, которая рендерит все страницы в <code>dist/</code>.</li>
+<li>Делаете <code>git push</code> — сайт автоматически обновляется за ~20–30 секунд.</li>
+</ol>
+<h3>Что лучше выбрать: GitHub Pages или Cloudflare Pages</h3>
+<ul>
+<li><strong>GitHub Pages:</strong> настраивается одним файлом <code>.github/workflows/pages.yml</code>, ничего стороннего не нужно. Минус: на бесплатном тарифе репозиторий должен быть <strong>публичным</strong> (для приватного нужен GitHub Pro).</li>
+<li><strong>Cloudflare Pages:</strong> бесплатно работает даже с <strong>приватным</strong> GitHub-репозиторием, даёт корневой домен <code>*.pages.dev</code> и при желании позволяет закрыть сайт паролем/почтой через Cloudflare Access.</li>
+</ul>
+<h3>Главное ограничение</h3>
+<p>Сервера с PHP не будет, поэтому собирать новые снимки «самостоятельно в облаке» сайт не сможет — только когда вы обновите экспорт и запушите изменения. <em>(Теоретически сбор можно повесить на расписание в GitHub Actions, но сайты с антибот-защитой часто блокируют IP дата-центров GitHub.)</em></p>
+<p>Если вариант подходит, могу сразу написать Artisan-команду <code>nadoswap:export-static</code> (локальный Laravel при этом продолжит работать как раньше) и добавить конфиг под GitHub Pages или Cloudflare Pages. Нужна такая реализация?</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>выбираю GitHub Pages</p>
+<p>локально laravel так же будет работать. Что будет делать экспорт?</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Antigravity</div>
+            <p>Экспорт будет реализован как отдельная Artisan-команда — например, <code>php artisan nadoswap:export-static</code>. Локальный Laravel (<code>http://127.0.0.1:13088</code>) продолжит работать точно так же, как сейчас.</p>
+<h3>Что именно будет делать <code>php artisan nadoswap:export-static</code></h3>
+<ol>
+<li><strong>Пересоздаёт папку <code>dist/</code></strong> в корне проекта (папку <code>docs/</code> не трогаем, там уже лежит <code>docs/knowledge</code>).</li>
+<li><strong>Копирует статику и служебные файлы:</strong>
+<ul>
+<li>public/favicon.svg → <code>dist/favicon.svg</code></li>
+<li>создаёт пустой <code>dist/.nojekyll</code>, чтобы GitHub Pages отдавал файлы напрямую без обработки Jekyll.</li>
+</ul>
+</li>
+<li><strong>Рендерит все страницы в готовый HTML</strong> через ваши текущие Blade-шаблоны и SnapshotReader.php:
+<ul>
+<li><code>dist/index.html</code> — главная (<code>/</code>)</li>
+<li><code>dist/multi-model-analysis/index.html</code> — <code>/multi-model-analysis</code></li>
+<li><code>dist/snapshots/index.html</code> — <code>/snapshots</code> (снимок по умолчанию, как сейчас)</li>
+<li><code>dist/snapshots/&lt;id&gt;/index.html</code> — отдельная страница для каждого снимка из <code>storage/app/nadoswap/</code> (сейчас 5 шт.).</li>
+</ul>
+</li>
+<li><strong>Адаптирует ссылки и переключение снимков под статику:</strong>
+<ul>
+<li>Все внутренние ссылки (шапка, кнопка на главной, <code>favicon.svg</code>, стрелки «предыдущий/следующий снимок») делаются <strong>относительными</strong> с учётом глубины папки (<code>./snapshots/</code>, <code>../favicon.svg</code>, <code>../&lt;id&gt;/</code>). Благодаря этому сайт без проблем откроется на <code>https://&lt;user&gt;.github.io/&lt;repo&gt;/</code> (в подпапке) и на любом кастомном домене.</li>
+<li>В выпадающем списке снимков <code>&lt;select&gt;</code> вместо отправки GET-формы (<code>?snapshot=...</code>) переход идёт напрямую на статическую папку выбранного снимка (<code>./&lt;id&gt;/</code> или <code>../&lt;id&gt;/</code>).</li>
+<li>Поиск по таблице, кнопка сброса, сортировка по колонкам и форматирование дат остаются работать как есть (они уже на клиентском JS).</li>
+</ul>
+</li>
+<li><strong>Выводит краткую сводку в консоль</strong> — какие страницы и снимки выгружены и общий вес <code>dist/</code>.</li>
+</ol>
+<hr />
+<h3>Как это попадёт на GitHub Pages</h3>
+<p>Добавим один небольшой файл <code>.github/workflows/pages.yml</code>:</p>
+<ul>
+<li>При каждом <code>git push</code> в <code>main</code> GitHub Actions просто публикует содержимое <code>dist/</code> на GitHub Pages (без PHP и без загрузки 155 МБ из <code>storage/app/nadoswap/</code>).</li>
+<li>На GitHub нужно будет один раз зайти в <strong>Settings → Pages → Build and deployment → Source</strong> и выбрать <strong>GitHub Actions</strong> (на бесплатном плане репозиторий должен быть публичным).</li>
+</ul>
+<h3>Как вы будете обновлять сайт</h3>
+<ol>
+<li>Локально собираете новый снимок (<code>php artisan nadoswap:collect</code>) или правите страницы.</li>
+<li>Запускаете <code>php artisan nadoswap:export-static</code>.</li>
+<li>Коммитите <code>dist/</code> и делаете <code>git push</code> → через ~20 секунд сайт обновлён.</li>
+</ol>
+<hr />
+<p>Два коротких вопроса перед тем, как сделаю:</p>
+<ol>
+<li>Папка <code>dist/</code> в корне репозитория (под коммит в Git) подходит?</li>
+<li>Подпись в шапке <code>/snapshots</code> («Данные читаются локально без сети через <code>App\Nadoswap\SnapshotReader</code>») оставить 1-в-1 как есть или убрать/поменять для статической версии?</li>
+</ol>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <ol>
+<li>nadoswap</li>
+<li>заменить в статической версии</li>
+</ol>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Antigravity</div>
+            <p>Экспорт и workflow готовы и закоммичены, сейчас идёт пуш репозитория <code>user/nadoswap</code> на GitHub — сразу после завершения включу GitHub Pages и проверю публикацию.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Antigravity</div>
+            <p>GitHub Pages включён, workflow сейчас на финальном шаге <code>Deploy to GitHub Pages</code> — жду завершения и проверю, что сайт открывается.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Antigravity</div>
+            <p>Готово — проект выложен на GitHub и опубликован на GitHub Pages, все страницы проверены (<code>200 OK</code>).</p>
+<h3>Ссылки</h3>
+<ul>
+<li><strong>Сайт:</strong> <a href="https://delfinn55.github.io/nadoswap/">https://delfinn55.github.io/nadoswap/</a>
+<ul>
+<li>Снимки: <a href="https://delfinn55.github.io/nadoswap/snapshots/">https://delfinn55.github.io/nadoswap/snapshots/</a></li>
+<li>Multi-model analysis: <a href="https://delfinn55.github.io/nadoswap/multi-model-analysis/">https://delfinn55.github.io/nadoswap/multi-model-analysis/</a></li>
+</ul>
+</li>
+<li><strong>Репозиторий:</strong> <a href="https://github.com/delfinn55/nadoswap">https://github.com/delfinn55/nadoswap</a></li>
+</ul>
+<h3>Что сделано</h3>
+<ul>
+<li>Добавлен экспортёр StaticSiteExporter.php и команда ExportStaticSiteCommand.php (<code>php artisan nadoswap:export-static</code>).</li>
+<li>В app.blade.php, home.blade.php и index.blade.php добавлен статический режим: относительные пути (для работы в <code>/nadoswap/</code>), переключение снимков по статическим папкам и подпись <em>«Статический архив снимков Nadoswap»</em>. Локальный Laravel при этом работает без изменений.</li>
+<li>Выгружены 9 страниц (главная, <code>multi-model-analysis</code>, <code>/snapshots</code> и все 6 снимков) в <code>dist/</code> (1.85 MB).</li>
+<li>Добавлен workflow pages.yml для автодеплоя <code>dist/</code> в GitHub Pages.</li>
+<li>Добавлены тесты в ExportStaticSiteTest.php — весь набор (<code>php artisan test</code>) прошёл (7 тестов, 40 проверок).</li>
+</ul>
+<h3>Как обновлять сайт дальше</h3>
+<pre><code class="language-bash">php artisan nadoswap:collect        # собрать новый снимок (если нужно)
+php artisan nadoswap:export-static  # пересобрать dist/
+git add dist &amp;&amp; git commit -m &quot;Update static snapshots&quot; &amp;&amp; git push
+</code></pre>
+<p>После <code>git push</code> GitHub Actions сам обновит сайт за ~15–20 секунд.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>@[Quote] делай и проверь</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Antigravity</div>
+            <p>Запустил <code>php artisan nadoswap:collect</code> — сбор каталога и карточек обменников уже идёт. Как только снимок соберётся, пересоберу <code>dist/</code>, запушу и проверю обновление на GitHub Pages.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Antigravity</div>
+            <p>Снимок <code>20261227-142258-ktyzrt</code> собран (74 обменника, 0 ошибок), <code>dist/</code> пересобран и запушен в <code>main</code>. Жду завершения деплоя GitHub Actions и сразу проверю новый снимок на сайте.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Antigravity</div>
+            <p>Полный цикл обновления выполнен и проверен:</p>
+<ol>
+<li><strong>Сбор (<code>php artisan nadoswap:collect</code>)</strong> — собран новый снимок <code>20261227-142258-ktyzrt</code> (<code>catalog</code>, <code>complete</code>, 74 обменника, 0 ошибок).</li>
+<li><strong>Экспорт (<code>php artisan nadoswap:export-static</code>)</strong> — <code>dist/</code> пересобран: 10 страниц, 7 снимков, 2.12 MB.</li>
+<li><strong>Пуш (<code>main</code>, коммит <code>3cc4dd1</code>)</strong> — дельта заняла всего ~2 KB.</li>
+<li><strong>Автодеплой и проверка</strong> — GitHub Actions workflow (<code>52122585129</code>) завершился успешно (<code>success</code>), на живом сайте уже доступен новый снимок:
+<ul>
+<li>По умолчанию: <a href="https://delfinn55.github.io/nadoswap/snapshots/">https://delfinn55.github.io/nadoswap/snapshots/</a> (отдаёт <code>20261227-142258-ktyzrt</code>)</li>
+<li>Прямая ссылка на новый снимок: <a href="https://delfinn55.github.io/nadoswap/snapshots/20261227-142258-ktyzrt/">https://delfinn55.github.io/nadoswap/snapshots/20261227-142258-ktyzrt/</a> (<code>HTTP 200</code>)</li>
+</ul>
+</li>
+</ol>
+
+        </article>
+        <div class="heading"><a href="../../sessions/">← Все сессии</a><a href="#start">К началу ↑</a></div>
+</section>
+</main>
+
+</body>
+</html>

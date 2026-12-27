@@ -6,7 +6,7 @@
 @foreach(json_decode($dialogue, true, flags: JSON_THROW_ON_ERROR) as $heading => $message)
     <details>
         <summary>{{ $heading }}</summary>
-        <pre>{{ $message }}</pre>
+        <pre>{{ preg_replace('/[ \\t]+$/m', '', $message) }}</pre>
     </details>
 @endforeach
 <h3>Как проверили ответы</h3>

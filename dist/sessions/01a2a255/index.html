@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <title>Проектирование и реализация MMA · NadoSwap</title>
+    <style>
+        :root {
+            --bg: #fbf7ec;
+            --surface: #fffdf7;
+            --surface-alt: #f4eee0;
+            --surface-hover: #f7f1e3;
+            --border: #e5dec9;
+            --border-strong: #d5ccb3;
+            --text: #2e3438;
+            --heading: #263036;
+            --muted: #6f6a5c;
+            --accent: #8c5a2b;
+            --accent-hover: #734820;
+            --accent-soft: #f2e8d5;
+            --accent-ring: rgba(140, 90, 43, 0.18);
+            --code-bg: #f3ecdc;
+            --pos-bg: #e7f0e4;
+            --pos-text: #2f5c37;
+            --neu-bg: #f1ebdd;
+            --neu-text: #595448;
+            --neg-bg: #f6e3df;
+            --neg-text: #8c342b;
+            --warn-bg: #f8eccf;
+            --warn-text: #865718;
+            --font-serif: Georgia, serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        * { box-sizing: border-box; }
+        html { scrollbar-gutter: stable; }
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.53;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3 {
+            color: var(--heading);
+            font-family: var(--font-serif);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.88em;
+            background: var(--code-bg);
+            color: var(--heading);
+            padding: 1px 6px;
+            border-radius: 5px;
+        }
+        a {
+            color: var(--accent);
+        }
+        a:hover {
+            color: var(--accent-hover);
+        }
+        .report-select {
+            appearance: none;
+            display: block;
+            min-width: 0;
+            max-width: 100%;
+            min-height: 46px;
+            padding: 10px 40px 10px 14px;
+            border: 1px solid #9db7ab;
+            border-radius: 8px;
+            background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='m4 7 5 5 5-5' fill='none' stroke='%23006c55' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+            color: var(--heading);
+            font: inherit;
+            line-height: 1.4;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+        .report-select:is(:hover, :focus-visible, :open) { border-color: var(--accent); }
+        .report-select option {
+            color: var(--heading);
+            background: var(--surface);
+            font: inherit;
+        }
+        .report-select option:checked {
+            background: #e7eddf;
+            color: var(--accent-hover);
+            font-weight: 600;
+        }
+        @supports (appearance: base-select) {
+            @media (forced-colors: none) {
+                .report-select, .report-select::picker(select) { appearance: base-select; }
+                .report-select::picker-icon { display: none; }
+                .report-select::picker(select) {
+                    inline-size: anchor-size(width);
+                    min-inline-size: 0;
+                    margin-block: 5px;
+                    padding: 5px;
+                    background: var(--surface);
+                    border: 1px solid var(--border-strong);
+                    border-radius: 12px;
+                    box-shadow: 0 8px 24px #152f2c1a;
+                }
+                .report-select option {
+                    padding: 10px;
+                    min-height: 44px;
+                    border-radius: 7px;
+                    gap: 8px;
+                    white-space: normal;
+                    cursor: pointer;
+                }
+                .report-select option::checkmark { order: 1; margin-left: auto; color: var(--accent); }
+                .report-select option:not(:checked):hover { background: var(--surface-hover); }
+                .report-select option:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+            }
+        }
+        @media (forced-colors: active) {
+            .report-select { appearance: auto; background-image: none; padding-right: 10px; }
+        }
+        .topbar {
+            --border: #e5dec9;
+            --muted: #516662;
+            --heading: #152f2c;
+            --surface-alt: #e7eddf;
+            --accent-hover: #034339;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(251, 247, 236, 0.94);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+        .topbar-inner {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 28px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .brand {
+            display: grid;
+            place-items: center;
+            flex: 0 0 44px;
+            height: 44px;
+            border-radius: 12px;
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav a {
+            display: inline-flex;
+            align-items: center;
+            height: 34px;
+            padding: 0 13px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            text-decoration: none;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .nav a:hover {
+            color: var(--heading);
+            background: var(--surface-alt);
+        }
+        .nav a.active {
+            color: var(--accent-hover);
+            background: var(--accent-soft);
+        }
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 26px 28px 48px;
+        }
+        @media (max-width: 920px) {
+            .topbar { position: static; }
+            .topbar-inner {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 10px 16px 8px;
+                gap: 4px 16px;
+            }
+            .nav {
+                flex-wrap: wrap;
+                gap: 4px;
+                margin-left: -7px;
+            }
+            .nav a {
+                padding: 0 7px;
+                font-size: 13px;
+            }
+        }
+        @media (max-width: 560px) {
+            .nav {
+                width: 100%;
+            }
+            .container {
+                padding: 22px 16px 40px;
+            }
+        }
+    </style>
+    <style>
+    :root{--heading:#152f2c;--text:#223d37;--accent:#006c55;--accent-hover:#044337;--muted:#516662;--border:#d9dfd9;--surface-alt:#e8eee9;--code-bg:#e5eee9}
+    .container{max-width:1220px}
+    .research{max-width:1000px;margin:12px auto 48px}
+    .research a{text-underline-offset:3px}
+    .heading,.tools,.topics,.meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+    .heading{justify-content:space-between;margin:20px 0 12px}
+    .heading h1{font:normal clamp(32px,4vw,52px)/1.1 var(--font-serif);letter-spacing:-.035em;margin:0;flex:1 1 450px}
+    .download{background:var(--accent);color:white;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600}
+    .download:hover{background:var(--accent-hover);color:white}
+    .meta,.desc{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+    .tools{margin:24px 0 16px}
+    .tools input{flex:1 1 230px;min-width:0;min-height:46px;background:var(--surface);color:var(--heading);border:1px solid #9db7ab;border-radius:8px;padding:10px 14px;font:inherit;line-height:1.4}
+    .tools select{flex:0 1 200px;background-color:var(--surface)}
+    @media(max-width:520px){.tools select{flex-basis:100%}}
+    .entry{display:grid;grid-template-columns:155px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--border)}
+    .entry[hidden]{display:none}
+    .entry h2{margin:0;font:650 20px/1.3 var(--font-sans)}
+    .entry h2 a{color:var(--heading);text-decoration:none}
+    .entry h2 a:hover{text-decoration:underline}
+    .tag{display:inline-block;padding:4px 10px;border-radius:6px;background:#dceee5;color:#005943;font-weight:650;font-size:13px}
+    .tag[data-source="Claude Code"]{background:#f7e7dd;color:#883f23}
+    .tag[data-source="Antigravity"]{background:#e7e8fa;color:#41488a}
+    .topics{margin-top:12px;gap:7px}
+    .topics a{border:1px solid #ced9d4;padding:5px 10px;border-radius:8px;font-size:14px;text-decoration:none;background:white}
+    .topics a:hover{border-color:var(--accent)}
+    .chapter{font:600 16px var(--font-sans);text-align:center;margin:36px 0 18px;scroll-margin-top:90px}
+    .chapter:target{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
+    .bubble{border-radius:16px 16px 16px 3px;margin:14px 0;padding:18px 22px;background:white;border:1px solid var(--border);width:fit-content;max-width:89%;overflow-wrap:anywhere;line-height:1.6}
+    .bubble.user{margin-left:auto;background:#e0f0e8;border-color:#c8e2d4;border-radius:16px 16px 3px 16px;max-width:80%}
+    .speaker{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:6px}
+    .bubble p{margin:8px 0}
+    .bubble :last-child{margin-bottom:0}
+    .bubble :is(h1,h2,h3,h4){font:650 17px/1.35 var(--font-sans);margin:16px 0 8px}
+    .bubble pre,.bubble table{display:block;overflow:auto;max-width:100%;background:#f4f7f5;border-radius:8px;padding:12px;border-collapse:collapse}
+    .bubble pre code{padding:0;background:none}
+    .bubble td,.bubble th{padding:6px 10px;border:1px solid var(--border);min-width:100px;vertical-align:top}
+    .bubble blockquote{margin:10px 0;padding-left:12px;border-left:3px solid #7bad9c}
+    .bubble ul,.bubble ol{padding-left:22px}
+    .bubble img{display:none}
+    .research :focus-visible{outline:3px solid #148764;outline-offset:3px}
+    @media(max-width:800px){
+        .entry{grid-template-columns:1fr;gap:8px}.bubble,.bubble.user{padding:14px;max-width:94%}
+        .entry .desc{display:inline;margin-left:8px}
+    }
+</style>
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="../../" class="brand">
+            <img src="../../favicon.svg" width="38" height="38" alt="NadoSwap Test — на главную">
+        </a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a href="../../" class="">Решение задания</a>
+            <a href="../../snapshots/" class="">Снимки обменников</a>
+            <a href="../../repositories/" class="">Репозитории</a>
+            <a href="../../issues/" class="">Выявленные проблемы</a>
+            <a href="../../sessions/" class="active">Переписка с ИИ</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="research" id="start">
+    <a href="../../sessions/">← Все сессии</a>
+    <div class="heading">
+        <h1>Проектирование и реализация MMA</h1>
+            </div>
+    <div class="meta">
+        <span class="tag" data-source="Codex">Codex</span>
+        <span>23.12.2026</span><span>01a2a255-20c9-7ee0-8bf0-aa1227bc0daf</span>
+    </div>
+        <nav class="topics" aria-label="Темы диалога">
+        <a href="#part-20">Сценарий исследования</a><a href="#part-38">Выбор LangGraph</a><a href="#part-48">Разработка приложения и скилла</a>    </nav>
+                <h2 class="chapter" id="part-20">Сценарий исследования</h2>        <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>$grilling</p>
+<p>Нужно весь флоу завернуть в скилл, в котором сначала будет указываться количество аналитиков через интерактивный вопрос. Потом для каждого аналитика будет строиться последовательность из двух интерактивных вопросов: какую модель использовать и какой effort будет у модели. Эти же два вопроса будут заданы по поводу аудитора.</p>
+<p>Важно проверить, что после утверждения моделей и усилий в консоли они будут работать. То есть утилиты codex, gemini и claude будут запускаться. Возможно стоит использовать tmux как в командах на проекте vocaboo.</p>
+<p>Пока задай вопросы, но не делай скилл.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Использую <code>grilling</code>. Сначала проверю, как в Vocaboo запускают агентов через tmux и какие настройки поддерживают локальные CLI. Затем задам первый раунд вопросов. Скилл создавать и модели запускать пока не буду.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>В Vocaboo нашёл пять команд с tmux. В них Python запускает CLI и отслеживает результат. Такая схема подходит для фоновой работы, но сама по себе не подтверждает, что выбранная модель примет запрос с нужным <code>effort</code>. Вынесу это в отдельный вопрос.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <h2>Раунд 1. Архитектура скилла</h2>
+<p>Проверил существующие команды Vocaboo, локальные CLI и твою заметку <code>NadoSwap — Flow.md</code>.</p>
+<p>Есть важный нюанс с Gemini.</p>
+<table>
+<thead>
+<tr>
+<th>Утилита</th>
+<th>Установлена</th>
+<th>Выбор модели</th>
+<th>Выбор effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codex CLI</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Claude CLI</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Gemini CLI</td>
+<td>❌ Не обнаружена</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Antigravity CLI (<code>~/.gemini/bin/agy</code>)</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>tmux</td>
+<td>✅</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Обнаружены две версии Antigravity CLI. Более новая поддерживает <code>--model</code> и <code>--effort</code>. Доступность конкретных моделей через аккаунты пока не проверял.</p>
+<p>В Vocaboo нашёл пять скиллов с <code>tmux.sh</code>. Их архитектуру можно использовать за основу.</p>
+<hr />
+<p>❓ <strong>Q1 — Универсальность скилла</strong></p>
+<p>Скилл должен работать с любыми аналитическими задачами, включая анализ логов, кода, документов, бизнес-метрик и исследование проблем?</p>
+<p>Или ограничиваем его задачами наподобие TrustScore?</p>
+<p>➡️ <strong>Рекомендую универсальный скилл.</strong> Структура исследования и показатели будут формироваться динамически на основании исходной задачи.</p>
+<hr />
+<p>❓ <strong>Q2 — Название и расположение</strong></p>
+<p>Создаём глобальный скилл, доступный из разных проектов?</p>
+<pre><code class="language-text">~/.ai/skills/multi-model-analysis/
+</code></pre>
+<p>С подключением к Codex и Claude Code.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Название <code>multi-model-analysis</code>.</p>
+<hr />
+<p>❓ <strong>Q3 — Подготовка задания для аналитиков</strong></p>
+<p>Должен ли скилл самостоятельно изучать исходную задачу и генерировать единый шаблон исследования, как мы сделали для NadoSwap?</p>
+<pre><code class="language-text">Исходная задача
+       ↓
+Изучение условий
+       ↓
+Генерация общего промпта
+       ↓
+Генерация шаблона ответа
+       ↓
+Генерация персональных промптов
+       ↓
+Запуск аналитиков
+</code></pre>
+<p>➡️ <strong>Рекомендую да.</strong> Подготовку выполняет текущий агент, которому вызвали скилл. На этом этапе он не решает задачу и не формирует гипотезы о результатах.</p>
+<hr />
+<p>❓ <strong>Q4 — Утверждение промпта</strong></p>
+<p>Нужно ли показывать тебе сгенерированный общий промпт и шаблон ответа перед запуском аналитиков?</p>
+<p>➡️ <strong>Рекомендую да.</strong> Дать интерактивный выбор:</p>
+<ul>
+<li>Утвердить и продолжить.</li>
+<li>Внести изменения.</li>
+<li>Отменить запуск.</li>
+</ul>
+<p>Это позволит обнаружить неверно сформулированные требования до расходования токенов.</p>
+<hr />
+<p>❓ <strong>Q5 — Интерактивный выбор моделей</strong></p>
+<p>Правильно ли я понимаю желаемую последовательность?</p>
+<pre><code class="language-text">Сколько аналитиков использовать?
+  → 3
+
+Аналитик №1. Выберите модель
+  → Claude Opus
+Аналитик №1. Выберите effort
+  → high
+
+Аналитик №2. Выберите модель
+  → GPT Astra
+Аналитик №2. Выберите effort
+  → xhigh
+
+Аналитик №3. Выберите модель
+  → Gemini Neon
+Аналитик №3. Выберите effort
+  → high
+
+Аудитор. Выберите модель
+  → GPT Astra
+Аудитор. Выберите effort
+  → xhigh
+
+Подтвердите конфигурацию
+  → Запустить
+</code></pre>
+<p>Каждый вопрос появляется отдельно. Список effort зависит от выбранной модели.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Для трёх аналитиков получится 10 интерактивных вопросов, включая итоговое подтверждение конфигурации.</p>
+<hr />
+<p>❓ <strong>Q6 — Доступные модели</strong></p>
+<p>Должен ли скилл определять доступные модели динамически через установленные CLI, локальные конфигурации и доступные каталоги моделей?</p>
+<p>➡️ <strong>Рекомендую да.</strong> Показывать точные идентификаторы моделей и поддерживаемые уровни effort. Предусмотреть возможность указать идентификатор вручную.</p>
+<hr />
+<p>❓ <strong>Q7 — Повторное использование моделей</strong></p>
+<p>Разрешаем выбирать одну модель несколько раз, в том числе одновременно аналитиком и аудитором?</p>
+<p>Например:</p>
+<table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>Модель</th>
+<th>Effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Аналитик №1</td>
+<td>Astra</td>
+<td>high</td>
+</tr>
+<tr>
+<td>Аналитик №2</td>
+<td>Astra</td>
+<td>xhigh</td>
+</tr>
+<tr>
+<td>Аналитик №3</td>
+<td>Opus</td>
+<td>high</td>
+</tr>
+<tr>
+<td>Аудитор</td>
+<td>Astra</td>
+<td>xhigh</td>
+</tr>
+</tbody>
+</table>
+<p>➡️ <strong>Рекомендую да.</strong> Каждый участник запускается с независимым контекстом.</p>
+<hr />
+<p>❓ <strong>Q8 — Проверка работоспособности моделей</strong></p>
+<p>После утверждения конфигурации выполняем реальный тестовый запрос для каждой уникальной комбинации CLI, модели и effort?</p>
+<p>Например, отправляем короткое задание с требованием вернуть определённый JSON.</p>
+<p>Проверяем:</p>
+<ul>
+<li>запуск CLI;</li>
+<li>авторизацию;</li>
+<li>доступность модели;</li>
+<li>принятие указанного effort;</li>
+<li>получение корректного ответа;</li>
+<li>код завершения процесса;</li>
+<li>фактически использованную модель, если CLI возвращает эти сведения.</li>
+</ul>
+<p>Такая проверка будет расходовать небольшое количество токенов.</p>
+<p>➡️ <strong>Рекомендую да.</strong> До успешной проверки всех выбранных конфигураций основное исследование не запускать. При ошибке предложить заменить проблемную конфигурацию.</p>
+<hr />
+<p>❓ <strong>Q9 — Gemini и Antigravity</strong></p>
+<p>Используем для моделей Google доступный Antigravity CLI, если он поддерживает выбранную модель, включая Neon?</p>
+<p>➡️ <strong>Рекомендую да.</strong> Предусмотреть отдельную поддержку <code>gemini</code> и <code>agy</code>. Использовать тот CLI, через который конкретная модель действительно доступна. Не устанавливать дополнительные утилиты автоматически.</p>
+<hr />
+<p>❓ <strong>Q10 — Запуск через tmux</strong></p>
+<p>Используем архитектуру, похожую на Vocaboo, с Python-скриптом управления и отдельной tmux-сессией на каждое исследование?</p>
+<pre><code class="language-text">tmux: analysis-20261223-001
+│
+├── Window 0 — Управление и прогресс
+├── Window 1 — Аналитик №1
+├── Window 2 — Аналитик №2
+├── Window 3 — Аналитик №3
+└── Window 4 — Аудитор
+</code></pre>
+<p>Можно будет подключаться к сессии, наблюдать за выполнением и отключаться без остановки процессов.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Python управляет процессами, результатами и ошибками. tmux обеспечивает фоновое выполнение и наблюдение.</p>
+<hr />
+<p>❓ <strong>Q11 — Параллельность выполнения</strong></p>
+<p>Запускаем всех аналитиков одновременно, а аудитора после завершения и проверки результатов всех аналитиков?</p>
+<pre><code class="language-text">          Подготовка
+               │
+        Проверка CLI
+               │
+      ┌────────┼────────┐
+      ▼        ▼        ▼
+     Opus    Astra     Neon
+      │        │        │
+      └────────┼────────┘
+               ▼
+     Проверка результатов
+               │
+               ▼
+            Аудитор
+               │
+               ▼
+        Итоговый отчёт
+</code></pre>
+<p>➡️ <strong>Рекомендую да.</strong> Аудитора запускать автоматически после успешного завершения предыдущего этапа.</p>
+<hr />
+<p>❓ <strong>Q12 — Независимость аналитиков</strong></p>
+<p>Нужно ли обеспечить изоляцию на уровне рабочих директорий и доступных файлов?</p>
+<p>Каждый аналитик получает собственную рабочую папку, копию исходных данных и персональный промпт. Доступ к результатам остальных ограничивается технически, насколько позволяет соответствующий CLI.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Для аудитора также предусмотреть отдельный этап самостоятельного исследования до получения чужих результатов.</p>
+<hr />
+<p>❓ <strong>Q13 — Управление после запуска</strong></p>
+<p>После запуска скилл должен оставаться активным в текущем чате, отслеживать выполнение, сообщать о проблемах и по завершении представлять итоговый отчёт?</p>
+<p>При этом процессы в tmux продолжают работать даже при закрытии чата.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Дополнительно предусмотреть возможность продолжить наблюдение из нового чата.</p>
+<hr />
+<p>Можешь ответить коротко, например:</p>
+<pre><code class="language-text">Все да, кроме:
+Q2 — другое название
+Q4 — нет
+Q9 — ...
+</code></pre>
+<p>В следующем раунде перейдём к деталям, которые зависят от этих решений.</p>
+<p><strong>Скилл не создавал, файлы не изменял, модели не запускал.</strong> Для исследования использовал <code>command -v</code>, <code>--version</code>, <code>--help</code>, <code>rg</code>, <code>find</code>, <code>ls</code>, <code>sed</code> и чтение существующих скриптов. Реальная доступность моделей и авторизация пока не проверены.</p>
+&lt;oai-mem-citation&gt;
+&lt;citation_entries&gt;
+MEMORY.md:314-331|note=[Vocaboo tmux wrappers and effort configuration]
+MEMORY.md:299-312|note=[NadoSwap workflow note location]
+rollout_summaries/2026-12-23T10-23-20-6tfe-nadoswap_flow_vocaboo_tmux_audit.md:79-94|note=[Proposed parallel analysis and configurable auditor workflow]
+&lt;/citation_entries&gt;
+&lt;rollout_ids&gt;
+01a2a26d-48f7-7262-85cc-0f87e89b5974
+&lt;/rollout_ids&gt;
+&lt;/oai-mem-citation&gt;
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Q3</strong>. Нужно также задавать вопросы при изучении условий. Можно использовать &quot;Grill with docs&quot; скилл для этого.</p>
+<p><strong>Q5</strong>. Да с уточнением. Всегда предлагать GPT Astra, GPT Sol, Claude Opus, Claude Sonnet, Gemini Neon, Gemini Carbon, а также поле ввода.</p>
+<p><strong>Q11</strong>. Да с уточнением. В итоговом отчёте должен быть обязательный раздел саммари с коротким ответом/ответами на конкретные вопросы, поставленные при запуске скилла.</p>
+<p><strong>Q12</strong>. Да с уточнением. Можно взять за референс ~/Downloads/NadoSwap/2. trustscore-analysis</p>
+<p>Также нужно спрашивать про папку назначения. Если запуск из проекта, то текущая по умолчанию.</p>
+<p>На остальные вопросы - &quot;да&quot;</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Зафиксировал уточнения. Проверю, как устроен <code>Grill with docs</code> и какие части проекта NadoSwap стоит перенести в общий процесс. Затем задам следующий раунд вопросов, без создания скилла.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Зафиксировал ответы на Q1–Q13 со всеми уточнениями.</p>
+<p>Проверил Grill with Docs и структуру <code>NadoSwap</code>.</p>
+<p><code>grill-with-docs</code> объединяет <code>grilling</code> и <code>domain-modeling</code>. Он предусматривает создание глоссария и документирование архитектурных решений. Это нужно учесть при проектировании.</p>
+<h2>Раунд 2. Подготовка исследования</h2>
+<p>❓ <strong>Q14 — Порядок интерактивных вопросов</strong></p>
+<p>Предлагаю следующую последовательность работы скилла.</p>
+<pre><code class="language-text">Вызов скилла с описанием задачи
+    │
+    ├── 1. Количество аналитиков
+    ├── 2. Модель и effort каждого аналитика
+    ├── 3. Модель и effort аудитора
+    ├── 4. Папка назначения
+    ├── 5. Подтверждение конфигурации
+    ├── 6. Тестирование выбранных моделей
+    │
+    ├── 7. Изучение исходных материалов
+    ├── 8. Уточняющие вопросы (Grilling)
+    ├── 9. Фиксация условий исследования
+    ├── 10. Генерация промптов
+    ├── 11. Утверждение промптов
+    │
+    ├── 12. Параллельный запуск аналитиков
+    ├── 13. Проверка результатов
+    ├── 14. Независимый аудит
+    └── 15. Итоговый отчёт
+</code></pre>
+<p>➡️ <strong>Рекомендую такой порядок.</strong> Проблемы доступности моделей обнаружатся ещё до подготовки исследования.</p>
+<hr />
+<p>❓ <strong>Q15 — Источники данных</strong></p>
+<p>Какие источники должен поддерживать скилл?</p>
+<ul>
+<li>Текст непосредственно в сообщении.</li>
+<li>Ссылки на веб-страницы.</li>
+<li>Локальные файлы и папки.</li>
+<li>Репозитории и отдельные участки кода.</li>
+<li>Вложения, включая PDF, изображения, Excel и JSON.</li>
+<li>Несколько разных источников одновременно.</li>
+</ul>
+<p>➡️ <strong>Рекомендую поддерживать все перечисленные варианты.</strong> При недоступности источника сообщать об этом на этапе подготовки.</p>
+<hr />
+<p>❓ <strong>Q16 — Использование Grill with Docs</strong></p>
+<p>При изучении условий использовать полноценный <code>grill-with-docs</code>, но сохранять созданные документы исключительно внутри папки конкретного исследования?</p>
+<pre><code class="language-text">source/
+├── task.md
+├── questions.md
+├── GLOSSARY.md
+├── adr/
+└── attachments/
+</code></pre>
+<p><code>GLOSSARY.md</code> и ADR создавать только при необходимости. Документацию исходного проекта не изменять.</p>
+<p>➡️ <strong>Рекомендую да.</strong></p>
+<hr />
+<p>❓ <strong>Q17 — Глубина уточняющих вопросов</strong></p>
+<p>Нужно ли проводить интервью до полного согласования задачи, используя подход <code>grilling</code>?</p>
+<p>В частности, уточнять:</p>
+<ul>
+<li>цель исследования;</li>
+<li>конкретные вопросы;</li>
+<li>ожидаемый результат;</li>
+<li>ограничения;</li>
+<li>критерии успешного решения;</li>
+<li>неоднозначные термины;</li>
+<li>допустимые предположения.</li>
+</ul>
+<p>Факты, которые агент способен установить самостоятельно, он выясняет сам.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Предусмотреть возможность завершить интервью досрочно по твоей команде.</p>
+<hr />
+<p>❓ <strong>Q18 — Фиксация исходных вопросов</strong></p>
+<p>При подготовке исследования формировать отдельный файл <code>questions.md</code> с окончательно согласованными вопросами и постоянными идентификаторами?</p>
+<pre><code class="language-markdown"># Вопросы исследования
+
+## Q01
+Из-за чего балл меняется?
+
+## Q02
+Что является ошибкой, а что нормальной работой системы?
+
+## Q03
+Что ты починил бы первым и как?
+</code></pre>
+<p>Эти идентификаторы будут использоваться во всех отчётах и при аудите.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Перед запуском проверять, что каждый вопрос присутствует в шаблоне ответа.</p>
+<hr />
+<p>❓ <strong>Q19 — Обязательный раздел Summary</strong></p>
+<p>Такой формат начала итогового отчёта тебя устроит?</p>
+<pre><code class="language-markdown"># Название исследования
+
+## 1. Summary
+
+### Q01. Исходный вопрос
+
+Короткий ответ в 1–3 предложениях.
+
+### Q02. Исходный вопрос
+
+Короткий ответ в 1–3 предложениях.
+
+### Q03. Исходный вопрос
+
+Короткий ответ в 1–3 предложениях.
+
+## 2. Подробные ответы
+
+## 3. Доказательства и расчёты
+
+## 4. Выявленные противоречия
+
+## 5. Рекомендации
+
+## 6. Ограничения исследования
+</code></pre>
+<p>Если ответ установить невозможно, это прямо указывается в Summary.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Дополнительно выводить Summary в чат после завершения исследования.</p>
+<hr />
+<p>❓ <strong>Q20 — Папка назначения</strong></p>
+<p>Предлагаю такой интерактивный вопрос при запуске из проекта.</p>
+<pre><code class="language-text">Куда сохранить исследование?
+
+● Текущий проект
+○ ~/Downloads
+○ Указать другой путь
+</code></pre>
+<p>В выбранной директории автоматически создавать отдельную папку исследования с понятным названием.</p>
+<p>Например:</p>
+<pre><code class="language-text">~/Sites/vocaboo/
+└── multi-model-analysis/
+    └── 2026-12-23-trustscore/
+</code></pre>
+<p>Если запуск происходит вне проекта, по умолчанию предлагать <code>~/Downloads</code>.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Повторные исследования сохранять отдельно, без перезаписи предыдущих.</p>
+<hr />
+<p>❓ <strong>Q21 — Структура исследования</strong></p>
+<p>Берём NadoSwap за основу и расширяем структуру для управления автоматическими запусками?</p>
+<pre><code class="language-text">2026-12-23-trustscore/
+│
+├── config.json
+├── status.json
+│
+├── source/
+│   ├── task.md
+│   ├── questions.md
+│   ├── GLOSSARY.md
+│   ├── adr/
+│   └── attachments/
+│
+├── prompts/
+│   ├── analyst.md
+│   ├── analyst-01.md
+│   ├── analyst-02.md
+│   ├── analyst-03.md
+│   └── auditor.md
+│
+├── analysts/
+│   ├── 01-opus/
+│   ├── 02-astra/
+│   └── 03-neon/
+│
+├── audit/
+│   ├── baseline/
+│   ├── comparison.md
+│   ├── discrepancies.md
+│   ├── verification.py
+│   └── final-report.md
+│
+└── logs/
+    ├── orchestrator.log
+    ├── analyst-01.log
+    ├── analyst-02.log
+    ├── analyst-03.log
+    └── auditor.log
+</code></pre>
+<p>Нумерация позволит запускать одинаковые модели с разными усилиями.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Состав аналитических файлов адаптировать под конкретную задачу.</p>
+<hr />
+<h2>Раунд 2. Модели и управление запуском</h2>
+<p>❓ <strong>Q22 — Количество аналитиков</strong></p>
+<p>Какой диапазон предусмотреть?</p>
+<pre><code class="language-text">Сколько аналитиков использовать?
+
+○ 1
+○ 2
+● 3
+○ 4
+○ 5
+○ Другое количество
+</code></pre>
+<p>➡️ <strong>Рекомендую по умолчанию 3.</strong> Разрешить ввод произвольного положительного целого числа с предупреждением о расходах при большом количестве.</p>
+<hr />
+<p>❓ <strong>Q23 — Постоянный список моделей</strong></p>
+<p>Фиксируем следующий список для каждого аналитика и аудитора?</p>
+<pre><code class="language-text">Выберите модель
+
+○ GPT Astra
+○ GPT Sol
+○ Claude Opus
+○ Claude Sonnet
+○ Gemini Neon
+○ Gemini Carbon
+○ Ввести вручную
+</code></pre>
+<p>Даже если модель предварительно не обнаружена, она остаётся в списке с соответствующей пометкой.</p>
+<p>При наличии нескольких версий семейства показываем точный идентификатор предлагаемой версии.</p>
+<p>➡️ <strong>Рекомендую да.</strong> При ручном вводе разрешить указать точный идентификатор любой поддерживаемой модели.</p>
+<hr />
+<p>❓ <strong>Q24 — Effort по умолчанию</strong></p>
+<p>Предлагаю следующие рекомендуемые значения, если конкретная модель их поддерживает.</p>
+<table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>Effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Аналитик</td>
+<td><code>high</code></td>
+</tr>
+<tr>
+<td>Аудитор</td>
+<td><code>xhigh</code></td>
+</tr>
+</tbody>
+</table>
+<p>Если модель не поддерживает управление effort, второй интерактивный вопрос всё равно показывается с доступным вариантом <code>default</code>.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Не заменять выбранное усилие автоматически при ошибке.</p>
+<hr />
+<p>❓ <strong>Q25 — Сбой тестового запуска</strong></p>
+<p>Если модель не проходит предварительную проверку, показывать интерактивный вопрос?</p>
+<pre><code class="language-text">Аналитик №3 — Gemini Neon
+
+Проверка завершилась ошибкой.
+Причина: ...
+
+○ Повторить проверку
+○ Изменить модель
+○ Изменить effort
+○ Исключить аналитика
+○ Отменить исследование
+</code></pre>
+<p>Для аудитора исключение недоступно.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Остальные успешно проверенные конфигурации сохранять.</p>
+<hr />
+<p>❓ <strong>Q26 — Сбой во время исследования</strong></p>
+<p>Если один из аналитиков завершился с ошибкой, остальные продолжают работу. После их завершения скилл предлагает варианты:</p>
+<ul>
+<li>Повторить неудавшийся запуск.</li>
+<li>Заменить модель.</li>
+<li>Провести аудит имеющихся результатов.</li>
+<li>Остановить исследование с сохранением прогресса.</li>
+</ul>
+<p>➡️ <strong>Рекомендую да.</strong> Не расходовать повторно токены на уже успешно завершённые исследования.</p>
+<hr />
+<p>❓ <strong>Q27 — Повторный запуск</strong></p>
+<p>Нужна ли возможность возобновить исследование из существующей папки?</p>
+<p>Например:</p>
+<pre><code class="language-text">$multi-model-analysis
+
+Продолжи исследование из папки
+~/Downloads/2026-12-23-trustscore/
+</code></pre>
+<p>Скилл определяет завершённые этапы по <code>status.json</code> и проверяет фактическое наличие результатов.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Также предусмотреть повторный запуск отдельного аналитика или только аудитора с сохранением предыдущих версий.</p>
+<hr />
+<p>❓ <strong>Q28 — Стандартные конфигурации</strong></p>
+<p>После успешного запуска сохранять выбранную комбинацию моделей и усилий как доступный пресет для следующих исследований?</p>
+<p>Например:</p>
+<pre><code class="language-text">Последняя конфигурация
+
+Аналитик №1   Opus     high
+Аналитик №2   Astra    xhigh
+Аналитик №3   Neon     high
+Аудитор       Astra    xhigh
+</code></pre>
+<p>При следующем запуске все интерактивные вопросы сохраняются, а предыдущие значения предлагаются по умолчанию.</p>
+<p>➡️ <strong>Рекомендую да.</strong></p>
+<hr />
+<p>После этого раунда останется согласовать методологию независимого аудита, правила изоляции, контроль достоверности и управление процессами через tmux.</p>
+<p><strong>Скилл пока не создавал.</strong> Проверил существующие инструкции и структуру исследования через <code>cat</code>, <code>rg</code>, <code>find</code>, <code>ls</code>, <code>head</code>. Модели не запускал.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Q20</strong>. Да с уточнением. В выбранной директории автоматически создавать отдельную папку внутри папки docs/analysis</p>
+<pre><code>~/Sites/vocaboo/
+└── docs/
+	└── analysis/
+	    └── 2026-12-23-trustscore/
+</code></pre>
+<p>Q23. Да с уточнением. При наличии нескольких версий семейства показываем точный идентификатор предлагаемой версии. В списке должны быть последние версии моделей. Carbon в списке поставь выше, чем Neon.</p>
+<p><strong>Q28</strong>. Нет, не нужно</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Зафиксировал изменения.</p>
+<ul>
+<li><strong>Q20.</strong> Путь сохранения — <code>&lt;выбранная директория&gt;/docs/analysis/YYYY-MM-DD-&lt;название&gt;/</code>.</li>
+<li><strong>Q23.</strong> Предлагать последние доступные версии моделей с точными идентификаторами. Gemini Carbon выше Gemini Neon.</li>
+<li><strong>Q28.</strong> Пресеты и запоминание предыдущих конфигураций исключаем.</li>
+</ul>
+<p>Остальные рекомендации второго раунда считаю предварительно согласованными. Если что-то пропустил, поправь.</p>
+<h2>Раунд 3. Независимость и достоверность исследования</h2>
+<p>❓ <strong>Q29 — Одинаковые исходные данные</strong></p>
+<p>Перед запуском аналитиков создавать зафиксированную копию всех исходных материалов с контрольными суммами SHA-256?</p>
+<pre><code class="language-text">source/
+├── manifest.json
+├── task.md
+├── questions.md
+└── attachments/
+</code></pre>
+<p>Это позволит убедиться, что все модели исследовали одинаковую версию данных.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Если исходные данные изменились в процессе исследования, сохранять первоначальную версию.</p>
+<hr />
+<p>❓ <strong>Q30 — Доступ к интернету</strong></p>
+<p>Нужно ли при уточнении задачи определять допустимость использования внешних источников?</p>
+<pre><code class="language-text">Какие источники разрешены?
+
+● Только предоставленные материалы
+○ Предоставленные материалы и официальная документация
+○ Предоставленные материалы и любые открытые источники
+</code></pre>
+<p>➡️ <strong>Рекомендую да.</strong> Предлагаемый вариант по умолчанию определять исходя из характера задачи. Все использованные внешние источники фиксировать.</p>
+<hr />
+<p>❓ <strong>Q31 — Изоляция контекста</strong></p>
+<p>Каждого аналитика запускать в новой независимой сессии с исключением предыдущих диалогов, результатов других моделей, персональной памяти и посторонних проектных инструкций, насколько это поддерживает соответствующий CLI?</p>
+<p>При этом необходимые для исследования проектные инструкции включать в исходные материалы явно.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Если полную изоляцию обеспечить невозможно, сообщать об этом в отчёте.</p>
+<hr />
+<p>❓ <strong>Q32 — Доступ к оригинальному проекту</strong></p>
+<p>Если исследование касается исходного кода проекта, разрешать аналитикам читать его, но запрещать изменять?</p>
+<p>Создавать и изменять файлы они смогут только в собственных рабочих директориях.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Скилл предназначен для исследования и подготовки рекомендаций. Реализация изменений должна запускаться отдельно.</p>
+<hr />
+<p>❓ <strong>Q33 — Дополнительные инструменты</strong></p>
+<p>Разрешать аналитикам использовать инструменты, необходимые для исследования?</p>
+<ul>
+<li>Python, PHP, Node.js.</li>
+<li>Shell-команды.</li>
+<li>Git history и diff.</li>
+<li>MCP-серверы.</li>
+<li>Чтение базы данных.</li>
+<li>Поиск документации.</li>
+<li>Интернет при наличии соответствующего разрешения.</li>
+</ul>
+<p>➡️ <strong>Рекомендую да.</strong> Набор инструментов согласовывать при изучении задачи. Запрещать изменения исследуемых систем и данных.</p>
+<hr />
+<p>❓ <strong>Q34 — Универсальный формат результатов</strong></p>
+<p>Предлагаю разделить выходные файлы аналитиков на обязательные и зависящие от задачи.</p>
+<p><strong>Обязательные файлы</strong></p>
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>report.md</code></td>
+<td>Полный аналитический отчёт</td>
+</tr>
+<tr>
+<td><code>answers.json</code></td>
+<td>Ответы на поставленные вопросы</td>
+</tr>
+<tr>
+<td><code>claims.json</code></td>
+<td>Реестр утверждений и доказательств</td>
+</tr>
+<tr>
+<td><code>sources.json</code></td>
+<td>Использованные источники</td>
+</tr>
+<tr>
+<td><code>metadata.json</code></td>
+<td>Модель, effort, время выполнения и статус</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Дополнительные файлы</strong></p>
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Когда создаётся</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>metrics.json</code></td>
+<td>Количественный анализ</td>
+</tr>
+<tr>
+<td><code>events.json</code></td>
+<td>Исследование журналов событий</td>
+</tr>
+<tr>
+<td><code>analysis.py</code></td>
+<td>Программные расчёты</td>
+</tr>
+<tr>
+<td><code>queries.sql</code></td>
+<td>Анализ базы данных</td>
+</tr>
+<tr>
+<td><code>findings.json</code></td>
+<td>Исследование кода и поиск проблем</td>
+</tr>
+<tr>
+<td><code>artifacts/</code></td>
+<td>Дополнительные материалы</td>
+</tr>
+</tbody>
+</table>
+<p>➡️ <strong>Рекомендую да.</strong> Обязательный состав дополнительных файлов определять на этапе генерации общего промпта.</p>
+<hr />
+<p>❓ <strong>Q35 — Реестр утверждений</strong></p>
+<p>Для защиты от галлюцинаций предлагаю обязать каждого аналитика сохранять существенные утверждения в структурированном виде.</p>
+<p>Пример <code>claims.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;claims&quot;: [
+    {
+      &quot;id&quot;: &quot;C001&quot;,
+      &quot;question_id&quot;: &quot;Q01&quot;,
+      &quot;statement&quot;: &quot;...&quot;,
+      &quot;status&quot;: &quot;CALCULATED&quot;,
+      &quot;evidence&quot;: [],
+      &quot;calculation&quot;: null,
+      &quot;assumptions&quot;: [],
+      &quot;alternative_explanations&quot;: [],
+      &quot;limitations&quot;: []
+    }
+  ]
+}
+</code></pre>
+<p>Единые статусы:</p>
+<table>
+<thead>
+<tr>
+<th>Статус</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FACT</code></td>
+<td>Факт из источника</td>
+</tr>
+<tr>
+<td><code>CALCULATED</code></td>
+<td>Результат вычисления</td>
+</tr>
+<tr>
+<td><code>INFERENCE</code></td>
+<td>Обоснованная интерпретация</td>
+</tr>
+<tr>
+<td><code>HYPOTHESIS</code></td>
+<td>Гипотеза</td>
+</tr>
+<tr>
+<td><code>UNKNOWN</code></td>
+<td>Недостаточно данных</td>
+</tr>
+</tbody>
+</table>
+<p>➡️ <strong>Рекомендую да.</strong> Это позволит аудитору проверять отдельные утверждения независимо от убедительности текста отчёта.</p>
+<hr />
+<p>❓ <strong>Q36 — Автоматическая проверка результатов</strong></p>
+<p>После завершения каждого аналитика запускать программную проверку его результатов до передачи аудитору?</p>
+<p>Проверять:</p>
+<ul>
+<li>наличие обязательных файлов;</li>
+<li>корректность JSON;</li>
+<li>соответствие согласованным схемам;</li>
+<li>наличие ответов на все вопросы;</li>
+<li>корректность ссылок на доказательства;</li>
+<li>наличие обязательных показателей;</li>
+<li>совпадение контрольных сумм исходных данных;</li>
+<li>наличие обязательного Summary.</li>
+</ul>
+<p>➡️ <strong>Рекомендую да.</strong> При обнаружении структурных ошибок автоматически возвращать работу тому же аналитику на исправление, максимум два раза.</p>
+<hr />
+<h2>Раунд 3. Методология аудита</h2>
+<p>❓ <strong>Q37 — Двухэтапный независимый аудит</strong></p>
+<p>Предлагаю разделить работу аудитора на два этапа.</p>
+<pre><code class="language-text">Этап 1. Самостоятельное исследование
+              │
+              ▼
+    Фиксация своих результатов
+              │
+              ▼
+Этап 2. Получение чужих результатов
+              │
+              ▼
+    Сравнение и перепроверка
+              │
+              ▼
+         Итоговый отчёт
+</code></pre>
+<p>До завершения первого этапа результаты аналитиков физически недоступны аудитору.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Первоначальное решение аудитора сохранять отдельно, включая случаи, когда он впоследствии изменил мнение.</p>
+<hr />
+<p>❓ <strong>Q38 — Обезличивание аналитиков</strong></p>
+<p>Перед передачей результатов аудитору автоматически заменять названия моделей случайными идентификаторами?</p>
+<pre><code class="language-text">Analyst A
+Analyst B
+Analyst C
+</code></pre>
+<p>Соответствие сохранять отдельно и раскрывать после завершения аудита.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Удалять названия моделей также из метаданных, путей и содержимого файлов, где это не искажает доказательства.</p>
+<hr />
+<p>❓ <strong>Q39 — Глубина проверки аудитором</strong></p>
+<p>Должен ли аудитор проверять все существенные утверждения, включая те, по которым все аналитики согласны?</p>
+<p>➡️ <strong>Рекомендую да.</strong> Совпадение результатов не должно считаться самостоятельным доказательством.</p>
+<hr />
+<p>❓ <strong>Q40 — Повторное выполнение расчётов</strong></p>
+<p>Если аналитики предоставили исполняемый код, как аудитору проверять вычисления?</p>
+<ol>
+<li>Написать собственную реализацию.</li>
+<li>Сравнить результаты.</li>
+<li>Изучить код аналитиков.</li>
+<li>При необходимости выполнить их код в изолированной среде после проверки безопасности.</li>
+</ol>
+<p>➡️ <strong>Рекомендую такой порядок.</strong> Независимая реализация обязательна для ключевых вычислений, когда она возможна.</p>
+<hr />
+<p>❓ <strong>Q41 — Разрешение противоречий</strong></p>
+<p>Что делать, если аудитор не может установить правильный ответ?</p>
+<p>Предлагаю следующие вердикты:</p>
+<table>
+<thead>
+<tr>
+<th>Вердикт</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CONFIRMED</code></td>
+<td>Подтверждено</td>
+</tr>
+<tr>
+<td><code>REFUTED</code></td>
+<td>Опровергнуто</td>
+</tr>
+<tr>
+<td><code>PARTIAL</code></td>
+<td>Частично подтверждено</td>
+</tr>
+<tr>
+<td><code>INSUFFICIENT_DATA</code></td>
+<td>Недостаточно данных</td>
+</tr>
+<tr>
+<td><code>UNVERIFIABLE</code></td>
+<td>Невозможно проверить</td>
+</tr>
+</tbody>
+</table>
+<p>Неразрешённые противоречия сохранять в отдельном разделе итогового отчёта с указанием необходимых данных.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Запретить определять правильность голосованием большинства.</p>
+<hr />
+<p>❓ <strong>Q42 — Дополнительный раунд исследования</strong></p>
+<p>Если аудитор обнаружил существенное противоречие, которое можно разрешить дополнительным исследованием, предлагать тебе интерактивный выбор?</p>
+<pre><code class="language-text">Обнаружены неразрешённые противоречия.
+
+○ Запустить повторное исследование спорных вопросов
+○ Предоставить дополнительные данные
+○ Завершить с имеющимися результатами
+</code></pre>
+<p>➡️ <strong>Рекомендую да.</strong> Повторное исследование запускать только после твоего подтверждения и ограничивать конкретными спорными вопросами.</p>
+<hr />
+<p>❓ <strong>Q43 — Оценка качества моделей</strong></p>
+<p>Нужно ли формировать отдельный сравнительный отчёт о качестве работы аналитиков?</p>
+<p>Например:</p>
+<table>
+<thead>
+<tr>
+<th>Показатель</th>
+<th align="right">Opus</th>
+<th align="right">Astra</th>
+<th align="right">Carbon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Подтверждённых утверждений</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td>Опровергнутых утверждений</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td>Неподтверждённых утверждений</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td>Ошибок вычислений</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td>Пропущенных вопросов</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td>Уникальных подтверждённых находок</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td>Время выполнения</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td>Расход токенов</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td>Стоимость</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+</tbody>
+</table>
+<p>Расход токенов и стоимость указывать только при наличии достоверных данных.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Сохранять в <code>audit/model-comparison.md</code>. Это поможет в дальнейшем выбирать модели для разных типов исследований.</p>
+<hr />
+<p>❓ <strong>Q44 — Итоговые файлы аудитора</strong></p>
+<p>Согласовываем такую структуру?</p>
+<pre><code class="language-text">audit/
+├── baseline/
+│   ├── report.md
+│   ├── answers.json
+│   └── claims.json
+│
+├── comparison.md
+├── discrepancies.md
+├── model-comparison.md
+├── verified-claims.json
+├── verification.py
+├── final-report.md
+└── summary.md
+</code></pre>
+<p><code>summary.md</code> содержит тот же раздел Summary, с которого начинается <code>final-report.md</code>. Его можно быстро открыть отдельно.</p>
+<p><code>verification.py</code> создаётся для задач, требующих программной проверки.</p>
+<p>➡️ <strong>Рекомендую да.</strong></p>
+<hr />
+<p>После этого останется согласовать техническую часть запуска, мониторинг tmux, обработку зависаний, расходы и критерии готовности самого скилла.</p>
+<p><strong>Никаких изменений в файлы не вносил. Скилл и модели не запускал.</strong></p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Q32. Спрашивать интерактивно</strong></p>
+<p><strong>Q39</strong>. Спрашивать <strong>интерактивно</strong></p>
+<p>Остальные по рекомендациям</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Зафиксировал. Q29–Q44 приняты с двумя уточнениями.</p>
+<p><strong>Q32. Доступ к исходному проекту</strong> — интерактивный вопрос при каждом запуске.</p>
+<pre><code class="language-text">Какой доступ предоставить аналитикам к проекту?
+
+● Только чтение
+○ Чтение и изменение в изолированной копии
+○ Только предоставленные материалы
+○ Указать собственные ограничения
+</code></pre>
+<p><strong>Q39. Глубина аудита</strong> — интерактивный вопрос при каждом запуске.</p>
+<pre><code class="language-text">Какую глубину аудита использовать?
+
+● Полный — проверить все существенные утверждения
+○ Стандартный — ключевые выводы и расхождения
+○ Быстрый — только расхождения
+○ Указать собственные требования
+</code></pre>
+<h2>Раунд 4. Техническая реализация</h2>
+<p>❓ <strong>Q45 — Архитектура скилла</strong></p>
+<p>Предлагаю разделить скилл на инструкции, Python-скрипты, адаптеры CLI, шаблоны и схемы валидации.</p>
+<pre><code class="language-text">~/.ai/skills/multi-model-analysis/
+├── SKILL.md
+├── tmux.sh
+├── scripts/
+│   ├── orchestrator.py
+│   ├── preflight.py
+│   ├── models.py
+│   ├── validate.py
+│   ├── anonymize.py
+│   ├── progress.py
+│   └── resume.py
+├── adapters/
+│   ├── codex.py
+│   ├── claude.py
+│   ├── gemini.py
+│   └── antigravity.py
+├── templates/
+│   ├── analyst.md
+│   ├── auditor.md
+│   ├── report.md
+│   └── summary.md
+└── schemas/
+    ├── config.json
+    ├── answers.json
+    ├── claims.json
+    └── metadata.json
+</code></pre>
+<p>➡️ <strong>Рекомендую да.</strong> Максимально использовать стандартную библиотеку Python, чтобы избежать дополнительных зависимостей.</p>
+<hr />
+<p>❓ <strong>Q46 — Где задавать интерактивные вопросы</strong></p>
+<p>Все вопросы о конфигурации, моделях, усилиях, доступах и условиях исследования задавать через нативный интерфейс агента, из которого вызван скилл?</p>
+<p>Например, в Codex через интерактивные формы с вариантами ответа.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Терминальный интерфейс использовать как резервный вариант, если среда не поддерживает интерактивные формы.</p>
+<hr />
+<p>❓ <strong>Q47 — Обновление списка моделей</strong></p>
+<p>При каждом запуске проверять актуальные доступные версии моделей через CLI и локальные каталоги моделей?</p>
+<p>Порядок отображения:</p>
+<ol>
+<li>GPT Astra.</li>
+<li>GPT Sol.</li>
+<li>Claude Opus.</li>
+<li>Claude Sonnet.</li>
+<li>Gemini Carbon.</li>
+<li>Gemini Neon.</li>
+<li>Произвольный идентификатор.</li>
+</ol>
+<p>➡️ <strong>Рекомендую да.</strong> Не подменять недоступную модель другой без согласования. Если последнюю версию установить невозможно, указывать это явно.</p>
+<hr />
+<p>❓ <strong>Q48 — Проверка CLI при создании скилла</strong></p>
+<p>После реализации скилла провести реальные интеграционные проверки всех четырёх адаптеров, доступных на компьютере?</p>
+<p>Проверить:</p>
+<ul>
+<li><code>codex</code>;</li>
+<li><code>claude</code>;</li>
+<li><code>gemini</code>, если будет установлен;</li>
+<li><code>agy</code>;</li>
+<li>запуск через tmux;</li>
+<li>передачу модели и effort;</li>
+<li>получение структурированного ответа;</li>
+<li>создание файлов;</li>
+<li>корректную обработку ошибок.</li>
+</ul>
+<p>Для этого будут выполнены короткие реальные запросы к моделям.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Использовать небольшую синтетическую задачу без данных NadoSwap. Реальные проверки проводить только на этапе реализации скилла.</p>
+<hr />
+<p>❓ <strong>Q49 — Установка отсутствующих утилит</strong></p>
+<p>Если при реализации обнаружится, что для полноценной поддержки необходима дополнительная утилита, например Gemini CLI, спрашивать разрешение на её установку?</p>
+<p>➡️ <strong>Рекомендую да.</strong> Существующие версии и глобальные настройки CLI самостоятельно не изменять.</p>
+<hr />
+<h2>Мониторинг и tmux</h2>
+<p>❓ <strong>Q50 — Визуальный мониторинг</strong></p>
+<p>В первом окне tmux отображать автоматически обновляемую сводку?</p>
+<p>Условный пример:</p>
+<pre><code class="language-text">MULTI-MODEL ANALYSIS
+──────────────────────────────────────────────────────
+Research: trustscore
+Elapsed:  00:08:42
+
+ROLE          MODEL       EFFORT   STATUS       TIME
+──────────────────────────────────────────────────────
+Analyst 01    Opus        high     Completed    04:12
+Analyst 02    Astra       xhigh    Running      08:42
+Analyst 03    Carbon      high     Validating   07:36
+Auditor       Astra       xhigh    Waiting      --
+
+PROGRESS
+──────────────────────────────────────────────────────
+✓ Configuration
+✓ CLI verification
+✓ Source preparation
+✓ Prompt approval
+● Analysts                     1/3 completed
+○ Independent audit
+○ Final report
+
+LAST EVENTS
+──────────────────────────────────────────────────────
+14:32:10  Analyst 01 completed
+14:33:21  Analyst 03 validation started
+14:34:02  Analyst 02 generated metrics.json
+</code></pre>
+<p>➡️ <strong>Рекомендую да.</strong> Показывать реальные состояния процессов и завершённых этапов. Не генерировать предположительные проценты выполнения.</p>
+<hr />
+<p>❓ <strong>Q51 — Логи отдельных агентов</strong></p>
+<p>В отдельных окнах tmux показывать поток событий каждого аналитика и аудитора?</p>
+<ul>
+<li>Выполняемые операции.</li>
+<li>Вызовы инструментов, когда CLI предоставляет эти сведения.</li>
+<li>Создаваемые файлы.</li>
+<li>Ответы и сообщения агента.</li>
+<li>Ошибки.</li>
+<li>Расход токенов при доступности.</li>
+</ul>
+<p>➡️ <strong>Рекомендую да.</strong> Сохранять логи на диск с исключением секретов и учётных данных.</p>
+<hr />
+<p>❓ <strong>Q52 — Именование tmux-сессий</strong></p>
+<p>Использовать уникальные имена сессий для поддержки нескольких одновременных исследований?</p>
+<pre><code class="language-text">mma-trustscore-20261223-143201
+mma-laravel-20261223-151023
+mma-translations-20261223-162510
+</code></pre>
+<p>После запуска выводить готовую команду подключения.</p>
+<pre><code class="language-bash">tmux attach -t mma-trustscore-20261223-143201
+</code></pre>
+<p>➡️ <strong>Рекомендую да.</strong></p>
+<hr />
+<p>❓ <strong>Q53 — Завершение tmux-сессии</strong></p>
+<p>После успешного завершения исследования автоматически закрывать tmux-сессию, сохраняя все результаты и логи?</p>
+<p>При ошибке оставлять сессию доступной для диагностики.</p>
+<p>➡️ <strong>Рекомендую да.</strong></p>
+<hr />
+<p>❓ <strong>Q54 — Управление исследованием</strong></p>
+<p>Поддерживать через скилл дополнительные команды?</p>
+<pre><code class="language-text">$multi-model-analysis status
+$multi-model-analysis list
+$multi-model-analysis resume
+$multi-model-analysis stop
+$multi-model-analysis retry
+$multi-model-analysis audit
+$multi-model-analysis report
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code></td>
+<td>Состояние текущего исследования</td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td>Список исследований</td>
+</tr>
+<tr>
+<td><code>resume</code></td>
+<td>Продолжить незавершённое</td>
+</tr>
+<tr>
+<td><code>stop</code></td>
+<td>Остановить с сохранением результатов</td>
+</tr>
+<tr>
+<td><code>retry</code></td>
+<td>Повторить выбранный этап</td>
+</tr>
+<tr>
+<td><code>audit</code></td>
+<td>Повторить только аудит</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td>Открыть итоговый отчёт</td>
+</tr>
+</tbody>
+</table>
+<p>➡️ <strong>Рекомендую да.</strong> Также понимать аналогичные инструкции на естественном языке.</p>
+<hr />
+<h2>Ошибки и ограничения</h2>
+<p>❓ <strong>Q55 — Обнаружение зависаний</strong></p>
+<p>Если агент продолжительное время не выдаёт событий и не изменяет файлы, показывать предупреждение?</p>
+<p>Например, после 10 минут отсутствия активности.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Автоматически не завершать процесс только из-за отсутствия вывода. Некоторые модели могут долго выполнять вычисления.</p>
+<hr />
+<p>❓ <strong>Q56 — Повторные попытки</strong></p>
+<p>При временных сетевых ошибках и ограничениях частоты запросов автоматически выполнять до двух повторных попыток с увеличением интервала ожидания?</p>
+<p>При ошибках авторизации, исчерпании квоты или недоступности модели сразу обращаться к пользователю.</p>
+<p>➡️ <strong>Рекомендую да.</strong></p>
+<hr />
+<p>❓ <strong>Q57 — Ограничения времени и расходов</strong></p>
+<p>Предусмотреть возможность устанавливать лимиты на конкретное исследование?</p>
+<pre><code class="language-text">Установить ограничения?
+
+● Без дополнительных ограничений
+○ Ограничить время выполнения
+○ Ограничить расход токенов
+○ Ограничить стоимость
+○ Настроить несколько ограничений
+</code></pre>
+<p>➡️ <strong>Рекомендую да.</strong> По умолчанию без ограничений. Предлагать только те лимиты, которые технически возможно контролировать для выбранных CLI.</p>
+<hr />
+<p>❓ <strong>Q58 — Отчёт о расходах</strong></p>
+<p>После завершения исследования формировать отдельный файл <code>usage.md</code>?</p>
+<table>
+<thead>
+<tr>
+<th>Участник</th>
+<th align="right">Время</th>
+<th align="right">Входные токены</th>
+<th align="right">Выходные токены</th>
+<th align="right">Стоимость</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Аналитик 01</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td>Аналитик 02</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td>Аналитик 03</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td>Аудитор</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td>Итого</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+</tbody>
+</table>
+<p>➡️ <strong>Рекомендую да.</strong> Отдельно отмечать недоступные показатели, расчётную стоимость и фактические расходы.</p>
+<hr />
+<h2>Проверка готовности скилла</h2>
+<p>❓ <strong>Q59 — Автоматические тесты</strong></p>
+<p>Создать вместе со скиллом набор тестов для проверки:</p>
+<ul>
+<li>генерации конфигурации;</li>
+<li>передачи параметров CLI;</li>
+<li>выбора модели и effort;</li>
+<li>валидации результатов;</li>
+<li>обезличивания;</li>
+<li>обработки ошибок;</li>
+<li>восстановления прерванного исследования;</li>
+<li>формирования итогового отчёта.</li>
+</ul>
+<p>➡️ <strong>Рекомендую да.</strong> Основные тесты выполнять без реальных запросов к моделям. Интеграционные проверки выделить отдельно.</p>
+<hr />
+<p>❓ <strong>Q60 — Полный пробный запуск</strong></p>
+<p>После реализации и технических проверок провести полноценный пробный запуск с тремя аналитиками и аудитором на небольшой специально подготовленной задаче с заранее известными правильными ответами?</p>
+<p>Это позволит проверить весь процесс, включая способность аудитора обнаруживать расхождения.</p>
+<p>➡️ <strong>Рекомендую да.</strong> Подготовить синтетические данные с несколькими неоднозначными ситуациями и известными контрольными показателями.</p>
+<hr />
+<p>После согласования этого раунда я соберу <strong>единую итоговую спецификацию скилла</strong>, проверю её на противоречия и представлю тебе на утверждение перед реализацией.</p>
+<p>Скилл пока не создавал. Команды и модели в этом раунде не запускал.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>Все по рекомендациям. Подготовь итоговую спецификацию скилла. Пока не реализуй.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Соберу согласованные решения в одну Markdown-спецификацию. Проверю, как стыкуются интерактивные вопросы, запуск CLI, изоляция и аудит. Код скилла и тестовые запуски оставлю до утверждения.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Спецификацию сохраню отдельно в <code>~/Downloads/multi-model-analysis-spec.md</code>. Использую рекомендации <code>skill-creator</code>, чтобы разделить обязанности ведущего агента, скриптов и адаптеров CLI. Отдельно отмечу, что можно проверить автоматически, а что зависит от возможностей конкретного CLI.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>В спецификации учёл риск с <code>docs/analysis/</code>. Если дать аналитику читать проект целиком, он сможет увидеть соседние отчёты. Поэтому каталог исследований будет исключён из доступной ему копии проекта. Также разделил успешный запуск CLI и подтверждение фактически применённого <code>effort</code>.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Спецификация сохранена. Проверю, что она охватывает все 60 решений и последние уточнения по папке назначения, порядку моделей, отсутствию пресетов и двум обязательным интерактивным вопросам.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Подготовил итоговую спецификацию multi-model-analysis.</p>
+<p>Документ охватывает все <strong>60 согласованных решений</strong> и содержит 13 разделов.</p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Раздел</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Назначение и роли</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Сценарий запуска и интерактивные вопросы</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Проверка работоспособности CLI</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Подготовка материалов и промптов</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Хранение и изоляция</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Результаты аналитиков</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Независимый аудит</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Итоговый отчёт и Summary</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Обработка ошибок и возобновление</td>
+</tr>
+<tr>
+<td>10</td>
+<td>tmux и мониторинг</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Архитектура скилла</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Критерии приёмки и тестирование</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Границы утверждения</td>
+</tr>
+</tbody>
+</table>
+<p>Все твои уточнения учтены. Дополнительно зафиксировал исключение <code>docs/analysis/</code> из доступных аналитикам исходников проекта, чтобы они не могли прочитать чужие результаты.</p>
+<p><strong>Проверки пройдены.</strong> Через <code>python3</code> проверил охват Q1–Q60, порядок моделей, ключевые требования и корректность Markdown-таблиц.</p>
+<p><strong>Статус — ожидает утверждения.</strong> Скилл не создавал, модели и tmux не запускал. Техническая работоспособность будет проверяться на этапе реализации.</p>
+&lt;oai-mem-citation&gt;
+&lt;citation_entries&gt;
+MEMORY.md:507-524|note=[Vocaboo tmux wrappers and model effort configuration reference]
+&lt;/citation_entries&gt;
+&lt;rollout_ids&gt;
+01a2a26d-48f7-7262-85cc-0f87e89b5974
+&lt;/rollout_ids&gt;
+&lt;/oai-mem-citation&gt;
+
+        </article>
+            <h2 class="chapter" id="part-38">Выбор LangGraph</h2>        <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>можно ли оформить вместо скилла данный флоу в LangGraph?</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Сверю спецификацию с документацией LangGraph и проверю, как в нём организовать интерактивные вопросы, параллельный запуск CLI, независимый аудит и возобновление работы.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Да. Более того, <strong>для твоего сценария я бы рекомендовал LangGraph в качестве основного механизма управления процессом</strong>, а скилл оставил бы небольшим интерфейсом для запуска из Codex и Claude Code.</p>
+<p>Я сверил нашу спецификацию с документацией LangGraph. Практически весь согласованный флоу хорошо укладывается в его архитектуру.</p>
+<h2>1. Как будет выглядеть наш LangGraph</h2>
+<pre><code class="language-mermaid">flowchart TD
+    A[Постановка задачи] --&gt; B[Выбор количества аналитиков]
+    B --&gt; C[Выбор моделей и effort]
+    C --&gt; D[Настройка исследования]
+    D --&gt; E{Подтверждение}
+    E --&gt;|Изменить| C
+    E --&gt;|Утвердить| F[Проверка CLI]
+    F --&gt; G{Все модели доступны?}
+    G --&gt;|Нет| C
+    G --&gt;|Да| H[Изучение задачи]
+    H --&gt; I[Grilling]
+    I --&gt; J[Генерация промптов]
+    J --&gt; K{Утверждение промптов}
+    K --&gt;|Изменить| I
+    K --&gt;|Утвердить| L[Оркестратор]
+
+    L --&gt; M1[Аналитик 1]
+    L --&gt; M2[Аналитик 2]
+    L --&gt; M3[Аналитик N]
+
+    M1 --&gt; V1[Валидация]
+    M2 --&gt; V2[Валидация]
+    M3 --&gt; V3[Валидация]
+
+    V1 --&gt; N[Сбор результатов]
+    V2 --&gt; N
+    V3 --&gt; N
+
+    N --&gt; O[Независимое решение аудитора]
+    O --&gt; P[Обезличивание результатов]
+    P --&gt; Q[Сравнение и аудит]
+    Q --&gt; R{Есть противоречия?}
+
+    R --&gt;|Да| S{Решение пользователя}
+    S --&gt;|Повторное исследование| L
+    S --&gt;|Завершить| T[Итоговый отчёт]
+    R --&gt;|Нет| T
+    T --&gt; U[Summary]
+</code></pre>
+<p>Каждый прямоугольник представляет отдельный узел графа — Python-функцию, выполняющую конкретный этап исследования.</p>
+<h2>2. Что LangGraph уже предоставляет</h2>
+<table>
+<thead>
+<tr>
+<th>Наше требование</th>
+<th>Механизм LangGraph</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Последовательность этапов</td>
+<td><code>StateGraph</code></td>
+</tr>
+<tr>
+<td>Интерактивные вопросы</td>
+<td><code>interrupt()</code></td>
+</tr>
+<tr>
+<td>Продолжение после ответа</td>
+<td><code>Command(resume=...)</code></td>
+</tr>
+<tr>
+<td>Произвольное количество аналитиков</td>
+<td><code>Send</code></td>
+</tr>
+<tr>
+<td>Параллельная работа</td>
+<td>Parallel execution</td>
+</tr>
+<tr>
+<td>Сбор результатов</td>
+<td>Reducers</td>
+</tr>
+<tr>
+<td>Условные переходы</td>
+<td>Conditional edges</td>
+</tr>
+<tr>
+<td>Повторные попытки</td>
+<td><code>RetryPolicy</code></td>
+</tr>
+<tr>
+<td>Сохранение прогресса</td>
+<td>Checkpointer</td>
+</tr>
+<tr>
+<td>Возобновление исследования</td>
+<td>Durable execution</td>
+</tr>
+<tr>
+<td>Отслеживание выполнения</td>
+<td>Streaming</td>
+</tr>
+<tr>
+<td>Вложенные процессы</td>
+<td>Subgraphs</td>
+</tr>
+<tr>
+<td>Возврат к предыдущим состояниям</td>
+<td>Time travel</td>
+</tr>
+</tbody>
+</table>
+<p>Особенно полезны для нас три механизма:</p>
+<ul>
+<li><a href="https://docs.langchain.com/oss/python/langgraph/interrupts">Human-in-the-loop</a> — остановка процесса для получения ответа пользователя.</li>
+<li><a href="https://docs.langchain.com/oss/python/langgraph/graph-api-send-command">Send и Command</a> — динамическое создание параллельных веток.</li>
+<li><a href="https://docs.langchain.com/oss/python/langgraph/persistence">Persistence</a> — хранение состояния и восстановление выполнения.</li>
+</ul>
+<h2>3. Можно ли сохранить использование Codex CLI, Claude CLI и Gemini?</h2>
+<p><strong>Да. Переходить на прямое использование API моделей необязательно.</strong></p>
+<p>LangGraph позволяет использовать обычные Python-функции в качестве узлов графа. Внутри них можно организовать запуск внешних CLI.</p>
+<pre><code class="language-text">                    LangGraph
+                        │
+          ┌─────────────┼─────────────┐
+          ▼             ▼             ▼
+     CodexAdapter  ClaudeAdapter  GeminiAdapter
+          │             │             │
+          ▼             ▼             ▼
+      codex exec     claude -p     agy / gemini
+          │             │             │
+          ▼             ▼             ▼
+       GPT Astra    Claude Opus   Gemini Carbon
+</code></pre>
+<p>Таким образом, сохраняются запланированные CLI, выбор моделей, effort и существующие способы авторизации, если конкретные утилиты их поддерживают.</p>
+<p>Адаптеры по-прежнему потребуется разработать самостоятельно.</p>
+<h2>4. Как будут работать интерактивные вопросы</h2>
+<p>LangGraph поддерживает приостановку графа на произвольном этапе.</p>
+<p>Например, логика выбора аналитиков будет выглядеть так:</p>
+<pre><code class="language-text">Запуск графа
+    ↓
+interrupt → Сколько аналитиков?
+    ↓
+Ответ пользователя: 3
+    ↓
+interrupt → Модель аналитика №1?
+    ↓
+Ответ пользователя: GPT Astra
+    ↓
+interrupt → Effort аналитика №1?
+    ↓
+Ответ пользователя: xhigh
+    ↓
+...
+</code></pre>
+<p>Граф сохраняет состояние и ожидает продолжения.</p>
+<p>При этом для отображения самих кнопок, списков и полей ввода потребуется отдельный интерфейс. Это может быть:</p>
+<ul>
+<li>Codex;</li>
+<li>Claude Code;</li>
+<li>терминал;</li>
+<li>собственная веб-страница;</li>
+<li>Telegram-бот.</li>
+</ul>
+<p>В дальнейшем можно менять интерфейс, сохраняя один и тот же процесс исследования.</p>
+<h2>5. Как будет храниться состояние</h2>
+<p>В нашей первоначальной спецификации мы планировали самостоятельно управлять <code>status.json</code>.</p>
+<p>С LangGraph я бы использовал локальный SQLite Checkpointer.</p>
+<pre><code class="language-text">docs/analysis/2026-12-27-trustscore/
+├── config.json
+├── status.json
+├── checkpoints.sqlite
+├── usage.md
+├── source/
+├── prompts/
+├── analysts/
+├── audit/
+└── logs/
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config.json</code></td>
+<td>Утверждённая конфигурация</td>
+</tr>
+<tr>
+<td><code>status.json</code></td>
+<td>Удобная для чтения сводка состояния</td>
+</tr>
+<tr>
+<td><code>checkpoints.sqlite</code></td>
+<td>Состояние графа для восстановления</td>
+</tr>
+<tr>
+<td><code>usage.md</code></td>
+<td>Расход ресурсов</td>
+</tr>
+</tbody>
+</table>
+<p>При аварийном завершении можно будет продолжить исследование с сохранённого состояния.</p>
+<p>При этом запуск внешних CLI потребуется сделать устойчивым к повторному выполнению. Иначе при восстановлении графа существует риск повторно отправить запрос модели и потратить токены. Это отдельно оговаривается в документации <a href="https://docs.langchain.com/oss/python/langgraph/durable-execution">Durable execution</a>.</p>
+<h2>6. Нужен ли тогда tmux?</h2>
+<p>Да, я бы оставил.</p>
+<table>
+<thead>
+<tr>
+<th>Компонент</th>
+<th>Ответственность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LangGraph</td>
+<td>Управление логикой исследования</td>
+</tr>
+<tr>
+<td>tmux</td>
+<td>Фоновое выполнение и наблюдение</td>
+</tr>
+<tr>
+<td>SQLite</td>
+<td>Сохранение состояния</td>
+</tr>
+<tr>
+<td>CLI-адаптеры</td>
+<td>Запуск моделей</td>
+</tr>
+<tr>
+<td>Скилл</td>
+<td>Взаимодействие с пользователем через Codex и Claude</td>
+</tr>
+<tr>
+<td>Python-валидаторы</td>
+<td>Проверка результатов</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">              Codex / Claude Code
+                       │
+                  SKILL.md
+                       │
+                       ▼
+                Python CLI
+                       │
+                     tmux
+                       │
+                       ▼
+                   LangGraph
+                  /    │    \
+                 /     │     \
+            SQLite   Agents   Validators
+                       │
+              ┌────────┼────────┐
+              ▼        ▼        ▼
+            Codex    Claude    Gemini
+</code></pre>
+<h2>7. Как изменилась бы структура проекта</h2>
+<p>Я бы уже оформил это как самостоятельное Python-приложение.</p>
+<pre><code class="language-text">~/Sites/multi-model-analysis/
+├── pyproject.toml
+├── tmux.sh
+├── src/
+│   ├── main.py
+│   ├── graph.py
+│   ├── state.py
+│   │
+│   ├── nodes/
+│   │   ├── configure.py
+│   │   ├── preflight.py
+│   │   ├── interview.py
+│   │   ├── prepare_prompts.py
+│   │   ├── analyze.py
+│   │   ├── validate.py
+│   │   ├── anonymize.py
+│   │   ├── audit.py
+│   │   └── report.py
+│   │
+│   ├── subgraphs/
+│   │   ├── preparation.py
+│   │   ├── analyst.py
+│   │   └── auditor.py
+│   │
+│   ├── adapters/
+│   │   ├── codex.py
+│   │   ├── claude.py
+│   │   ├── gemini.py
+│   │   └── antigravity.py
+│   │
+│   ├── templates/
+│   ├── schemas/
+│   └── services/
+│
+└── tests/
+</code></pre>
+<p>А сам скилл станет небольшим:</p>
+<pre><code class="language-text">~/.ai/skills/multi-model-analysis/
+└── SKILL.md
+</code></pre>
+<p>Он будет отвечать за запуск приложения, передачу ответов пользователя, отображение прогресса и получение результатов.</p>
+<h2>8. Что всё равно придётся реализовать самостоятельно</h2>
+<p>LangGraph не решает автоматически все наши задачи.</p>
+<ul>
+<li>Обнаружение актуальных моделей.</li>
+<li>Проверка поддержки effort.</li>
+<li>Проверка авторизации CLI.</li>
+<li>Изоляция файлов аналитиков.</li>
+<li>Обезличивание отчётов.</li>
+<li>Генерация специализированных промптов.</li>
+<li>Проверка достоверности утверждений.</li>
+<li>Учёт расходов.</li>
+<li>Управление внешними процессами.</li>
+<li>Обработка зависших CLI.</li>
+</ul>
+<p>Всё это останется прикладной логикой нашего приложения.</p>
+<h2>9. Сравнение подходов</h2>
+<table>
+<thead>
+<tr>
+<th>Критерий</th>
+<th>Скилл + собственный Python</th>
+<th>LangGraph + скилл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Простота первоначальной реализации</td>
+<td>🟢</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>Минимум зависимостей</td>
+<td>🟢</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>Сложные сценарии выполнения</td>
+<td>🟡</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Параллельные исследования</td>
+<td>Реализуем сами</td>
+<td>Встроенный механизм</td>
+</tr>
+<tr>
+<td>Интерактивные остановки</td>
+<td>Реализуем сами</td>
+<td>Встроенный механизм</td>
+</tr>
+<tr>
+<td>Восстановление состояния</td>
+<td>Реализуем сами</td>
+<td>Встроенный механизм</td>
+</tr>
+<tr>
+<td>Визуализация графа выполнения</td>
+<td>Реализуем сами</td>
+<td>Поддерживается</td>
+</tr>
+<tr>
+<td>Расширяемость</td>
+<td>🟡</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Возможность создать отдельный продукт</td>
+<td>🟡</td>
+<td>🟢</td>
+</tr>
+</tbody>
+</table>
+<h2>Моя рекомендация</h2>
+<p>Я бы изменил архитектуру нашей спецификации следующим образом:</p>
+<ul>
+<li><strong>LangGraph</strong> — основа управления исследованием.</li>
+<li><strong>Python</strong> — реализация прикладной логики.</li>
+<li><strong>SQLite</strong> — хранение состояния графа.</li>
+<li><strong>tmux</strong> — фоновое выполнение.</li>
+<li><strong>Codex, Claude, Gemini, Antigravity CLI</strong> — выполнение исследований.</li>
+<li><strong>SKILL.md</strong> — интеграция с агентами.</li>
+<li><strong>Отдельный Git-репозиторий</strong> — разработка приложения.</li>
+</ul>
+<p>При этом все согласованные функциональные требования Q1–Q60 можно сохранить.</p>
+<p>В перспективе это позволит превратить инструмент в полноценное самостоятельное приложение с веб-интерфейсом, историей исследований и сравнением моделей.</p>
+<p><strong>Спецификацию пока не изменял.</strong> Проверил её содержание и документацию LangGraph через Context7, Exa и официальные источники. Практическую совместимость с локальными CLI ещё не тестировал.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>Тогда обнови спецификацию с учётом предложенной архитектуры на LangGraph. Все согласованные требования Q1–Q60 сохрани. Пока не реализуй.</p>
+<p>Вместо Gemini используется <strong>Antigravity CLI</strong> чтобы не путаться</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Проверю текущую спецификацию, затем обновлю её под LangGraph и оставлю Antigravity CLI единственным способом запуска Carbon и Neon. После правки сверю все Q1–Q60 с исходной версией. Реализацию не начну.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>В новой редакции LangGraph управляет этапами исследования, а скилл передаёт вопросы и ответы между приложением и чатом. Для Carbon и Neon указал только Antigravity CLI (<code>agy</code>). Добавил правила восстановления после сбоя, чтобы приложение не отправляло повторно уже принятый запрос.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Обновил спецификацию multi-model-analysis до версии 1.1.</p>
+<h3>Новая архитектура</h3>
+<table>
+<thead>
+<tr>
+<th>Компонент</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LangGraph</td>
+<td>Управление процессом исследования</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>Прикладная логика</td>
+</tr>
+<tr>
+<td>SQLite</td>
+<td>Сохранение и восстановление состояния графа</td>
+</tr>
+<tr>
+<td>tmux</td>
+<td>Фоновое выполнение и мониторинг</td>
+</tr>
+<tr>
+<td>SKILL.md</td>
+<td>Интеграция с Codex и Claude Code</td>
+</tr>
+</tbody>
+</table>
+<h3>Поддерживаемые CLI</h3>
+<table>
+<thead>
+<tr>
+<th>CLI</th>
+<th>Модели</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codex</td>
+<td>Astra, Sol</td>
+</tr>
+<tr>
+<td>Claude</td>
+<td>Opus, Sonnet</td>
+</tr>
+<tr>
+<td>Antigravity (<code>agy</code>)</td>
+<td>Carbon, Neon</td>
+</tr>
+</tbody>
+</table>
+<p>Все упоминания Gemini удалены.</p>
+<p>Дополнительно описал структуру отдельного Git-репозитория, подграфы LangGraph, интерактивные остановки, восстановление после сбоев и защиту от повторных платных запросов.</p>
+<p><strong>Проверил сохранение всех 60 требований Q1–Q60</strong>, структуру Markdown и отсутствие упоминаний Gemini. Использовал <code>rg</code>, <code>cat</code>, <code>python3</code> и программное сравнение редакций.</p>
+<p>Реализацию не начинал. Репозиторий не создавал, зависимости не устанавливал.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>почему нет интеграции с Antigravity? Посмотри на примеры реализации таких скиллов, как grilling (общая папка и доступ по ссылке). Для нового скилла нужна такая же структура.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Проверю, где хранится <code>grilling</code> и через какие ссылки его видят Codex, Claude Code и Antigravity. Затем поправлю спецификацию по фактической схеме, без установки скилла.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Я упустил Antigravity как точку входа в скилл, предусмотрев его только как исполнителя через CLI.</p>
+<p>Проверил <code>grilling</code>, <code>grill-with-docs</code> и <code>domain-modeling</code>. Все используют одну общую папку и четыре символические ссылки.</p>
+<p>Обновил спецификацию до версии 1.2.</p>
+<h3>Структура нового скилла</h3>
+<pre><code class="language-text">~/.ai/skills/multi-model-analysis/
+├── SKILL.md
+└── agents/
+    └── openai.yaml
+</code></pre>
+<h3>Символические ссылки</h3>
+<table>
+<thead>
+<tr>
+<th>Клиент</th>
+<th>Путь</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codex</td>
+<td><code>~/.codex/skills/multi-model-analysis</code></td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td><code>~/.claude/skills/multi-model-analysis</code></td>
+</tr>
+<tr>
+<td>Antigravity</td>
+<td><code>~/.gemini/config/skills/multi-model-analysis</code></td>
+</tr>
+<tr>
+<td>Antigravity</td>
+<td><code>~/.gemini/skills/multi-model-analysis</code></td>
+</tr>
+</tbody>
+</table>
+<p>Все ссылки ведут в одну общую папку.</p>
+<p>Теперь предусмотрен запуск исследования из любого из трёх клиентов. Добавил соответствующие критерии приёмки.</p>
+<p><strong>Проверил</strong> через <code>ls</code>, <code>readlink</code> и <code>python3</code> все 12 существующих ссылок трёх скиллов и сохранение требований Q1–Q60.</p>
+<p>Реализацию не начинал. Новые папки и ссылки пока не создавал.</p>
+
+        </article>
+            <h2 class="chapter" id="part-48">Разработка приложения и скилла</h2>        <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>Спецификацию утверждаю. Приступай к реализации multi-model-analysis по версии 1.2. Создай отдельный репозиторий в ~/Sites и подключи скилл ко всем трём клиентам по аналогии с grilling.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Сначала сверю утверждённую версию 1.2 с локальными CLI и структурой <code>grilling</code>. Затем создам отдельный репозиторий, подключу общий скилл и проверю запуск на синтетических данных. Для оформления и проверки скилла использую <code>skill-creator</code>.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Репозиторий создан, зависимости установлены в локальную <code>.venv</code>. Каталог <code>agy</code> возвращает Carbon и Neon с уровнем усилия в ID модели. Учту это в адаптере и проверю на реальных запросах, чтобы выбор в меню совпадал с командой запуска.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Astra и Opus вернули ожидаемый JSON на тестовых запросах. Для Antigravity обнаружил отличие в синтаксисе: <code>agy -p</code> требует аргумент. Проверяю вариант, при котором текст исследования передаётся через стандартный ввод и не попадает в список процессов.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Все три адаптера прошли короткую проверку. Carbon принял запрос через потоковый JSON и вернул точный ID модели. Codex вернул ответ без подтверждения ID, а отдельного подтверждения <code>effort</code> не дал ни один CLI. В отчётах эти поля будут отмечены как неподтверждённые.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Готовы выбор моделей, фиксация источников и проверка структуры ответов. Сейчас связываю их в LangGraph. Отдельно проверю, что сбой одного аналитика не заставляет повторно запускать остальных, а аудитор получает чужие работы только после сохранения собственного решения.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Запустил сквозную проверку на вымышленной строке <code>AAB</code>. У неё есть вопрос с проверяемым ответом и вопрос, на который данных недостаточно. Проверка идёт через tmux с тремя аналитиками и отдельным аудитором. Данные NadoSwap не используются.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Codex, Claude Code и Antigravity нашли общий скилл и создали отдельные ID запусков с первым вопросом «Сколько аналитиков?». В Claude Code для неинтерактивной проверки понадобилось разрешить команду <code>mma start</code> на один вызов. Глобальные разрешения не менял.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Все три аналитика завершили работу, и их файлы прошли проверку. Аудитор сохранил собственный ответ до получения обезличенных работ. В отдельном тесте я смоделировал сбой одного аналитика и проверил, что повторно запустилась только его ветка.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Сквозной запуск завершился. Аудитор проверил шесть тезисов и дал оба ожидаемых ответа — в <code>AAB</code> две разные буквы, автор неизвестен. Summary совпал с началом отчёта, tmux-сессия закрылась. Теперь проверяю обработку ошибок и повторный запуск без дублирования запросов.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Восемь автоматических проверок прошли, включая изоляцию файлов, защиту от повторной отправки запроса и исключение <code>docs/analysis</code> из снимка проекта. Добавил отдельную проверку для расчётов на Python: она запускается только с явного согласия и запрещает скрипту запись файлов.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>После перехода на подграфы LangGraph нашёл и исправил конфликт: параллельные ветки возвращали общую конфигурацию вместе с результатами. Теперь каждая ветка возвращает только свой результат. Повторный прогон через tmux прошёл, в том числе запуск только аудитора с сохранением прежнего отчёта.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Реализовал <strong>multi-model-analysis</strong> на LangGraph и подключил скилл ко всем трём клиентам.</p>
+<h3>Репозиторий</h3>
+<ul>
+<li>~/Sites/multi-model-analysis</li>
+<li>Ветка <code>main</code></li>
+<li>Коммит <code>fb4f597</code></li>
+<li>Рабочее дерево чистое. Push не выполнял.</li>
+</ul>
+<h3>Подключение скилла</h3>
+<p>Общий SKILL.md подключён четырьмя символическими ссылками по аналогии с <code>grilling</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Клиент</th>
+<th>Обнаружение скилла</th>
+<th>Первый интерактивный вопрос</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codex</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Antigravity</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h3>Реальные проверки моделей</h3>
+<table>
+<thead>
+<tr>
+<th>Модель</th>
+<th>Проверочный запрос</th>
+<th>Анализ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT Astra</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Claude Opus</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Carbon через Antigravity</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>GPT Astra в роли аудитора</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p>Сквозное исследование на синтетических данных завершилось успешно. Аудитор проверил шесть утверждений и сформировал итоговый отчёт.</p>
+<p>Итоговый отчёт тестового запуска</p>
+<h3>Как использовать</h3>
+<p>В новом чате Codex:</p>
+<pre><code class="language-text">$multi-model-analysis
+
+Исследуй следующую задачу:
+[описание задачи или ссылка]
+</code></pre>
+<p>Первый вопрос — <strong>«Сколько аналитиков?»</strong></p>
+<p>Также доступен запуск из терминала:</p>
+<pre><code class="language-bash">~/Sites/multi-model-analysis/mma start \
+  --task &quot;Описание задачи&quot; \
+  --slug research \
+  --terminal
+</code></pre>
+<h3>Проверки</h3>
+<p>Выполнил следующие команды:</p>
+<pre><code class="language-bash">.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python tests/live.py
+.venv/bin/python tests/replay.py
+.venv/bin/python -m pip check
+.venv/bin/ruff check --select E9,F,I src tests
+git diff --cached --check
+</code></pre>
+<p>Все восемь автоматических тестов прошли. Повторный аудит с сохранением предыдущей версии отчёта также проверен.</p>
+<h3>Оставшиеся ограничения</h3>
+<ul>
+<li>CLI принимают <code>effort</code>, но не всегда подтверждают его фактическое применение.</li>
+<li>Sol, Sonnet и Neon не проходили полный аналитический прогон.</li>
+<li>Извлечение содержимого PDF, изображений, Excel и внешних источников выполняет ведущий агент.</li>
+<li>После последних изменений подграфов повторная проверка проводилась с локальными имитациями CLI.</li>
+<li>Не все пользовательские сценарии Q1–Q60 прошли интеграционную проверку.</li>
+</ul>
+<p><strong>Скилл установлен и готов к первому рабочему исследованию.</strong> Исходные данные NadoSwap во время тестирования не использовал.</p>
+
+        </article>
+        <div class="heading"><a href="../../sessions/">← Все сессии</a><a href="#start">К началу ↑</a></div>
+</section>
+</main>
+
+</body>
+</html>

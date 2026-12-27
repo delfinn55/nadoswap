@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <title>Аудит карточек и исправление · NadoSwap</title>
+    <style>
+        :root {
+            --bg: #fbf7ec;
+            --surface: #fffdf7;
+            --surface-alt: #f4eee0;
+            --surface-hover: #f7f1e3;
+            --border: #e5dec9;
+            --border-strong: #d5ccb3;
+            --text: #2e3438;
+            --heading: #263036;
+            --muted: #6f6a5c;
+            --accent: #8c5a2b;
+            --accent-hover: #734820;
+            --accent-soft: #f2e8d5;
+            --accent-ring: rgba(140, 90, 43, 0.18);
+            --code-bg: #f3ecdc;
+            --pos-bg: #e7f0e4;
+            --pos-text: #2f5c37;
+            --neu-bg: #f1ebdd;
+            --neu-text: #595448;
+            --neg-bg: #f6e3df;
+            --neg-text: #8c342b;
+            --warn-bg: #f8eccf;
+            --warn-text: #865718;
+            --font-serif: Georgia, serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        * { box-sizing: border-box; }
+        html { scrollbar-gutter: stable; }
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.53;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3 {
+            color: var(--heading);
+            font-family: var(--font-serif);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.88em;
+            background: var(--code-bg);
+            color: var(--heading);
+            padding: 1px 6px;
+            border-radius: 5px;
+        }
+        a {
+            color: var(--accent);
+        }
+        a:hover {
+            color: var(--accent-hover);
+        }
+        .report-select {
+            appearance: none;
+            display: block;
+            min-width: 0;
+            max-width: 100%;
+            min-height: 46px;
+            padding: 10px 40px 10px 14px;
+            border: 1px solid #9db7ab;
+            border-radius: 8px;
+            background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='m4 7 5 5 5-5' fill='none' stroke='%23006c55' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+            color: var(--heading);
+            font: inherit;
+            line-height: 1.4;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+        .report-select:is(:hover, :focus-visible, :open) { border-color: var(--accent); }
+        .report-select option {
+            color: var(--heading);
+            background: var(--surface);
+            font: inherit;
+        }
+        .report-select option:checked {
+            background: #e7eddf;
+            color: var(--accent-hover);
+            font-weight: 600;
+        }
+        @supports (appearance: base-select) {
+            @media (forced-colors: none) {
+                .report-select, .report-select::picker(select) { appearance: base-select; }
+                .report-select::picker-icon { display: none; }
+                .report-select::picker(select) {
+                    inline-size: anchor-size(width);
+                    min-inline-size: 0;
+                    margin-block: 5px;
+                    padding: 5px;
+                    background: var(--surface);
+                    border: 1px solid var(--border-strong);
+                    border-radius: 12px;
+                    box-shadow: 0 8px 24px #152f2c1a;
+                }
+                .report-select option {
+                    padding: 10px;
+                    min-height: 44px;
+                    border-radius: 7px;
+                    gap: 8px;
+                    white-space: normal;
+                    cursor: pointer;
+                }
+                .report-select option::checkmark { order: 1; margin-left: auto; color: var(--accent); }
+                .report-select option:not(:checked):hover { background: var(--surface-hover); }
+                .report-select option:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+            }
+        }
+        @media (forced-colors: active) {
+            .report-select { appearance: auto; background-image: none; padding-right: 10px; }
+        }
+        .topbar {
+            --border: #e5dec9;
+            --muted: #516662;
+            --heading: #152f2c;
+            --surface-alt: #e7eddf;
+            --accent-hover: #034339;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(251, 247, 236, 0.94);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+        .topbar-inner {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 28px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .brand {
+            display: grid;
+            place-items: center;
+            flex: 0 0 44px;
+            height: 44px;
+            border-radius: 12px;
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav a {
+            display: inline-flex;
+            align-items: center;
+            height: 34px;
+            padding: 0 13px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            text-decoration: none;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .nav a:hover {
+            color: var(--heading);
+            background: var(--surface-alt);
+        }
+        .nav a.active {
+            color: var(--accent-hover);
+            background: var(--accent-soft);
+        }
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 26px 28px 48px;
+        }
+        @media (max-width: 920px) {
+            .topbar { position: static; }
+            .topbar-inner {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 10px 16px 8px;
+                gap: 4px 16px;
+            }
+            .nav {
+                flex-wrap: wrap;
+                gap: 4px;
+                margin-left: -7px;
+            }
+            .nav a {
+                padding: 0 7px;
+                font-size: 13px;
+            }
+        }
+        @media (max-width: 560px) {
+            .nav {
+                width: 100%;
+            }
+            .container {
+                padding: 22px 16px 40px;
+            }
+        }
+    </style>
+    <style>
+    :root{--heading:#152f2c;--text:#223d37;--accent:#006c55;--accent-hover:#044337;--muted:#516662;--border:#d9dfd9;--surface-alt:#e8eee9;--code-bg:#e5eee9}
+    .container{max-width:1220px}
+    .research{max-width:1000px;margin:12px auto 48px}
+    .research a{text-underline-offset:3px}
+    .heading,.tools,.topics,.meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+    .heading{justify-content:space-between;margin:20px 0 12px}
+    .heading h1{font:normal clamp(32px,4vw,52px)/1.1 var(--font-serif);letter-spacing:-.035em;margin:0;flex:1 1 450px}
+    .download{background:var(--accent);color:white;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600}
+    .download:hover{background:var(--accent-hover);color:white}
+    .meta,.desc{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+    .tools{margin:24px 0 16px}
+    .tools input{flex:1 1 230px;min-width:0;min-height:46px;background:var(--surface);color:var(--heading);border:1px solid #9db7ab;border-radius:8px;padding:10px 14px;font:inherit;line-height:1.4}
+    .tools select{flex:0 1 200px;background-color:var(--surface)}
+    @media(max-width:520px){.tools select{flex-basis:100%}}
+    .entry{display:grid;grid-template-columns:155px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--border)}
+    .entry[hidden]{display:none}
+    .entry h2{margin:0;font:650 20px/1.3 var(--font-sans)}
+    .entry h2 a{color:var(--heading);text-decoration:none}
+    .entry h2 a:hover{text-decoration:underline}
+    .tag{display:inline-block;padding:4px 10px;border-radius:6px;background:#dceee5;color:#005943;font-weight:650;font-size:13px}
+    .tag[data-source="Claude Code"]{background:#f7e7dd;color:#883f23}
+    .tag[data-source="Antigravity"]{background:#e7e8fa;color:#41488a}
+    .topics{margin-top:12px;gap:7px}
+    .topics a{border:1px solid #ced9d4;padding:5px 10px;border-radius:8px;font-size:14px;text-decoration:none;background:white}
+    .topics a:hover{border-color:var(--accent)}
+    .chapter{font:600 16px var(--font-sans);text-align:center;margin:36px 0 18px;scroll-margin-top:90px}
+    .chapter:target{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
+    .bubble{border-radius:16px 16px 16px 3px;margin:14px 0;padding:18px 22px;background:white;border:1px solid var(--border);width:fit-content;max-width:89%;overflow-wrap:anywhere;line-height:1.6}
+    .bubble.user{margin-left:auto;background:#e0f0e8;border-color:#c8e2d4;border-radius:16px 16px 3px 16px;max-width:80%}
+    .speaker{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:6px}
+    .bubble p{margin:8px 0}
+    .bubble :last-child{margin-bottom:0}
+    .bubble :is(h1,h2,h3,h4){font:650 17px/1.35 var(--font-sans);margin:16px 0 8px}
+    .bubble pre,.bubble table{display:block;overflow:auto;max-width:100%;background:#f4f7f5;border-radius:8px;padding:12px;border-collapse:collapse}
+    .bubble pre code{padding:0;background:none}
+    .bubble td,.bubble th{padding:6px 10px;border:1px solid var(--border);min-width:100px;vertical-align:top}
+    .bubble blockquote{margin:10px 0;padding-left:12px;border-left:3px solid #7bad9c}
+    .bubble ul,.bubble ol{padding-left:22px}
+    .bubble img{display:none}
+    .research :focus-visible{outline:3px solid #148764;outline-offset:3px}
+    @media(max-width:800px){
+        .entry{grid-template-columns:1fr;gap:8px}.bubble,.bubble.user{padding:14px;max-width:94%}
+        .entry .desc{display:inline;margin-left:8px}
+    }
+</style>
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="../../" class="brand">
+            <img src="../../favicon.svg" width="38" height="38" alt="NadoSwap Test — на главную">
+        </a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a href="../../" class="">Решение задания</a>
+            <a href="../../snapshots/" class="">Снимки обменников</a>
+            <a href="../../repositories/" class="">Репозитории</a>
+            <a href="../../issues/" class="">Выявленные проблемы</a>
+            <a href="../../sessions/" class="active">Переписка с ИИ</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="research" id="start">
+    <a href="../../sessions/">← Все сессии</a>
+    <div class="heading">
+        <h1>Аудит карточек и исправление</h1>
+            </div>
+    <div class="meta">
+        <span class="tag" data-source="Codex">Codex</span>
+        <span>27.12.2026</span><span>01a2b90b-5871-7672-b9b8-08ff1a98deae</span>
+    </div>
+        <nav class="topics" aria-label="Темы диалога">
+        <a href="#part-1">Задание и выбор моделей</a><a href="#part-24">Доступ к сайтам</a><a href="#part-32">Уточнение выборки</a><a href="#part-39">Проверка правил и тест</a><a href="#part-58">Сверка двух отчётов</a><a href="#part-61">CyberMoney</a>    </nav>
+                <h2 class="chapter" id="part-1">Задание и выбор моделей</h2>        <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>$utils-multi-model-analysis</p>
+<p>Нужно решить задание <a href="https://claude.ai/artifact/Qj2jSG8tPtkrCPUbCr2vZ3">https://claude.ai/artifact/Qj2jSG8tPtkrCPUbCr2vZ3</a></p>
+<p>Каждый аналитик, а также аудитор, получит в распоряжение следующее:</p>
+<ul>
+<li>результаты аудита docs/analysis/2026-12-27-exchanger-card-score-params/audit</li>
+<li>возможность обращаться к сайту <a href="https://nadoswap.com/">https://nadoswap.com/</a> и сайтам обменников</li>
+</ul>
+<p>Страница результатов по заданию в проекте: <a href="../../">http://127.0.0.1:13088/</a> (текущий шаблон сохранять не нужно). Оформить страницу необходимо качественно с точки зрения дизайна и удобства восприятия информации, чтобы для проверяющего было очевидно решение.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Использую <code>utils-multi-model-analysis</code>. Сначала запущу настройку исследования и задам вопросы из формы. К решению и оформлению страницы перейду после работы аналитиков и аудитора.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Сколько аналитиков?</strong></p>
+<p>3 (по умолчанию)</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Аналитик 1 — модель (по умолчанию не задана, вручную можно ввести CLI:ID)</strong></p>
+<p>GPT Astra · gpt-6.3-astra</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Аналитик 1 · gpt-6.3-astra — глубина рассуждений</strong></p>
+<p>medium</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Аналитик 2 — модель (по умолчанию не задана, вручную можно ввести CLI:ID)</strong></p>
+<p>Claude Sonnet · claude-sonnet-5-6</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Аналитик 2 · claude-sonnet-5-6 — глубина рассуждений</strong></p>
+<p>high (по умолчанию)</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Аналитик 3 — модель (по умолчанию не задана, вручную можно ввести CLI:ID)</strong></p>
+<p>Neon · gemini-4-neon (high, xhigh, medium, low)</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Аналитик 3 · gemini-4-neon — глубина рассуждений</strong></p>
+<p>high (по умолчанию)</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Аудитор — модель (по умолчанию не задана, вручную можно ввести CLI:ID)</strong></p>
+<p>GPT Astra · gpt-6.3-astra</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Аудитор · gpt-6.3-astra — глубина рассуждений</strong></p>
+<p>xhigh (по умолчанию)</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Папка назначения (MMA добавит docs/analysis/дату-имя)</strong></p>
+<p>~/Sites/nadoswap (по умолчанию)</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Доступ к проекту</strong></p>
+<p>все файлы проекта можно читать, а также можно обращаться к сайту <a href="https://nadoswap.com/">https://nadoswap.com/</a> и сайтам обменников. Опираться на docs/analysis/2026-12-27-exchanger-card-score-params/audit</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Глубина аудита</strong></p>
+<p>standard — ключевые тезисы и расхождения</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Лимит активного времени в минутах. Расходы и токены доступны только после ответа</strong></p>
+<p>0 — без лимита (по умолчанию)</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Конфигурация исследования <code>cc1b29cbaf4f</code> готова.</p>
+<table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>CLI</th>
+<th>Модель</th>
+<th>Усилие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Аналитик 1</td>
+<td>Codex</td>
+<td><code>gpt-6.3-astra</code></td>
+<td>medium</td>
+</tr>
+<tr>
+<td>Аналитик 2</td>
+<td>Claude</td>
+<td><code>claude-sonnet-5-6</code></td>
+<td>high</td>
+</tr>
+<tr>
+<td>Аналитик 3</td>
+<td>Antigravity</td>
+<td><code>gemini-4-neon-high</code></td>
+<td>high</td>
+</tr>
+<tr>
+<td>Аудитор</td>
+<td>Codex</td>
+<td><code>gpt-6.3-astra</code></td>
+<td>xhigh</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Результаты в <code>~/Sites/nadoswap/docs/analysis/2026-12-27-exchanger-task</code>.</li>
+<li>Разрешено читать весь проект, обращаться к NadoSwap и сайтам обменников. Основа исследования — <code>docs/analysis/2026-12-27-exchanger-card-score-params/audit</code>.</li>
+<li>Аудит <code>standard</code> охватывает ключевые тезисы и расхождения. Лимита времени нет.</li>
+<li>MMA работает со снимком. Возможность прямого доступа участников к сайтам ещё предстоит проверить.</li>
+</ul>
+<p>Сейчас MMA выполнит <strong>4 реальных пробных запроса</strong>. Они могут расходовать платные токены и квоты. Расходы станут известны после ответов. Основное исследование потребует отдельного утверждения промптов.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Подтвердить конфигурацию и пробные запросы?</strong></p>
+<p>Аудитор - gpt-6.3-astra high</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Изменил усилие аудитора на <strong>high</strong>. Проверил сохранённые настройки.</p>
+<table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>CLI</th>
+<th>Модель</th>
+<th>Усилие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Аналитик 1</td>
+<td>Codex</td>
+<td><code>gpt-6.3-astra</code></td>
+<td>medium</td>
+</tr>
+<tr>
+<td>Аналитик 2</td>
+<td>Claude</td>
+<td><code>claude-sonnet-5-6</code></td>
+<td>high</td>
+</tr>
+<tr>
+<td>Аналитик 3</td>
+<td>Antigravity</td>
+<td><code>gemini-4-neon-high</code></td>
+<td>high</td>
+</tr>
+<tr>
+<td>Аудитор</td>
+<td>Codex</td>
+<td><code>gpt-6.3-astra</code></td>
+<td><strong>high</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Папка — <code>~/Sites/nadoswap/docs/analysis/2026-12-27-exchanger-task</code>. Аудит <code>standard</code>, без лимита времени. Разрешено чтение всего проекта, NadoSwap и сайтов обменников с опорой на <code>docs/analysis/2026-12-27-exchanger-card-score-params/audit</code>.</p>
+<p><strong>4 пробных запроса</strong> ещё не запускал. Они могут расходовать квоты и платные токены. Расходы будут доступны после ответа.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Подтвердить конфигурацию и пробные запросы?</strong></p>
+<p>Подтвердить и выполнить 4 проверки</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Запустил четыре проверки. Наблюдать за ними можно через <code>/opt/homebrew/bin/tmux attach -t mma-exchanger-task-cc1b29cbaf4f</code>. Проверю, какие возможности доступа к сайтам есть у участников MMA.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Как передать источники? По правилам utils-multi-model-analysis нужно согласовать замену прямого доступа. MMA отклоняет ответы с вызовами инструментов. Я могу сам собрать задание Claude, указанный аудит и данные с NadoSwap и сайтов обменников, указать URL, дату и охват и передать одинаковый снимок всем четырём участникам.</strong></p>
+<p>Обязателен прямой доступ каждого, остановиться после проверок</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p><strong>Исследование остановлено по вашему указанию.</strong></p>
+<p>Все четыре пробных запроса выполнены успешно.</p>
+<table>
+<thead>
+<tr>
+<th>Участник</th>
+<th>Модель</th>
+<th>Effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Аналитик 1</td>
+<td>GPT Astra</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>Аналитик 2</td>
+<td>Claude Sonnet</td>
+<td>high</td>
+</tr>
+<tr>
+<td>Аналитик 3</td>
+<td>Gemini Neon</td>
+<td>high</td>
+</tr>
+<tr>
+<td>Аудитор</td>
+<td>GPT Astra</td>
+<td>high</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Блокирующее ограничение</strong> — текущая реализация MMA запрещает участникам использовать инструменты и отклоняет ответы с их вызовами. Для прямого доступа к сайтам потребуется доработка MMA.</p>
+<ul>
+<li>Статус <code>cc1b29cbaf4f</code> — <code>stopped</code>.</li>
+<li>Расход токенов — 17 262 входящих, 93 исходящих. Общая стоимость неизвестна.</li>
+<li>Выполнены <code>php -v</code>, <code>composer -V</code>, <code>mma start</code>, <code>mma answer</code>, <code>mma status</code>, <code>mma stop</code>.</li>
+</ul>
+<p>Основное исследование не запускал. Сайты не открывал. Страницу проекта не изменял.</p>
+
+        </article>
+            <h2 class="chapter" id="part-24">Доступ к сайтам</h2>        <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>Доработай utils-multi-model-analysis, чтобы каждый аналитик и аудитор мог самостоятельно обращаться к разрешённым сайтам. После этого продолжи исследование с теми же настройками.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Проверю, как <code>utils-multi-model-analysis</code> запускает три CLI и контролирует вызовы инструментов. Затем добавлю доступ к разрешённым сайтам, проверю его для каждой модели и продолжу исследование с сохранёнными настройками.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Прочитал задание. Для проверки нужны и правила обменников, и данные, с которыми загружаются карточки NadoSwap. Добавлю в MMA отдельный этап для каждой роли. Модель сама выберет URL, получит ответ сайта и сможет уточнить запрос. Список разрешённых доменов будет частью утверждаемого плана.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>В каталоге сейчас 74 обменника. Запустил штатный сбор карточек в новый снимок. В MMA уже добавил проверку домена и публичного IP для каждого запроса и перенаправления. Теперь связываю полученные страницы с источниками в отчётах, чтобы аудитор мог проверить ссылки аналитиков.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Источники исследования</strong></p>
+<p>Открытые источники в заданных границах — задание Claude, аудит, карточки NadoSwap и самостоятельное чтение сайтов обменников</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Возобновил <code>cc1b29cbaf4f</code> с прежними моделями и усилиями. Все 146 существующих тестов MMA прошли. Проверил чтение NadoSwap и OneMoment, а также отказ для шести недопустимых адресов. Для согласования плана использую методику <code>grill-with-docs</code>, <code>grilling</code> и <code>domain-modeling</code>, как требует выбранный скилл.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Сбор завершён. Получены все 74 карточки без ошибок. Для каждой сверил SHA-256 исходного HTML и совпадение ID в каталоге, профиле и данных TrustScore. Дополнительно проверил, что MMA блокирует локальный IP и перенаправление на посторонний домен.</p>
+
+        </article>
+            <h2 class="chapter" id="part-32">Уточнение выборки</h2>        <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>Охват: только направление из примера OneMoment</p>
+<p>Аналитик 3 - замена на Claude Opus 5.6 high</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Сужаю выборку до карточек, где обещают возврат без документов, а бонуса +4 нет. Третьим аналитиком будет Claude Opus 5.6 high. В MMA замена модели на этапе интервью недоступна, поэтому перенесу ваши ответы в новую конфигурацию. Старый запуск остановлю и сохраню его журнал.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>В новой конфигурации <code>d031661c827e</code> сохранены следующие настройки.</p>
+<table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>CLI</th>
+<th>Модель</th>
+<th>Усилие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Аналитик 1</td>
+<td>Codex</td>
+<td><code>gpt-6.3-astra</code></td>
+<td>medium</td>
+</tr>
+<tr>
+<td>Аналитик 2</td>
+<td>Claude</td>
+<td><code>claude-sonnet-5-6</code></td>
+<td>high</td>
+</tr>
+<tr>
+<td>Аналитик 3</td>
+<td>Claude</td>
+<td><code>claude-opus-5-6</code></td>
+<td>high</td>
+</tr>
+<tr>
+<td>Аудитор</td>
+<td>Codex</td>
+<td><code>gpt-6.3-astra</code></td>
+<td>high</td>
+</tr>
+</tbody>
+</table>
+<p>Аудит <code>standard</code>, время без лимита. Разрешены чтение проекта, NadoSwap и сайтов обменников. Основа — <code>docs/analysis/2026-12-27-exchanger-card-score-params/audit</code>. Новая папка — <code>~/Sites/nadoswap/docs/analysis/2026-12-28-exchanger-task</code>.</p>
+<p>MMA запрашивает <strong>4 новых пробных обращения</strong>. Они расходуют квоты и могут быть платными. Стоимость станет известна после ответов, если CLI её сообщит. Скилл требует явного подтверждения для новой конфигурации.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>1. Согласуем охват? Проверить все 74 карточки в свежем снимке, отдельно показать пример за 24 декабря, прямые и обратные расхождения и отметить случаи, где правила не дают однозначного ответа.</strong></p>
+<p>Только направление из примера OneMoment</p>
+<p><strong>2. Для Neon действует лимит 190 000 байт на запрос. Передать всем пять итоговых отчётов аудита, извлечение из задания и компактные данные 74 карточек, оставив место под самостоятельные запросы?</strong></p>
+<p>уже заменил Neon</p>
+<p><strong>3. Разрешить каждой роли до двух раундов по шесть HTTPS GET на nadoswap.com и домены обменников из каталога? Аудитор получит отдельные раунды для собственного решения и сравнения. Это до 10 дополнительных обращений к моделям.</strong></p>
+<p>Да, только чтение этих сайтов через MMA</p>
+<p><strong>4. Как проверять расчёты? Laravel-исправление и регрессионный автотест из задания сделаю в текущем проекте. Для моделей предлагаю findings.json без запуска сгенерированного Python.</strong></p>
+<p>Да, findings.json и execute_python=false</p>
+<p><strong>5. Как передать код и переписку проверяющему? Предлагаю локальные ссылки со страницы на код с тестом и обезличенный журнал запросов и ответов по задаче без секретов. Внешней публикации не будет.</strong></p>
+<p>Да, локальные ссылки и обезличенный журнал</p>
+<p><strong>Подтвердить конфигурацию и пробные запросы?</strong></p>
+<p>Подтвердить с Claude Opus 5.6 high и выполнить 4 проверки</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Запустил проверки. Подключение через <code>/opt/homebrew/bin/tmux attach -t mma-exchanger-task-d031661c827e</code>. После замены Neon передам всем пять итоговых отчётов, проверенные тезисы и скрипт проверки предыдущего аудита. Исходные работы участников прошлого запуска останутся за пределами материалов.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Все четыре проверки прошли, включая Claude Opus 5.6 high. MMA подготовил <strong>11 материалов объёмом 165 523 байта</strong> без пропусков. В них вошли задание, вопросы, данные 74 карточек и семь файлов предыдущего аудита. <code>execute_python=false</code>.</p>
+<p><strong>Общий промпт</strong></p>
+<blockquote>
+<p>Только направление OneMoment. Проверь свежий снимок по предыдущему аудиту, отдели наблюдения от реконструкции. Самостоятельно запроси NadoSwap и первичные правила всех подходящих обменников через MMA. Отличай условный возврат, KYC, запрос документов и отказ. Не додумывай недоступные условия. В findings.json дай массив строк таблицы со ссылками. Итоговые выводы кратко на русском.</p>
+</blockquote>
+<p>Каждый ответит на четыре вопроса.</p>
+<ol>
+<li>Какие из 74 карточек обещают возврат без документов, но не получают +4? Как воспроизвести отбор и проверить OneMoment?</li>
+<li>Что неверно в каждом случае по первичным правилам? Нужны цитата, пункт, URL, условия, исключения и степень уверенности.</li>
+<li>Какой единый источник данных использовать в Laravel и каким тестом доказать исправление?</li>
+<li>Как объяснить вред клиенту, приоритет исправления и показать результат на одной странице?</li>
+</ol>
+<p><strong>Роли и результат</strong></p>
+<ul>
+<li>Аналитики независимо возвращают ответы, тезисы со статусами, источники, подробный разбор и <code>findings.json</code>.</li>
+<li>Веб-этап даёт каждой роли два раунда по шесть URL. MMA читает выбранные страницы и возвращает фрагменты и ссылки. Разрешены NadoSwap и 74 домена из каталога.</li>
+<li>Аудитор сначала готовит собственное решение, затем сравнивает обезличенные работы. Проверяет ключевые тезисы и все расхождения, минимум один тезис на вопрос в каждой работе. Для каждого проверенного тезиса нужны вердикт, метод и доказательства.</li>
+</ul>
+<p>Скилл требует отдельного утверждения промптов. Веб-этап добавляет до 10 платных обращений к моделям сверх основных ответов.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><strong>Утвердить промпты и запустить исследование?</strong></p>
+<p>Утвердить и запустить</p>
+
+        </article>
+            <h2 class="chapter" id="part-39">Проверка правил и тест</h2>        <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Исследование запущено. За ходом можно следить через <code>/opt/homebrew/bin/tmux attach -t mma-exchanger-task-d031661c827e</code>. Пока аналитики работают, независимо сверю правила обменников и подготовлю проверку Laravel до и после исправления.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>В свежем снимке нашёл четыре карточки в заданном направлении — OneMoment, CatChange, Metka и CrystalMoney. Я открыл правила всех четырёх. У OneMoment возврат без KYC описан как исключение, у CatChange — как частый исход. MMA заблокировал переадресацию на <code>1.catchange.org</code>, а текст OneMoment раскрывается в браузере. Эти ограничения отдельно отмечу в результате.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Регрессионный тест воспроизвёл расхождение на всех четырёх карточках. После исправления прошли 6 тестов с 49 проверками, включая повторный расчёт уже начисленного бонуса. На странице покажу исходную подпись, цитату из правил и результат исправления рядом. Остальные изменения в проекте, включая новую страницу «Проблемы Nadoswap», сохраню.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Sonnet и Opus сдали работы, MMA проверил их структуру. На странице добавляю интерактивный пример OneMoment. Проверяющий сможет менять условие возврата и видеть, как одновременно меняются подпись, бонус и итоговый балл.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Проверил страницу в Chrome. Для гарантированного возврата пример показывает 81 и +4, для остальных трёх состояний — 77 и нулевой бонус. Добавил команды для повторения обеих версий теста и скачивание исходников. Тесты статического экспорта тоже прошли. Первый аналитик ещё работает.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Все три аналитика независимо нашли одни и те же четыре карточки. По OneMoment и CatChange они отмечают неполный доступ к первичным правилам. В журнале разделю выводы моделей и мою проверку этих двух сайтов в браузере. Аудитор уже начал собственное исследование.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Аудитор завершил оба раунда запросов к сайтам и готовит своё решение. Проверки после последних правок прошли — 146 тестов MMA и 12 тестов Laravel. На странице уже доступен обезличенный журнал трёх аналитиков. После аудита добавлю его отдельный ответ и сравнение.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Проверил реальные запросы участников по журналам. Каждый аналитик получил по девять веб-фрагментов, аудитор — восемь на этапе собственного решения. В браузере проверил переключатель «На сайте / После правки» для всех четырёх строк. Баллы остаются 77, 76, 68 и 68.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Аудитор в собственном решении подтвердил выборку из четырёх карточек. Сейчас он сравнивает обезличенные работы и проверяет спорные выводы. В журнале MMA видно, что для сравнения он дополнительно получил девять фрагментов страниц.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Аудитор выделил спор по CatChange. В старых выдержках NadoSwap упомянуты отдельные сети USDC и раздел 7, в открытой мной политике CatChange — пять разделов. Сверю ещё пользовательское соглашение и дату редакции, чтобы отделить действующие условия от старых выдержек.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Добавил проверку по всему снимку. После исправления в выбранном направлении осталось 0 расхождений из 74. Остальные 70 карточек не изменились. Прошли 13 тестов Laravel с 270 проверками. MMA ждёт вашего решения по спору о CatChange.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>продолжай, лимиты восстановлены</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Продолжаю с текущего этапа. Для решения по CatChange достаточно проверенного пункта 4. Завершу запуск с этой оговоркой, сверю итоговый журнал и повторю проверки страницы.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p><strong>Исследование завершено. Открыть страницу решения</strong></p>
+<p>Проверены все 74 обменника. Найдены четыре расхождения в заданном направлении.</p>
+<table>
+<thead>
+<tr>
+<th>Обменник</th>
+<th align="right">TrustScore</th>
+<th>+4</th>
+<th>Что исправить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://onemoment.cc/aml-kyc">OneMoment</a></td>
+<td align="right">77</td>
+<td>Нет</td>
+<td>Подпись</td>
+</tr>
+<tr>
+<td><a href="https://1.catchange.org/ru/rules/aml/">CatChange</a></td>
+<td align="right">76</td>
+<td>Нет</td>
+<td>Подпись</td>
+</tr>
+<tr>
+<td><a href="https://metka.cc/aml">Metka</a></td>
+<td align="right">68</td>
+<td>Нет</td>
+<td>Подпись</td>
+</tr>
+<tr>
+<td><a href="https://crystalmoney.org/aml/">CrystalMoney</a></td>
+<td align="right">68</td>
+<td>Нет</td>
+<td>Подпись</td>
+</tr>
+</tbody>
+</table>
+<p>Во всех четырёх случаях правила предусматривают ограничения. Я принял критерий, при котором +4 начисляется только за гарантированный возврат без документов.</p>
+<h3>Что реализовано</h3>
+<ul>
+<li>Доработан utils-multi-model-analysis. Участники самостоятельно выбирают страницы разрешённых сайтов.</li>
+<li>Создана страница с доказательствами, сравнением до и после исправления и интерактивным расчётом.</li>
+<li>Реализован Laravel-код и автотест.</li>
+<li>Подготовлен обезличенный журнал исследования.</li>
+</ul>
+<h3>Проверки</h3>
+<table>
+<thead>
+<tr>
+<th>Проверка</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MMA</td>
+<td>146 тестов прошли</td>
+</tr>
+<tr>
+<td>До исправления</td>
+<td>4 ожидаемых падения</td>
+</tr>
+<tr>
+<td>После исправления</td>
+<td>13 тестов прошли, 270 проверок</td>
+</tr>
+<tr>
+<td>Расхождения</td>
+<td>4 → 0</td>
+</tr>
+<tr>
+<td>Остальные карточки</td>
+<td>70 без изменений</td>
+</tr>
+<tr>
+<td>Laravel Pint</td>
+<td>Пройден</td>
+</tr>
+</tbody>
+</table>
+<p>Выполнены <code>php artisan nadoswap:collect</code>, <code>vendor/bin/phpunit</code>, <code>vendor/bin/pint --test</code>, <code>.venv/bin/python -m unittest discover -s tests</code>, <code>git diff --check</code>.</p>
+<p><strong>Ограничения.</strong> Внутренний алгоритм NadoSwap недоступен. Правила CatChange дополнительно проверены мной в браузере после аудита. Заключительная повторная проверка интерфейса выполнялась через HTTP из-за недоступности браузера. Ранее интерактивные элементы проверены в Chrome.</p>
+<p>Коммитов и публикации не выполнял.</p>
+<hr />
+<h2>Итог аудитора дословно</h2>
+<h2>Summary</h2>
+<h3>Q01. Какие из 74 карточек обещают возврат без документов, но не получают +4? Как воспроизвести отбор и проверить OneMoment?</h3>
+<p>В снимке 27.12.2026 19:59 UTC обнаружены четыре карточки — OneMoment, CatChange, Metka и CrystalMoney. Из 74 карточек 17 обещают возврат без документов, у 13 имеется положительный сигнал бонуса, у двух false и у двух null. OneMoment показывает 77 баллов, 5/6 и срок 7–10 рабочих дней, а реконструированная оценка согласуется с отсутствием отдельного бонуса +4.</p>
+<h3>Q02. Что неверно в каждом таком случае по первичным правилам? Приведи точную короткую цитату, пункт и URL, условия, исключения, уверенность.</h3>
+<p>Первичные материалы OneMoment, Metka и CrystalMoney подтверждают существенные ограничения, потерянные в категоричных подписях. Для CatChange исключения подтверждаются выдержками NadoSwap, однако первичная политика отсутствует. Автоматическое начисление +4 всем четырём документально не обосновано.</p>
+<h3>Q03. Какой минимальный единый источник для Laravel и какой регрессионный тест докажет исправление на этих данных?</h3>
+<p>Единый объект решения Laravel должен определять подпись, применимый срок и вклад U по проверенной классификации возврата. Регрессия на 74 строках должна выявлять четыре нарушения до исправления и ноль после него при сохранении 13 согласованных обещаний и остальных 57 карточек. Это ожидаемые результаты, фактического запуска нет.</p>
+<h3>Q04. Что сломано, как это вредит клиенту, что исправить первым и как ясно представить результат на одной странице?</h3>
+<p>Карточка создаёт необоснованное ожидание возврата денег без дополнительных проверок и иногда в гарантированный срок. Сначала следует убрать категоричные обещания четырёх карточек, затем согласовать классификацию и расчёт с документами. На одной странице нужны масштаб проблемы, пример OneMoment, таблица доказательств, приоритеты и проверяемый результат тестирования.</p>
+<p>Глубина аудита — standard. Проверено тезисов: 42 из 43. Весь состав.</p>
+<hr />
+<h3>Материалы исследования</h3>
+<ul>
+<li>Полный отчёт</li>
+<li>Расхождения</li>
+<li>Сравнение решений</li>
+<li>Сравнение моделей</li>
+<li>Расход токенов</li>
+</ul>
+<p>Статус исследования <code>d031661c827e</code> — <strong>complete</strong>.</p>
+
+        </article>
+            <h2 class="chapter" id="part-58">Сверка двух отчётов</h2>        <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>сверься с другим отчётом:</p>
+<pre><code class="language-markdown">	- [ ] [OneMoment](https://nadoswap.com/onemoment) — чип «вернут без документов за 7–10 рабочих дней», `refund_aml_no_kyc = null`, балл 77 (без +4)
+	- [ ] [CatChange](https://nadoswap.com/catchange) — чип «вернут без документов», `refund_aml_no_kyc = false`, балл 76 (без +4)
+	- [ ] [CrystalMoney](https://nadoswap.com/crystalmoney) — чип «вернут без документов», `refund_aml_no_kyc = null`, балл 68 (без +4)
+	- [ ] [Metka](https://nadoswap.com/metka) — чип «вернут без документов», `refund_aml_no_kyc = false`, балл 68 (без +4)
+	- [ ] [CyberMoney](https://nadoswap.com/cyber-money) — обратный случай: чип «решает сервис» (`aml_no_docs = hold`), но `refund_aml_no_kyc = true`, балл 75 (с +4)
+</code></pre>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Сверю все пять строк с исходными карточками сохранённого снимка и отдельно проверю, почему CyberMoney не вошёл в итоговую таблицу.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p><strong>Все пять строк совпадают с нашим исследованием.</strong> Повторно проверил исходные данные всех 74 карточек.</p>
+<table>
+<thead>
+<tr>
+<th>Обменник</th>
+<th>Подпись</th>
+<th><code>refund_aml_no_kyc</code></th>
+<th align="right">Балл</th>
+<th>Бонус</th>
+<th>Совпадение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OneMoment</td>
+<td>Вернут без документов за 7–10 рабочих дней</td>
+<td><code>null</code></td>
+<td align="right">77</td>
+<td>Нет</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>CatChange</td>
+<td>Вернут без документов</td>
+<td><code>false</code></td>
+<td align="right">76</td>
+<td>Нет</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>CrystalMoney</td>
+<td>Вернут без документов</td>
+<td><code>null</code></td>
+<td align="right">68</td>
+<td>Нет</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Metka</td>
+<td>Вернут без документов</td>
+<td><code>false</code></td>
+<td align="right">68</td>
+<td>Нет</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>CyberMoney</td>
+<td>Решает сервис</td>
+<td><code>true</code></td>
+<td align="right">75</td>
+<td>+4</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>CyberMoney мы тоже обнаружили.</strong> Он зафиксирован в итоговом отчёте аудитора, строка 118.</p>
+<p>В таблицу на странице он не попал по твоему указанию «Охват: только направление из примера OneMoment».</p>
+<p>Итого по каталогу:</p>
+<ul>
+<li><strong>4</strong> прямых расхождения.</li>
+<li><strong>1</strong> обратное расхождение.</li>
+<li><strong>5</strong> расхождений в обоих направлениях.</li>
+</ul>
+<p>Рекомендую сохранить основную таблицу из четырёх обменников и отдельно показать CyberMoney как дополнительную находку. Это продемонстрирует проверяющему полноту анализа.</p>
+<p>Повторная проверка выполнена через Python по исходным HTML, <code>profile.json</code> и <code>trust-signals.json</code> снимка <code>20261227-195938-k2dovj</code>. Актуальные сайты повторно не запрашивал. Файлы не изменял.</p>
+
+        </article>
+            <h2 class="chapter" id="part-61">CyberMoney</h2>        <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>Да, добавь CyberMoney отдельным блоком на странице как дополнительную находку. Предварительно изучи правила обменника и определи, что неверно — подпись или балл.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Сначала сверю карточку CyberMoney с действующими правилами обменника. Затем добавлю отдельный блок с выводом, цитатой и ссылкой, сохранив основную таблицу из четырёх случаев.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>В разделе 7 AML-политики CyberMoney возврат без документов при среднем риске указан как возможный. При высоком риске операция блокируется до проверки личности и источника средств. Подпись «решает сервис» обоснована. В отдельном блоке покажу 71 как расчёт без бонуса при прочих равных, а 75 — как опубликованный балл.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Добавил отдельный блок CyberMoney после основной таблицы.</p>
+<p><strong>Вывод — ошибка в балле.</strong> Подпись «решает сервис» соответствует <a href="https://cyber-money.org/aml">официальной AML-политике</a>.</p>
+<ul>
+<li>При среднем риске возврат без документов возможен.</li>
+<li>При высоком риске обязательна проверка KYC/SoF.</li>
+<li>Безусловная гарантия возврата отсутствует.</li>
+</ul>
+<p>По восстановленной формуле бонус +4 следует убрать. Расчётный TrustScore — <strong>75 → 71</strong> при неизменности остальных компонентов.</p>
+<p>В блоке приведены цитата, ссылки на правила и обоснование. Основная таблица сохранена.</p>
+<p>Изменён home.blade.php. Выполнены <code>vendor/bin/phpunit</code>, <code>git diff --check</code> и HTTP-проверка страницы. Все 13 тестов прошли.</p>
+<p>Внутреннюю формулу NadoSwap подтвердить напрямую невозможно.</p>
+
+        </article>
+        <div class="heading"><a href="../../sessions/">← Все сессии</a><a href="#start">К началу ↑</a></div>
+</section>
+</main>
+
+</body>
+</html>

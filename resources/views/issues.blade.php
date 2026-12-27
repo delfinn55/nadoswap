@@ -1321,7 +1321,7 @@
     <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Предыдущий скриншот">‹</button>
     <div class="lightbox__panel">
         <div class="lightbox__stage">
-            <img class="lightbox__img" id="lightbox-img" src="" alt="">
+            <img class="lightbox__img" id="lightbox-img" alt="">
         </div>
         <div class="lightbox__caption" id="lightbox-caption"></div>
     </div>

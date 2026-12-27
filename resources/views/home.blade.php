@@ -246,12 +246,15 @@
     <section id="code" style="scroll-margin-top:90px">
         <div class="section-head"><h2>Код и проверка</h2></div>
         <p>На реконструкции старой логики тест упал на четырёх карточках. После исправления все семь тестов прошли. Расхождений в этом направлении осталось 0 из 74. Другие 70 карточек не изменились.</p>
-        <p class="note">Самостоятельный пример на Laravel. Для запуска из корня проекта используйте <code>vendor/bin/phpunit tests/Unit/AmlRefundTest.php</code>.</p>
         <details>
             <summary>Как повторить проверку до и после</summary>
-            <p>В первом запуске PHPUnit подставит прежнюю логику чтения двух полей. Во втором он загрузит исправленный класс. Обе команды проверяют один снимок без обращения к сети и базе данных.</p>
-            <pre>vendor/bin/phpunit --bootstrap tests/Fixtures/AmlRefundBefore.inc --filter test_conditional_refund tests/Unit/AmlRefundTest.php
-vendor/bin/phpunit tests/Unit/AmlRefundTest.php</pre>
+            <p>Запустите команды по отдельности в терминале из корня проекта с установленными зависимостями. Они используют один сохранённый снимок из 74 карточек (<code>tests/Fixtures/aml-20261227.json</code>) и работают без сети и базы данных.</p>
+            <p><strong>1. До исправления — реконструкция по сохранённому снимку.</strong> Параметр <code>--bootstrap</code> подставляет реализацию из <code>AmlRefundBefore.inc</code>. Она берёт подпись из карточки, а бонус +4 определяет отдельно по полю <code>kyc_refund_aml_no_kyc</code>. Эта модель воспроизводит поведение, видимое в снимке. Git остаётся на текущем коммите.</p>
+            <pre><code>vendor/bin/phpunit --bootstrap tests/Fixtures/AmlRefundBefore.inc --filter test_conditional_refund tests/Unit/AmlRefundTest.php</code></pre>
+            <p><strong>Ожидаемый результат — 4 падения.</strong> Фильтр запускает один тест на четырёх карточках. Например, у OneMoment прежняя подпись обещает возврат без документов за 7–10 рабочих дней, а тест ожидает «Возврат без документов возможен при определённых условиях».</p>
+            <p><strong>2. После исправления — текущая реализация.</strong> Без подстановки PHPUnit загружает исправленный <code>AmlRefund</code> и выполняет все тесты из файла.</p>
+            <pre><code>vendor/bin/phpunit tests/Unit/AmlRefundTest.php</code></pre>
+            <p><strong>Ожидаемый результат — 7 тестов проходят.</strong> На четырёх карточках подпись указывает на условия возврата, бонус остаётся нулевым, а TrustScore сохраняется. Остальные 70 карточек остаются без изменений.</p>
         </details>
         <div class="proof">
             @foreach($sources as $file)

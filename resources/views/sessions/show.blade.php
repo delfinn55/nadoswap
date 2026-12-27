@@ -16,11 +16,21 @@
     <nav class="topics" aria-label="Темы диалога">
         @foreach($entry['parts'] as $n => $part)<a href="#part-{{ $n }}">{{ $part }}</a>@endforeach
     </nav>
+    @php
+        // Resolve references from the original workstation without changing the transcript files.
+        $links = [
+            'href="http://127.0.0.1:13088/"' => 'href="'.e($navUrls['home'] ?? route('home')).'"',
+            'href="http://127.0.0.1:13088/multi-model-analysis"' => 'href="'.e($navUrls['multi_model_analysis'] ?? route('multi-model-analysis')).'"',
+            'href="docs/knowledge/' => 'href="https://github.com/delfinn55/nadoswap/blob/main/docs/knowledge/',
+            'href="resources/views/' => 'href="https://github.com/delfinn55/nadoswap/blob/main/resources/views/',
+            '<a href="~/Downloads/NadoSwap/2.%20trustscore-analysis">NadoSwap</a>' => '<code>NadoSwap</code>',
+        ];
+    @endphp
     @foreach($messages as $message)
         @if($message['part'])<h2 class="chapter" id="part-{{ $message['number'] }}">{{ $message['part'] }}</h2>@endif
         <article class="bubble {{ $message['role'] }}">
             <div class="speaker">{{ $message['role'] === 'user' ? 'Пользователь' : $entry['source'] }}</div>
-            {!! Illuminate\Support\Str::markdown($message['text'], ['html_input' => 'escape', 'allow_unsafe_links' => false]) !!}
+            {!! strtr(Illuminate\Support\Str::markdown($message['text'], ['html_input' => 'escape', 'allow_unsafe_links' => false]), $links) !!}
         </article>
     @endforeach
     <div class="heading"><a href="{{ $navUrls['sessions'] ?? route('research.index') }}">← Все сессии</a><a href="#start">К началу ↑</a></div>

@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <title>OneMoment и проверка гипотезы · NadoSwap</title>
+    <style>
+        :root {
+            --bg: #fbf7ec;
+            --surface: #fffdf7;
+            --surface-alt: #f4eee0;
+            --surface-hover: #f7f1e3;
+            --border: #e5dec9;
+            --border-strong: #d5ccb3;
+            --text: #2e3438;
+            --heading: #263036;
+            --muted: #6f6a5c;
+            --accent: #8c5a2b;
+            --accent-hover: #734820;
+            --accent-soft: #f2e8d5;
+            --accent-ring: rgba(140, 90, 43, 0.18);
+            --code-bg: #f3ecdc;
+            --pos-bg: #e7f0e4;
+            --pos-text: #2f5c37;
+            --neu-bg: #f1ebdd;
+            --neu-text: #595448;
+            --neg-bg: #f6e3df;
+            --neg-text: #8c342b;
+            --warn-bg: #f8eccf;
+            --warn-text: #865718;
+            --font-serif: Georgia, serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        * { box-sizing: border-box; }
+        html { scrollbar-gutter: stable; }
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.53;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3 {
+            color: var(--heading);
+            font-family: var(--font-serif);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.88em;
+            background: var(--code-bg);
+            color: var(--heading);
+            padding: 1px 6px;
+            border-radius: 5px;
+        }
+        a {
+            color: var(--accent);
+        }
+        a:hover {
+            color: var(--accent-hover);
+        }
+        .report-select {
+            appearance: none;
+            display: block;
+            min-width: 0;
+            max-width: 100%;
+            min-height: 46px;
+            padding: 10px 40px 10px 14px;
+            border: 1px solid #9db7ab;
+            border-radius: 8px;
+            background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='m4 7 5 5 5-5' fill='none' stroke='%23006c55' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+            color: var(--heading);
+            font: inherit;
+            line-height: 1.4;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+        .report-select:is(:hover, :focus-visible, :open) { border-color: var(--accent); }
+        .report-select option {
+            color: var(--heading);
+            background: var(--surface);
+            font: inherit;
+        }
+        .report-select option:checked {
+            background: #e7eddf;
+            color: var(--accent-hover);
+            font-weight: 600;
+        }
+        @supports (appearance: base-select) {
+            @media (forced-colors: none) {
+                .report-select, .report-select::picker(select) { appearance: base-select; }
+                .report-select::picker-icon { display: none; }
+                .report-select::picker(select) {
+                    inline-size: anchor-size(width);
+                    min-inline-size: 0;
+                    margin-block: 5px;
+                    padding: 5px;
+                    background: var(--surface);
+                    border: 1px solid var(--border-strong);
+                    border-radius: 12px;
+                    box-shadow: 0 8px 24px #152f2c1a;
+                }
+                .report-select option {
+                    padding: 10px;
+                    min-height: 44px;
+                    border-radius: 7px;
+                    gap: 8px;
+                    white-space: normal;
+                    cursor: pointer;
+                }
+                .report-select option::checkmark { order: 1; margin-left: auto; color: var(--accent); }
+                .report-select option:not(:checked):hover { background: var(--surface-hover); }
+                .report-select option:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+            }
+        }
+        @media (forced-colors: active) {
+            .report-select { appearance: auto; background-image: none; padding-right: 10px; }
+        }
+        .topbar {
+            --border: #e5dec9;
+            --muted: #516662;
+            --heading: #152f2c;
+            --surface-alt: #e7eddf;
+            --accent-hover: #034339;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(251, 247, 236, 0.94);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+        .topbar-inner {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 28px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .brand {
+            display: grid;
+            place-items: center;
+            flex: 0 0 44px;
+            height: 44px;
+            border-radius: 12px;
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav a {
+            display: inline-flex;
+            align-items: center;
+            height: 34px;
+            padding: 0 13px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            text-decoration: none;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .nav a:hover {
+            color: var(--heading);
+            background: var(--surface-alt);
+        }
+        .nav a.active {
+            color: var(--accent-hover);
+            background: var(--accent-soft);
+        }
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 26px 28px 48px;
+        }
+        @media (max-width: 920px) {
+            .topbar { position: static; }
+            .topbar-inner {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 10px 16px 8px;
+                gap: 4px 16px;
+            }
+            .nav {
+                flex-wrap: wrap;
+                gap: 4px;
+                margin-left: -7px;
+            }
+            .nav a {
+                padding: 0 7px;
+                font-size: 13px;
+            }
+        }
+        @media (max-width: 560px) {
+            .nav {
+                width: 100%;
+            }
+            .container {
+                padding: 22px 16px 40px;
+            }
+        }
+    </style>
+    <style>
+    :root{--heading:#152f2c;--text:#223d37;--accent:#006c55;--accent-hover:#044337;--muted:#516662;--border:#d9dfd9;--surface-alt:#e8eee9;--code-bg:#e5eee9}
+    .container{max-width:1220px}
+    .research{max-width:1000px;margin:12px auto 48px}
+    .research a{text-underline-offset:3px}
+    .heading,.tools,.topics,.meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+    .heading{justify-content:space-between;margin:20px 0 12px}
+    .heading h1{font:normal clamp(32px,4vw,52px)/1.1 var(--font-serif);letter-spacing:-.035em;margin:0;flex:1 1 450px}
+    .download{background:var(--accent);color:white;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600}
+    .download:hover{background:var(--accent-hover);color:white}
+    .meta,.desc{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+    .tools{margin:24px 0 16px}
+    .tools input{flex:1 1 230px;min-width:0;min-height:46px;background:var(--surface);color:var(--heading);border:1px solid #9db7ab;border-radius:8px;padding:10px 14px;font:inherit;line-height:1.4}
+    .tools select{flex:0 1 200px;background-color:var(--surface)}
+    @media(max-width:520px){.tools select{flex-basis:100%}}
+    .entry{display:grid;grid-template-columns:155px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--border)}
+    .entry[hidden]{display:none}
+    .entry h2{margin:0;font:650 20px/1.3 var(--font-sans)}
+    .entry h2 a{color:var(--heading);text-decoration:none}
+    .entry h2 a:hover{text-decoration:underline}
+    .tag{display:inline-block;padding:4px 10px;border-radius:6px;background:#dceee5;color:#005943;font-weight:650;font-size:13px}
+    .tag[data-source="Claude Code"]{background:#f7e7dd;color:#883f23}
+    .tag[data-source="Antigravity"]{background:#e7e8fa;color:#41488a}
+    .topics{margin-top:12px;gap:7px}
+    .topics a{border:1px solid #ced9d4;padding:5px 10px;border-radius:8px;font-size:14px;text-decoration:none;background:white}
+    .topics a:hover{border-color:var(--accent)}
+    .chapter{font:600 16px var(--font-sans);text-align:center;margin:36px 0 18px;scroll-margin-top:90px}
+    .chapter:target{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
+    .bubble{border-radius:16px 16px 16px 3px;margin:14px 0;padding:18px 22px;background:white;border:1px solid var(--border);width:fit-content;max-width:89%;overflow-wrap:anywhere;line-height:1.6}
+    .bubble.user{margin-left:auto;background:#e0f0e8;border-color:#c8e2d4;border-radius:16px 16px 3px 16px;max-width:80%}
+    .speaker{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:6px}
+    .bubble p{margin:8px 0}
+    .bubble :last-child{margin-bottom:0}
+    .bubble :is(h1,h2,h3,h4){font:650 17px/1.35 var(--font-sans);margin:16px 0 8px}
+    .bubble pre,.bubble table{display:block;overflow:auto;max-width:100%;background:#f4f7f5;border-radius:8px;padding:12px;border-collapse:collapse}
+    .bubble pre code{padding:0;background:none}
+    .bubble td,.bubble th{padding:6px 10px;border:1px solid var(--border);min-width:100px;vertical-align:top}
+    .bubble blockquote{margin:10px 0;padding-left:12px;border-left:3px solid #7bad9c}
+    .bubble ul,.bubble ol{padding-left:22px}
+    .bubble img{display:none}
+    .research :focus-visible{outline:3px solid #148764;outline-offset:3px}
+    @media(max-width:800px){
+        .entry{grid-template-columns:1fr;gap:8px}.bubble,.bubble.user{padding:14px;max-width:94%}
+        .entry .desc{display:inline;margin-left:8px}
+    }
+</style>
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="../../" class="brand">
+            <img src="../../favicon.svg" width="38" height="38" alt="NadoSwap Test — на главную">
+        </a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a href="../../" class="">Решение задания</a>
+            <a href="../../snapshots/" class="">Снимки обменников</a>
+            <a href="../../repositories/" class="">Репозитории</a>
+            <a href="../../issues/" class="">Выявленные проблемы</a>
+            <a href="../../sessions/" class="active">Переписка с ИИ</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="research" id="start">
+    <a href="../../sessions/">← Все сессии</a>
+    <div class="heading">
+        <h1>OneMoment и проверка гипотезы</h1>
+            </div>
+    <div class="meta">
+        <span class="tag" data-source="Codex">Codex</span>
+        <span>24.12.2026</span><span>01a2a7d3-e330-7c21-9d0e-0b660080173d</span>
+    </div>
+        <nav class="topics" aria-label="Темы диалога">
+        <a href="#part-1">Условия задания</a><a href="#part-16">Карточка OneMoment</a><a href="#part-22">Проверка правил</a><a href="#part-28">Гипотеза о бонусе</a><a href="#part-32">Пять расхождений</a>    </nav>
+                <h2 class="chapter" id="part-1">Условия задания</h2>        <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p><a href="https://claude.ai/artifact/Qj2jSG8tPtkrCPUbCr2vZ3">https://claude.ai/artifact/Qj2jSG8tPtkrCPUbCr2vZ3</a></p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Проверю, что открывается по ссылке и доступно ли содержимое артефакта.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Открыл ссылку. <strong>Ты прошёл во второй и последний тур Nadoswap.</strong></p>
+<p>Тестовое задание — устранить противоречие между TrustScore и условиями возврата денег после AML-проверки.</p>
+<p>Нужно:</p>
+<ol>
+<li>Проверить правила OneMoment и определить, где ошибка.</li>
+<li>Проверить все 74 обменника и найти аналогичные расхождения.</li>
+<li>Создать небольшой Laravel-проект с исправлением и регрессионным автотестом.</li>
+</ol>
+<p><strong>Что сдавать:</strong></p>
+<ul>
+<li>Одностраничный продуктовый разбор проблемы.</li>
+<li>Таблицу расхождений с цитатами и ссылками на правила.</li>
+<li>Ссылку на код с автотестом.</li>
+<li>Переписку с нейросетью.</li>
+</ul>
+<p><strong>Дедлайн — 28 декабря, 18:00 МСК.</strong> Оценка работодателя — 1–2 часа.</p>
+<p>Предлагаю сначала самостоятельно разобраться в механике TrustScore на примере OneMoment, затем автоматизировать проверку каталога и только после этого переходить к Laravel.</p>
+<p>Начинаем?</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>не нужно начинать без команды. По ссылкам тоже не переходи без разрешения.</p>
+<p><a href="https://nadoswap.com/methodology">https://nadoswap.com/methodology</a> - ознакомься и поясни простыми словами как это работает</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Открою только страницу методологии и объясню, как рассчитывается TrustScore. К заданию не приступаю.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Ознакомился с <a href="https://nadoswap.com/methodology">методикой TrustScore v1.4</a>. По другим ссылкам не переходил.</p>
+<h2>1. Что такое TrustScore</h2>
+<p>Представь, что ты хочешь обменять 1000 USDT на рубли. Перед тобой несколько десятков обменников с разными курсами.</p>
+<p>Но что произойдёт, если ты отправишь криптовалюту, а обменник заблокирует операцию? Вернут ли тебе деньги? Потребуют ли паспорт? Удержат ли комиссию?</p>
+<p><strong>Nadoswap изучает правила обменников и на их основе выставляет оценку от 0 до 100 баллов.</strong> Дополнительно учитываются открытые споры на сторонних площадках.</p>
+<p>Чем выгоднее и понятнее условия для клиента, тем выше оценка.</p>
+<h2>2. Что такое AML и KYC</h2>
+<table>
+<thead>
+<tr>
+<th>Термин</th>
+<th>Простыми словами</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AML</strong></td>
+<td>Проверка происхождения денег. Например, не связана ли криптовалюта с мошенничеством.</td>
+</tr>
+<tr>
+<td><strong>KYC</strong></td>
+<td>Проверка личности клиента. Например, запрос паспорта и селфи.</td>
+</tr>
+</tbody>
+</table>
+<p>Допустим, ты отправил 1000 USDT, но AML-проверка посчитала их подозрительными.</p>
+<p>Дальше возможны разные варианты в зависимости от правил обменника.</p>
+<table>
+<thead>
+<tr>
+<th>Условия обменника</th>
+<th>Что произойдёт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Вернут без документов</td>
+<td>Ты получишь деньги обратно без подтверждения личности</td>
+</tr>
+<tr>
+<td>Вернут после KYC</td>
+<td>Придётся предоставить документы</td>
+</tr>
+<tr>
+<td>На усмотрение обменника</td>
+<td>Могут вернуть, а могут отказать</td>
+</tr>
+<tr>
+<td>Заморозка</td>
+<td>Деньги заблокируют, дальнейшая судьба неизвестна</td>
+</tr>
+</tbody>
+</table>
+<p>Именно поэтому важно заранее знать условия обменника.</p>
+<h2>3. Что означает «Возврат 5 из 6»</h2>
+<p>Nadoswap рассматривает шесть типовых проблемных ситуаций.</p>
+<p>Представим условный обменник.</p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Ситуация</th>
+<th>Обязуется вернуть деньги</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Отправил неправильную сумму</td>
+<td>✅ Да</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Опоздал с оплатой</td>
+<td>✅ Да</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Произошёл технический сбой</td>
+<td>✅ Да</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Изменился курс</td>
+<td>✅ Да</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Деньги застряли на AML-проверке</td>
+<td>❌ На усмотрение сервиса</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Отменил заявку до исполнения</td>
+<td>✅ Да</td>
+</tr>
+</tbody>
+</table>
+<p>Получаем <strong>«Возврат 5 из 6»</strong>.</p>
+<p>При этом большое значение имеет формулировка в документах.</p>
+<table>
+<thead>
+<tr>
+<th>Формулировка</th>
+<th>Статус</th>
+<th>Засчитывается</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Мы вернём средства»</td>
+<td>Гарантированный правилами возврат</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>«Мы можем вернуть средства»</td>
+<td>На усмотрение</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>«Средства возврату не подлежат»</td>
+<td>Прямой отказ</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Ничего не написано</td>
+<td>Нет данных</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Как рассчитывается TrustScore</h2>
+<p>Каждый обменник изначально получает <strong>50 баллов</strong>. Дальше применяются бонусы и штрафы.</p>
+<table>
+<thead>
+<tr>
+<th>Критерий</th>
+<th>Влияние</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Обязательство вернуть деньги после AML</td>
+<td>🟢 Плюс</td>
+</tr>
+<tr>
+<td>Каждая из шести ситуаций с обязательством возврата</td>
+<td>🟢 Плюс</td>
+</tr>
+<tr>
+<td>Документы запрашивают только при подозрениях</td>
+<td>🟢 Плюс</td>
+</tr>
+<tr>
+<td>Обязательная верификация для всех</td>
+<td>🔴 Минус</td>
+</tr>
+<tr>
+<td>Заморозка без объяснения дальнейших действий</td>
+<td>🔴 Минус</td>
+</tr>
+<tr>
+<td>Прямой отказ в возврате</td>
+<td>🔴 Минус</td>
+</tr>
+<tr>
+<td>Открытые споры с клиентами</td>
+<td>🔴 Минус</td>
+</tr>
+<tr>
+<td>Возврат на усмотрение обменника</td>
+<td>⚪ 0</td>
+</tr>
+<tr>
+<td>Отсутствие информации</td>
+<td>⚪ 0</td>
+</tr>
+</tbody>
+</table>
+<p>Точные размеры бонусов и штрафов на странице методики не раскрываются.</p>
+<h2>5. Как интерпретировать результат</h2>
+<table>
+<thead>
+<tr>
+<th>TrustScore</th>
+<th>Уровень доверия</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴 0–34</td>
+<td>Красная зона</td>
+</tr>
+<tr>
+<td>🟡 35–69</td>
+<td>Умеренный</td>
+</tr>
+<tr>
+<td>🟢 70–84</td>
+<td>Высокий</td>
+</tr>
+<tr>
+<td>🟢 85–100</td>
+<td>Максимальный</td>
+</tr>
+</tbody>
+</table>
+<p>Оценка также влияет на позицию обменника в поисковой выдаче вместе с курсом обмена.</p>
+<p>Важно понимать, что 90 баллов не означают 90% вероятности успешного обмена.</p>
+<h2>6. Как это связано с твоим тестовым заданием</h2>
+<p>Из самого задания мы дополнительно знаем, что за возврат без документов начисляется <strong>+4 балла</strong>. На странице методики этот конкретный коэффициент не указан.</p>
+<p>Есть одно условие, которое влияет сразу на два элемента карточки.</p>
+<pre><code class="language-text">       Правила обменника
+               │
+               ▼
+  Вернут деньги без документов?
+               │
+               Да
+               │
+       ┌───────┴────────┐
+       ▼                ▼
+    Подпись          TrustScore
+ «Вернут без         +4 балла
+  документов»
+</code></pre>
+<p>Именно эти два элемента должны быть согласованы.</p>
+<p>При этом <strong>обещание вернуть деньги и обещание вернуть деньги без документов — два разных условия</strong>. Обменник может гарантировать возврат, но потребовать для этого паспорт.</p>
+<p>Это важное различие для понимания задания. Само задание пока не выполнял.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>Перед выполнением задания стоит ли собрать ещё какие-то документы в базу знаний?</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Да. Я бы перед выполнением задания собрал небольшую базу знаний, чтобы понимать продукт, бизнес-логику и критерии оценки.</p>
+<h3>1. Документы Nadoswap</h3>
+<table>
+<thead>
+<tr>
+<th>Документ</th>
+<th>Зачем нужен</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Тестовое задание</td>
+<td>Требования и критерии результата</td>
+<td>✅ Изучен</td>
+</tr>
+<tr>
+<td>Методика TrustScore</td>
+<td>Правила начисления баллов</td>
+<td>✅ Изучена</td>
+</tr>
+<tr>
+<td>FAQ</td>
+<td>Уточнение терминологии и логики продукта</td>
+<td>Изучить</td>
+</tr>
+<tr>
+<td>О нас</td>
+<td>Позиционирование и ценность продукта</td>
+<td>Изучить</td>
+</tr>
+<tr>
+<td>Партнёрам</td>
+<td>Требования к обменникам</td>
+<td>Изучить</td>
+</tr>
+<tr>
+<td>Журнал</td>
+<td>Возможные изменения методики и разборы спорных случаев</td>
+<td>Посмотреть</td>
+</tr>
+<tr>
+<td>Первое тестовое задание и твой ответ</td>
+<td>Понять, что работодатель уже оценил в твоём подходе</td>
+<td>Добавить</td>
+</tr>
+</tbody>
+</table>
+<h3>2. Технические данные</h3>
+<p>Их я бы собирал уже на этапе выполнения задания.</p>
+<table>
+<thead>
+<tr>
+<th>Источник</th>
+<th>Что необходимо выяснить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Карточка OneMoment</td>
+<td>Как отображаются условия возврата</td>
+</tr>
+<tr>
+<td>Данные загрузки страницы</td>
+<td>Из каких полей формируются балл и подпись</td>
+</tr>
+<tr>
+<td>Каталог обменников</td>
+<td>Как организованы данные всех 74 обменников</td>
+</tr>
+<tr>
+<td>Карточки других обменников</td>
+<td>Какие существуют варианты условий и начисления баллов</td>
+</tr>
+</tbody>
+</table>
+<h3>3. Документы самих обменников</h3>
+<p>Собирать только для тех обменников, у которых обнаружится расхождение.</p>
+<ul>
+<li>Пользовательское соглашение.</li>
+<li>Правила обмена.</li>
+<li>AML-политика.</li>
+<li>KYC-политика.</li>
+<li>Правила возврата средств.</li>
+</ul>
+<h3>4. Что особенно важно выяснить заранее</h3>
+<p>В опубликованной методике остаются открытые вопросы.</p>
+<ul>
+<li>За какие конкретно условия начисляются +4 балла?</li>
+<li>Считается ли отсутствие требования KYC обещанием возврата без документов?</li>
+<li>Что делать, если разные документы одного обменника противоречат друг другу?</li>
+<li>Как учитывать исключения из общих правил возврата?</li>
+</ul>
+<p><strong>Я бы сейчас ограничился первым разделом.</strong> На подготовку достаточно выделить 10–15 минут, учитывая отведённые на задание 1–2 часа.</p>
+<p>Судя по обратной связи работодателя, он особенно ценит способность проверять выводы нейросети и выделять продуктовую суть. Поэтому каждый вывод впоследствии должен иметь подтверждение из первоисточника.</p>
+<p>По ссылкам не переходил, файлы не создавал.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <blockquote>
+<p>Все данные открыты: страницы Nadoswap и правила на сайтах обменников. Есть ли плюс 4, видно в данных, с которыми загружается страница обменника.</p>
+</blockquote>
+<p>проверь что за запросы в Network имеются ввиду</p>
+<p><a href="https://nadoswap.com/">https://nadoswap.com/</a></p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Проверю сетевые запросы при загрузке главной страницы Nadoswap и посмотрю, есть ли в ответах разбивка TrustScore. Карточки обменников открывать не буду.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>На главной странице <a href="https://nadoswap.com/">Nadoswap</a> нашёл интересующий нас API-запрос.</p>
+<h2>1. Запрос в Network</h2>
+<p><strong>Fetch/XHR → <code>rates</code></strong></p>
+<pre><code class="language-http">GET /api/v1/rates?currency_from=USDTTRC20&amp;currency_to=TCSBRUB
+</code></pre>
+<p>В ответе приходит JSON со списком обменников по выбранному направлению.</p>
+<p>Внутри <code>data.payload[]</code> есть следующие поля:</p>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>trust_score</code></td>
+<td>Итоговый TrustScore</td>
+</tr>
+<tr>
+<td><code>refund_coverage_score</code></td>
+<td>Количество сценариев возврата</td>
+</tr>
+<tr>
+<td><code>aml_outcome</code></td>
+<td>Результат AML-проверки по правилам</td>
+</tr>
+<tr>
+<td><code>kyc_mode</code></td>
+<td>Режим верификации</td>
+</tr>
+<tr>
+<td><code>kyc_refund_standard_no_kyc</code></td>
+<td>Признак возврата без KYC</td>
+</tr>
+<tr>
+<td><code>refund_info.aml_check.aml_no_docs</code></td>
+<td>Условия возврата без документов</td>
+</tr>
+<tr>
+<td><code>refund_info.aml_check.aml_no_docs_term</code></td>
+<td>Срок возврата без документов</td>
+</tr>
+<tr>
+<td><code>refund_info.aml_check.aml_no_docs_evidence</code></td>
+<td>Подтверждающая информация из правил</td>
+</tr>
+</tbody>
+</table>
+<p>Для <code>aml_no_docs</code> обнаружил четыре значения:</p>
+<ul>
+<li><code>refund</code> — возврат.</li>
+<li><code>service_decides</code> — решает обменник.</li>
+<li><code>hold</code> — удержание средств.</li>
+<li><code>not_stated</code> — не указано.</li>
+</ul>
+<h2>2. Где искать именно +4?</h2>
+<p><strong>В ответах главной страницы разбивки начисленных баллов я не обнаружил.</strong></p>
+<p>При этом сайт использует Nuxt SSR. В исходном HTML присутствует:</p>
+<pre><code class="language-html">&lt;script type=&quot;application/json&quot;
+        data-nuxt-data=&quot;nuxt-app&quot;
+        data-ssr=&quot;true&quot;
+        id=&quot;__NUXT_DATA__&quot;&gt;
+</code></pre>
+<p>Поэтому вполне вероятно, что работодатель имеет в виду данные внутри HTML самой страницы обменника.</p>
+<p>В DevTools стоит проверять оба варианта:</p>
+<ul>
+<li><strong>Network → Fetch/XHR → Response</strong> — отдельные API-запросы.</li>
+<li><strong>Network → Doc → Response → <code>__NUXT_DATA__</code></strong> — данные, переданные при серверном рендеринге.</li>
+</ul>
+<h2>3. Что нужно проверить дальше</h2>
+<p>Чтобы установить точное название поля, в котором видно начисление +4, нужно открыть страницу конкретного обменника.</p>
+<p><strong>Разрешаешь открыть <code>https://nadoswap.com/onemoment</code> исключительно для изучения Network и структуры данных?</strong></p>
+<p>Правила обменника и само тестовое задание пока не трогаю.</p>
+
+        </article>
+            <h2 class="chapter" id="part-16">Карточка OneMoment</h2>        <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>Да, открой <a href="https://nadoswap.com/onemoment">https://nadoswap.com/onemoment</a> и проверь, где именно в Network видно начисление +4. По другим ссылкам не переходи.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Проверю только <code>/onemoment</code>. Сравню HTML и ответы Fetch/XHR, чтобы найти точное поле и показать, как его увидеть в DevTools.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Проверил <a href="https://nadoswap.com/onemoment">OneMoment</a>. Данные действительно приходят вместе с HTML страницы через Nuxt SSR.</p>
+<h2>1. Где смотреть в Network</h2>
+<ol>
+<li>Открой DevTools → <strong>Network</strong>.</li>
+<li>Выбери фильтр <strong>Doc</strong>.</li>
+<li>Перезагрузи страницу.</li>
+<li>Выбери запрос <code>onemoment</code>.</li>
+<li>Открой вкладку <strong>Response</strong>.</li>
+<li>Через <code>Cmd + F</code> найди <code>kyc_refund_aml_no_kyc</code>.</li>
+</ol>
+<p>Данные находятся внутри <code>__NUXT_DATA__</code>.</p>
+<h2>2. Что обнаружил</h2>
+<p>После расшифровки данных Nuxt получил следующие значения.</p>
+<p><strong>Данные карточки</strong> — <code>exchanger-catalog-profile-onemoment-ru.data</code>:</p>
+<pre><code class="language-json">{
+  &quot;trust_score&quot;: 77,
+  &quot;refund_info&quot;: {
+    &quot;aml_check&quot;: {
+      &quot;code&quot;: &quot;refund_no_docs&quot;,
+      &quot;aml_no_docs&quot;: &quot;refund&quot;
+    }
+  },
+  &quot;kyc_info&quot;: {
+    &quot;refund_aml_no_kyc&quot;: null
+  }
+}
+</code></pre>
+<p><strong>Данные рейтинга</strong> — <code>trust-signals-81.canonical_signals</code>:</p>
+<pre><code class="language-json">{
+  &quot;trust_score&quot;: 77,
+  &quot;kyc_refund_aml_no_kyc&quot;: null,
+  &quot;kyc_refund_standard_no_kyc&quot;: null,
+  &quot;refund_coverage_score&quot;: 5,
+  &quot;refund_has_aml&quot;: true
+}
+</code></pre>
+<h2>3. Где видно расхождение</h2>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aml_check.code</code></td>
+<td><code>refund_no_docs</code></td>
+</tr>
+<tr>
+<td><code>aml_check.aml_no_docs</code></td>
+<td><code>refund</code></td>
+</tr>
+<tr>
+<td><code>kyc_info.refund_aml_no_kyc</code></td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td><code>canonical_signals.kyc_refund_aml_no_kyc</code></td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td><code>trust_score</code></td>
+<td><code>77</code></td>
+</tr>
+</tbody>
+</table>
+<p>То есть в одном блоке данных указано, что деньги вернут без документов, а в другом соответствующий признак не заполнен.</p>
+<p><strong>Наиболее вероятно, что именно <code>kyc_refund_aml_no_kyc</code> отвечает за начисление +4.</strong> Однако явной числовой разбивки начисленных баллов в сетевых ответах я не обнаружил. Подтвердить эту зависимость только по OneMoment нельзя.</p>
+<p>Обрати внимание, что в исходном Response ты увидишь:</p>
+<pre><code class="language-json">&quot;kyc_refund_aml_no_kyc&quot;: 9
+</code></pre>
+<p>Это особенность сериализации Nuxt. Число <code>9</code> здесь является индексом элемента массива, по которому хранится <code>null</code>.</p>
+<p>По другим ссылкам не переходил.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>а можно подтвердить по документам самого OneMoment?</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Частично. Здесь нужно разделить два вопроса.</p>
+<table>
+<thead>
+<tr>
+<th>Что проверяем</th>
+<th>Источник</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Обязуется ли OneMoment вернуть деньги без документов после AML-проверки?</td>
+<td>Документы OneMoment</td>
+</tr>
+<tr>
+<td>Должен ли за это начисляться бонус +4?</td>
+<td>Условия тестового задания Nadoswap</td>
+</tr>
+<tr>
+<td>Какое именно поле отвечает за начисление +4?</td>
+<td>Данные и алгоритм Nadoswap</td>
+</tr>
+</tbody>
+</table>
+<p>По документам OneMoment мы можем определить, <strong>что именно ошибочно — подпись или балл</strong>, исходя из условий задания.</p>
+<p>Но подтвердить техническую зависимость между <code>kyc_refund_aml_no_kyc</code> и начислением +4 документы OneMoment не помогут. Это внутренняя логика Nadoswap.</p>
+<p>Я бы сначала изучил документы OneMoment, а затем отдельно проверил гипотезу о поле на других обменниках.</p>
+<p>По ссылкам не переходил.</p>
+
+        </article>
+            <h2 class="chapter" id="part-22">Проверка правил</h2>        <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>Изучи документы самого OneMoment и выясни, обязуются ли они вернуть деньги без документов после AML-проверки. Приведи точные цитаты со ссылками. Другие обменники пока не проверяй.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Проверю правила обмена и AML/KYC-политику OneMoment. Отдельно посмотрю, что они обещают при отказе предоставить документы и какие есть исключения.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Нашёл у OneMoment два документа — «Правила обмена» и «AML/KYC». В исходном HTML видны только заголовки разделов. Проверю полный текст, особенно условия для операций с высоким риском.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p><strong>OneMoment обязуется вернуть деньги без прохождения KYC, но только при определённых условиях.</strong> В документах есть противоречивые формулировки.</p>
+<h2>1. Когда вернут без документов</h2>
+<p><a href="https://onemoment.cc/aml-kyc">AML/KYC — раздел «Порядок обработки High-Risk транзакций»</a></p>
+<p>Прямая цитата:</p>
+<blockquote>
+<p>прохождение KYC для возврата не требуется;</p>
+</blockquote>
+<p>Однако этот порядок применяется при соблюдении нескольких условий:</p>
+<ul>
+<li>Транзакция получила статус High Risk.</li>
+<li>Не подтверждена противоправная деятельность.</li>
+<li>Не подтверждена связь с высокорисковыми субъектами.</li>
+<li>Отсутствуют дополнительные факторы риска и признаки обхода проверок.</li>
+</ul>
+<p>В этом случае деньги возвращаются отправителю в течение <strong>7–10 рабочих дней</strong>.</p>
+<h2>2. Когда документы обязательны</h2>
+<p><a href="https://onemoment.cc/aml-kyc">AML/KYC — раздел «Возврат средств и удержание»</a></p>
+<p>В этом же документе сказано:</p>
+<blockquote>
+<p>Возврат возможен только для верифицированных пользователей, успешно прошедших KYC</p>
+</blockquote>
+<p>Также предусмотрена передача дела компетентным органам или стороннему провайдеру проверки.</p>
+<h2>3. Что произойдёт при отказе от KYC</h2>
+<p><a href="https://onemoment.cc/aml-kyc">AML/KYC — раздел «Проведение KYC», подраздел «Отказ от KYC»</a></p>
+<blockquote>
+<p>Применяется один из исходов: возврат средств или официальная эскалация.</p>
+</blockquote>
+<p>Следовательно, отказ от предоставления документов сам по себе не гарантирует возврат.</p>
+<h2>4. Что написано в пользовательском соглашении</h2>
+<p><a href="https://onemoment.cc/rules">Правила обмена — пункты 6.4 и 6.4.1</a></p>
+<blockquote>
+<p>Сервис имеет право заморозить заявку и запросить у пользователя: копии документов, удостоверяющих личность; подтверждения законного происхождения средств.</p>
+</blockquote>
+<p>На предоставление документов отводится семь рабочих дней. При отказе сервис может прекратить обслуживание.</p>
+<h2>5. Итог</h2>
+<table>
+<thead>
+<tr>
+<th>Вопрос</th>
+<th>Ответ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Возможен ли возврат без KYC?</td>
+<td>✅ Да</td>
+</tr>
+<tr>
+<td>Есть ли прямое письменное обещание такого возврата?</td>
+<td>✅ Да, при определённых условиях</td>
+</tr>
+<tr>
+<td>Гарантирован ли возврат без документов при любой AML-блокировке?</td>
+<td>❌ Нет</td>
+</tr>
+<tr>
+<td>Может ли обменник потребовать документы?</td>
+<td>✅ Да</td>
+</tr>
+<tr>
+<td>Гарантирован ли возврат при отказе от KYC?</td>
+<td>❌ Нет</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Мой вывод для тестового задания:</strong> подпись «Вернут без документов за 7–10 рабочих дней» имеет документальное основание, но упускает существенные ограничения.</p>
+<p>Однозначно утверждать, что обменнику положены дополнительные 4 балла, пока нельзя. Для этого необходимо выяснить, считает ли Nadoswap достаточным условное обещание возврата без KYC.</p>
+<p>Проверил только документы OneMoment. Другие обменники не изучал.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>Если исходить из методики Nadoswap и формулировки тестового задания, что всё-таки неверно у OneMoment — подпись или балл? Обоснуй свой ответ.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Я считаю, что <strong>у OneMoment неверна подпись, а отсутствие +4 баллов обоснованно</strong>.</p>
+<h3>1. Что требует методика Nadoswap</h3>
+<p>Согласно <a href="https://nadoswap.com/methodology">методике TrustScore</a>:</p>
+<blockquote>
+<p>возвращает — обменник твёрдо пообещал вернуть деньги: «вернём», без оговорок про желание;</p>
+</blockquote>
+<p>Также Nadoswap указывает, что сопоставляет положения разных документов, чтобы избежать выводов по одной фразе без контекста.</p>
+<h3>2. Что обещает OneMoment</h3>
+<p>В <a href="https://onemoment.cc/aml-kyc">AML/KYC-политике OneMoment</a> предусмотрены разные сценарии:</p>
+<table>
+<thead>
+<tr>
+<th>Ситуация</th>
+<th>Условия возврата</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High Risk без дополнительных факторов риска</td>
+<td>Без KYC за 7–10 рабочих дней</td>
+</tr>
+<tr>
+<td>Общий порядок возврата</td>
+<td>Только после успешного KYC</td>
+</tr>
+<tr>
+<td>Отказ от прохождения KYC</td>
+<td>Возврат или официальная эскалация</td>
+</tr>
+</tbody>
+</table>
+<p>Таким образом, возврат без документов предусмотрен для конкретного сценария. Распространять это обещание на любую AML-блокировку оснований нет.</p>
+<h3>3. Почему это важно для клиента</h3>
+<p>Клиент видит зелёную подпись:</p>
+<blockquote>
+<p>Проверка KYC и AML: вернут без документов за 7–10 рабочих дней.</p>
+</blockquote>
+<p>Он обоснованно ожидает, что даже при блокировке денег ему не придётся предоставлять паспорт. Однако правила OneMoment допускают обязательную верификацию и передачу дела компетентным органам.</p>
+<h3>4. Как я бы исправил</h3>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Сейчас</th>
+<th>Предлагаю</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TrustScore</td>
+<td>77</td>
+<td>77</td>
+</tr>
+<tr>
+<td>Бонус +4</td>
+<td>Нет</td>
+<td>Не начислять</td>
+</tr>
+<tr>
+<td>Подпись</td>
+<td>Вернут без документов за 7–10 рабочих дней</td>
+<td>Возврат без документов возможен при определённых условиях</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Важная оговорка.</strong> Публичная методика не раскрывает точный критерий начисления +4 при условном возврате. Поэтому это обоснованная продуктовая интерпретация, а не доказанный факт работы алгоритма.</p>
+<p>Я бы придерживался консервативного подхода — не обещать клиенту больше, чем гарантирует обменник.</p>
+
+        </article>
+            <h2 class="chapter" id="part-28">Гипотеза о бонусе</h2>        <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>Давай теперь проверим на других обменниках, действительно ли поле kyc_refund_aml_no_kyc отвечает за начисление +4. Пока только данные Nadoswap, на сайты самих обменников не переходи.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Проверю данные карточек Nadoswap и сравню обменники с одинаковыми показателями, у которых различается <code>kyc_refund_aml_no_kyc</code>. Отдельно посмотрю, есть ли в истории оценок прямое подтверждение прибавки +4. На сайты обменников не перехожу.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>У OnlyCrypto и OneMoment совпадают все шесть статусов возврата, а оценки отличаются на 4 балла. Но у них различается ещё один признак — передача дела регулятору при отказе от KYC. Проверю, повторяется ли разница в других парах, где этот признак совпадает.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p><strong>Да, гипотеза подтвердилась.</strong> Нашёл прямое подтверждение начисления +4 в истории изменения TrustScore самих обменников на Nadoswap.</p>
+<p>Проверил все 74 обменника из каталога и 70 записей об изменениях рейтинга.</p>
+<h2>1. Прямые доказательства</h2>
+<h3><a href="https://nadoswap.com/cryptoxchange">CryptoXchange</a></h3>
+<p>8 декабря 2026 года TrustScore изменился с 50 до 73.</p>
+<p>В истории расчёта прямо указано:</p>
+<blockquote>
+<p>Возврат по AML без KYC: не описано → да (+4)</p>
+</blockquote>
+<p>Текущее значение поля:</p>
+<pre><code class="language-json">&quot;kyc_refund_aml_no_kyc&quot;: true
+</code></pre>
+<h3><a href="https://nadoswap.com/waybit">WayBit</a></h3>
+<p>18 декабря 2026 года TrustScore изменился с 72 до 64.</p>
+<blockquote>
+<p>Возврат по AML без KYC: да → нет (−4)</p>
+</blockquote>
+<p>Текущее значение:</p>
+<pre><code class="language-json">&quot;kyc_refund_aml_no_kyc&quot;: false
+</code></pre>
+<p>Оставшиеся −4 начислены за потерю гарантированного возврата после AML-проверки. Это отдельный критерий.</p>
+<h3><a href="https://nadoswap.com/uniochangecom">UnioChange</a></h3>
+<p>28 ноября 2026 года TrustScore изменился с 71 до 68.</p>
+<p>Переход условия возврата без KYC из «не описано» в «нет» не изменил балл. Все −3 относятся к другому критерию.</p>
+<h2>2. Как работает поле</h2>
+<p>На основании полученных данных можно восстановить следующую логику:</p>
+<table>
+<thead>
+<tr>
+<th><code>kyc_refund_aml_no_kyc</code></th>
+<th>Значение</th>
+<th align="right">Бонус</th>
+<th align="right">Обменников</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td>Возвращают без KYC</td>
+<td align="right">+4</td>
+<td align="right">14</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td>Не возвращают без KYC</td>
+<td align="right">0</td>
+<td align="right">32</td>
+</tr>
+<tr>
+<td><code>null</code></td>
+<td>Не описано</td>
+<td align="right">0</td>
+<td align="right">28</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Всего</strong></td>
+<td align="right"></td>
+<td align="right"><strong>74</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>3. Дополнительная проверка сравнением</h2>
+<p>Нашёл обменники с сопоставимыми условиями.</p>
+<table>
+<thead>
+<tr>
+<th>Обменник</th>
+<th>Возврат</th>
+<th>KYC</th>
+<th align="right">Открытые споры</th>
+<th>Поле</th>
+<th align="right">TrustScore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://nadoswap.com/onlycrypto">OnlyCrypto</a></td>
+<td>5/6</td>
+<td>optional</td>
+<td align="right">0</td>
+<td><code>true</code></td>
+<td align="right"><strong>81</strong></td>
+</tr>
+<tr>
+<td><a href="https://nadoswap.com/onemoment">OneMoment</a></td>
+<td>5/6</td>
+<td>optional</td>
+<td align="right">0</td>
+<td><code>null</code></td>
+<td align="right"><strong>77</strong></td>
+</tr>
+<tr>
+<td><a href="https://nadoswap.com/royalcash">RoyalCash</a></td>
+<td>2/6</td>
+<td>optional</td>
+<td align="right">0</td>
+<td><code>true</code></td>
+<td align="right"><strong>73</strong></td>
+</tr>
+<tr>
+<td><a href="https://nadoswap.com/prostovcash">Prosto v Cash</a></td>
+<td>2/6</td>
+<td>optional</td>
+<td align="right">0</td>
+<td><code>false</code></td>
+<td align="right"><strong>69</strong></td>
+</tr>
+</tbody>
+</table>
+<p>В обеих парах разница составляет ровно 4 балла. Это дополнительное подтверждение, хотя отдельные другие признаки различаются.</p>
+<h2>4. Где именно это находится в Network</h2>
+<p>Например, для CryptoXchange:</p>
+<p><strong>Network → Doc → cryptoxchange → Response → <code>__NUXT_DATA__</code></strong></p>
+<p>После десериализации Nuxt:</p>
+<pre><code class="language-text">trust-signals-88
+├── canonical_signals
+│   └── kyc_refund_aml_no_kyc: true
+│
+└── score_changes
+    └── cause
+        └── Возврат по AML без KYC:
+            не описано → да (+4)
+</code></pre>
+<p>Именно <code>score_changes[].cause</code> позволило подтвердить размер бонуса.</p>
+<h2>5. Обнаружилось ещё кое-что важное</h2>
+<p>Сопоставил поле, определяющее подпись, с признаком начисления бонуса.</p>
+<table>
+<thead>
+<tr>
+<th><code>aml_check.code</code></th>
+<th align="right"><code>true</code></th>
+<th align="right"><code>false</code></th>
+<th align="right"><code>null</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>refund_no_docs</code></td>
+<td align="right">13</td>
+<td align="right"><strong>2</strong></td>
+<td align="right"><strong>2</strong></td>
+</tr>
+<tr>
+<td><code>refund_after_docs</code></td>
+<td align="right">0</td>
+<td align="right">11</td>
+<td align="right">11</td>
+</tr>
+<tr>
+<td><code>service_decides</code></td>
+<td align="right"><strong>1</strong></td>
+<td align="right">7</td>
+<td align="right">12</td>
+</tr>
+<tr>
+<td><code>no_refund</code></td>
+<td align="right">0</td>
+<td align="right">12</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><code>not_described</code></td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">3</td>
+</tr>
+</tbody>
+</table>
+<p>Получается, есть <strong>4 потенциальных расхождения, аналогичных OneMoment, и одно обратное</strong>.</p>
+<hr />
+<p><strong>Вывод:</strong> для дальнейшего выполнения задания у нас достаточно оснований использовать <code>kyc_refund_aml_no_kyc</code> как индикатор начисления +4. Исторические записи относятся к методике v1.3, текущие оценки согласуются с этой зависимостью. Исходный код формулы недоступен.</p>
+<p>Для проверки использовал <code>curl</code> и Python для десериализации Nuxt и сравнения данных. На сайты самих обменников не переходил. Файлы проекта не изменял.</p>
+
+        </article>
+            <h2 class="chapter" id="part-32">Пять расхождений</h2>        <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>Покажи в таблице все 5 обменников с расхождениями, их подписи, значения полей и TrustScore. На сайты самих обменников пока не переходи.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Сверю пять записей с сохранёнными данными и проверю точный текст подписей на карточках Nadoswap. На сайты обменников не перейду.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Повторно проверил все пять карточек на Nadoswap. Расхождения подтверждаются.</p>
+<h2>1. Подписи и начисление баллов</h2>
+<table>
+<thead>
+<tr>
+<th>Обменник</th>
+<th>Подпись «Проверка KYC и AML»</th>
+<th>Возврат</th>
+<th align="right">TrustScore</th>
+<th>Бонус +4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://nadoswap.com/onemoment">OneMoment</a></td>
+<td>Вернут без документов за 7–10 рабочих дней</td>
+<td>5/6</td>
+<td align="right">77</td>
+<td>❌ Нет</td>
+</tr>
+<tr>
+<td><a href="https://nadoswap.com/crystalmoney">CrystalMoney</a></td>
+<td>Вернут без документов</td>
+<td>1/6</td>
+<td align="right">68</td>
+<td>❌ Нет</td>
+</tr>
+<tr>
+<td><a href="https://nadoswap.com/catchange">CatChange</a></td>
+<td>Вернут без документов</td>
+<td>4/6</td>
+<td align="right">76</td>
+<td>❌ Нет</td>
+</tr>
+<tr>
+<td><a href="https://nadoswap.com/metka">Metka</a></td>
+<td>Вернут без документов</td>
+<td>1/6</td>
+<td align="right">68</td>
+<td>❌ Нет</td>
+</tr>
+<tr>
+<td><a href="https://nadoswap.com/cyber-money">CyberMoney</a></td>
+<td>Решает сервис</td>
+<td>2/6</td>
+<td align="right">75</td>
+<td>✅ Да</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Фактические значения полей</h2>
+<table>
+<thead>
+<tr>
+<th>Обменник</th>
+<th><code>aml_check.code</code></th>
+<th><code>aml_no_docs</code></th>
+<th><code>refund_aml_no_kyc</code></th>
+<th><code>kyc_refund_aml_no_kyc</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OneMoment</td>
+<td><code>refund_no_docs</code></td>
+<td><code>refund</code></td>
+<td><code>null</code></td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td>CrystalMoney</td>
+<td><code>refund_no_docs</code></td>
+<td><code>refund</code></td>
+<td><code>null</code></td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td>CatChange</td>
+<td><code>refund_no_docs</code></td>
+<td><code>refund</code></td>
+<td><code>0</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td>Metka</td>
+<td><code>refund_no_docs</code></td>
+<td><code>refund</code></td>
+<td><code>0</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td>CyberMoney</td>
+<td><code>service_decides</code></td>
+<td><code>hold</code></td>
+<td><code>1</code></td>
+<td><code>true</code></td>
+</tr>
+</tbody>
+</table>
+<p>Полные пути к полям:</p>
+<pre><code class="language-text">refund_info.aml_check.code
+refund_info.aml_check.aml_no_docs
+kyc_info.refund_aml_no_kyc
+canonical_signals.kyc_refund_aml_no_kyc
+</code></pre>
+<h2>3. Три типа расхождений</h2>
+<table>
+<thead>
+<tr>
+<th>Тип</th>
+<th>Обменники</th>
+<th>Противоречие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>№ 1</td>
+<td>OneMoment, CrystalMoney</td>
+<td>Подпись обещает возврат без документов, в рейтинге нет данных</td>
+</tr>
+<tr>
+<td>№ 2</td>
+<td>CatChange, Metka</td>
+<td>Подпись обещает возврат без документов, в рейтинге явно указано обратное</td>
+</tr>
+<tr>
+<td>№ 3</td>
+<td>CyberMoney</td>
+<td>Подпись оставляет решение за сервисом, но бонус начислен</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Итого — 5 из 74 обменников (6,76%).</strong> Из них четыре с прямым расхождением и один с обратным.</p>
+<p>Наличие бонуса определено по ранее проверенной зависимости от <code>kyc_refund_aml_no_kyc</code>.</p>
+<p>Проверка выполнена через <code>curl</code> и Python с десериализацией <code>__NUXT_DATA__</code>. Сайты обменников не открывал. Пока не определял, где ошибочна подпись, а где балл.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>~/Downloads/NadoSwap/issues.md</p>
+<p>эти проблемы на самом nadoswap могут повлиять на результат решения по заданию?</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Прочитаю <code>issues.md</code> и сопоставлю каждую проблему с тем, как мы нашли пять расхождений и определяли наличие +4. Ссылки открывать не буду.</p>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>Да, но <strong>не все проблемы из issues.md одинаково влияют на решение задания</strong>. Наиболее существенны пункты № 4 и № 5.</p>
+<h2>1. Влияние каждой проблемы</h2>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Проблема</th>
+<th>Влияние</th>
+<th>Почему</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Две модели оценки</td>
+<td>🟡 Низкое</td>
+<td>Мы исследуем конкретный бонус TrustScore, общая формула ранжирования нам не нужна.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Влияние отзывов</td>
+<td>🟡 Низкое</td>
+<td>Может влиять на сравнение итоговых баллов разных обменников.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Жалобы на задержку выплаты</td>
+<td>🟡 Низкое</td>
+<td>Аналогично отзывам, это потенциальный дополнительный фактор расчёта.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Разные версии методики</td>
+<td>🔴 Высокое</td>
+<td>Неизвестно, по какой версии фактически рассчитаны текущие баллы.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Не опубликованы веса</td>
+<td>🟠 Среднее</td>
+<td>Нельзя независимо воспроизвести полный расчёт TrustScore и проверить все коэффициенты.</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Самая существенная проблема — версии методики</h2>
+<p>У нас фигурируют уже три версии:</p>
+<table>
+<thead>
+<tr>
+<th>Источник</th>
+<th>Версия</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Карточки обменников</td>
+<td>v1.1</td>
+</tr>
+<tr>
+<td>История изменений баллов, где мы нашли начисление +4</td>
+<td>v1.3</td>
+</tr>
+<tr>
+<td>Публичная методика</td>
+<td>v1.4</td>
+</tr>
+</tbody>
+</table>
+<p>Это означает, что найденные нами исторические доказательства начисления +4 относятся к v1.3. Сохранение этого механизма в текущей версии подтверждается косвенно.</p>
+<p><strong>Однако сам работодатель прямо указал в задании:</strong></p>
+<blockquote>
+<p>Если обменник обещает вернуть деньги без документов, балл получает плюс 4.</p>
+</blockquote>
+<p>Поэтому для выполнения тестового задания мы вправе принять это правило как требование.</p>
+<h2>3. Что это меняет в наших результатах</h2>
+<table>
+<thead>
+<tr>
+<th>Наш вывод</th>
+<th>Надёжность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Проверены все 74 обменника</td>
+<td>✅ Подтверждено</td>
+</tr>
+<tr>
+<td>Обнаружено 5 расхождений между полями</td>
+<td>✅ Подтверждено</td>
+</tr>
+<tr>
+<td>За возврат без документов предусмотрено +4</td>
+<td>✅ Подтверждено заданием и историей расчётов</td>
+</tr>
+<tr>
+<td>Именно <code>kyc_refund_aml_no_kyc</code> используется текущим алгоритмом</td>
+<td>🟡 Высокая вероятность, исходный код недоступен</td>
+</tr>
+<tr>
+<td>Все текущие баллы рассчитаны по v1.4</td>
+<td>❓ Не установлено</td>
+</tr>
+<tr>
+<td>Можно точно воспроизвести полную формулу TrustScore</td>
+<td>❌ Недостаточно данных</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Как это должно повлиять на Laravel-решение</h2>
+<p>Я бы не пытался воспроизводить весь алгоритм TrustScore.</p>
+<p>В рамках задания достаточно изолировать одно бизнес-правило:</p>
+<table>
+<thead>
+<tr>
+<th>Условие возврата</th>
+<th>Подпись</th>
+<th align="right">Бонус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Гарантирован без документов</td>
+<td>Вернут без документов</td>
+<td align="right">+4</td>
+</tr>
+<tr>
+<td>Только после предоставления документов</td>
+<td>Вернут после проверки</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>На усмотрение обменника</td>
+<td>Решает сервис</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>Нет информации</td>
+<td>Нет данных</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<p>Остальные составляющие рейтинга оставить за пределами исправления.</p>
+<h2>5. Стоит ли сообщать работодателю об этих проблемах?</h2>
+<p>Да, но кратко, отдельным замечанием к результату.</p>
+<blockquote>
+<p>В процессе проверки обнаружил расхождение версий методики. На странице методологии указана v1.4, в карточках обменников — v1.1, в истории расчётов встречается v1.3. Для решения использовал правило начисления +4 из условия задания. Остальные составляющие TrustScore не пересчитывал.</p>
+</blockquote>
+<p><strong>Мой вывод:</strong> перечисленные проблемы не препятствуют выполнению задания и не опровергают найденные пять расхождений. Они ограничивают возможность доказать корректность полного расчёта рейтинга, чего работодатель от нас и не требует.</p>
+<p>Прочитал <code>issues.md</code> через <code>cat</code>. Файлы не изменял, по ссылкам не переходил.</p>
+
+        </article>
+                    <article class="bubble user">
+            <div class="speaker">Пользователь</div>
+            <p>теперь переделай таблицу с учётом этой цитаты из задания:</p>
+<blockquote>
+<p>Все данные открыты: страницы Nadoswap и правила на сайтах обменников. Есть ли плюс 4, видно в данных, с которыми загружается страница обменника.</p>
+<p>Доступ к нашему коду не нужен</p>
+</blockquote>
+
+        </article>
+                    <article class="bubble assistant">
+            <div class="speaker">Codex</div>
+            <p>С учётом этой цитаты работодатель прямо указывает, что <strong>данных, загружаемых вместе со страницей обменника, достаточно для определения наличия бонуса +4</strong>.</p>
+<p>Поэтому отсутствие исходного кода и полной формулы расчёта не является ограничением для выполнения задания.</p>
+<h2>Влияние проблем из issues.md</h2>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Проблема</th>
+<th>Влияние на задание</th>
+<th>Обоснование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Две модели оценки</td>
+<td>🟢 Не влияет</td>
+<td>Механизм ранжирования находится за пределами задания.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Влияние отзывов</td>
+<td>🟢 Не влияет</td>
+<td>Наличие бонуса определяем по данным страницы, без сравнения итоговых баллов.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Жалобы на задержку выплаты</td>
+<td>🟢 Не влияет</td>
+<td>Это самостоятельный фактор, не относящийся к исследуемому бонусу.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Разные версии методики</td>
+<td>🟡 Косвенное</td>
+<td>Могут затруднить интерпретацию исторических данных, но правило +4 прямо задано работодателем.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Не опубликованы веса</td>
+<td>🟢 Не влияет</td>
+<td>Необходимый коэффициент +4 известен из задания. Полная формула не требуется.</td>
+</tr>
+</tbody>
+</table>
+<h2>Надёжность наших выводов</h2>
+<table>
+<thead>
+<tr>
+<th>Вывод</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Проверены все 74 обменника</td>
+<td>✅ Подтверждено</td>
+</tr>
+<tr>
+<td>Обнаружено 5 расхождений между полями</td>
+<td>✅ Подтверждено</td>
+</tr>
+<tr>
+<td>За возврат без документов предусмотрено +4</td>
+<td>✅ Подтверждено заданием</td>
+</tr>
+<tr>
+<td>Наличие бонуса можно определить из данных страницы</td>
+<td>✅ Подтверждено заданием</td>
+</tr>
+<tr>
+<td><code>kyc_refund_aml_no_kyc</code> является индикатором бонуса</td>
+<td>✅ Обосновано историей изменений и сравнением данных</td>
+</tr>
+<tr>
+<td>Необходимо установить актуальную версию алгоритма</td>
+<td>Не требуется</td>
+</tr>
+<tr>
+<td>Необходимо воспроизвести полную формулу TrustScore</td>
+<td>Не требуется</td>
+</tr>
+<tr>
+<td>Необходим доступ к исходному коду Nadoswap</td>
+<td>Не требуется</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Итог:</strong> ни одна из пяти проблем в <code>issues.md</code> не блокирует решение задания. Я бы даже не включал их в основной отчёт работодателю, чтобы не отвлекаться от поставленной продуктовой задачи.</p>
+
+        </article>
+        <div class="heading"><a href="../../sessions/">← Все сессии</a><a href="#start">К началу ↑</a></div>
+</section>
+</main>
+
+</body>
+</html>
