@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#263036" stroke="#8c5a2b" stroke-width="3"/>
+  <!-- Flask outline -->
+  <path d="M25 14h14M28 14v11.5L17.5 44.5A5.5 5.5 0 0 0 22.3 52h19.4a5.5 5.5 0 0 0 4.8-7.5L36 25.5V14"
+        fill="none" stroke="#fbf7ec" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Warm ochre test liquid -->
+  <path d="M22.2 37h19.6l4.4 7.7a3.2 3.2 0 0 1-2.8 4.8H20.6a3.2 3.2 0 0 1-2.8-4.8L22.2 37z"
+        fill="#c8843b"/>
+  <!-- Bubbles -->
+  <circle cx="29" cy="43.5" r="2.2" fill="#fbf7ec"/>
+  <circle cx="36" cy="41" r="1.6" fill="#fbf7ec"/>
+  <!-- Small TEST checkmark badge -->
+  <circle cx="49" cy="17" r="9.5" fill="#8c5a2b" stroke="#263036" stroke-width="2.5"/>
+  <path d="M44.8 17.2l2.8 2.8 5.6-5.8" fill="none" stroke="#fbf7ec" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
