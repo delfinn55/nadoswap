@@ -1,0 +1,17 @@
+{
+    "id": 81,
+    "name": "OneMoment",
+    "slug": "onemoment",
+    "url": "https://nadoswap.com/onemoment",
+    "profile_key": "exchanger-catalog-profile-onemoment-ru",
+    "signals_key": "trust-signals-81",
+    "responses": [
+        {
+            "path": "exchangers/onemoment/response.html",
+            "url": "https://nadoswap.com/onemoment",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T17:56:05+00:00",
+            "sha256": "6e7e62790000b1b629b1a6a007809765a3c904c7fce8f081b56d33a2239bc85b"
+        }
+    ]
+}

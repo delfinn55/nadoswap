@@ -1,0 +1,17 @@
+{
+    "id": 58,
+    "name": "Metka",
+    "slug": "metka",
+    "url": "https://nadoswap.com/metka",
+    "profile_key": "exchanger-catalog-profile-metka-ru",
+    "signals_key": "trust-signals-58",
+    "responses": [
+        {
+            "path": "exchangers/metka/response.html",
+            "url": "https://nadoswap.com/metka",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T17:56:57+00:00",
+            "sha256": "cea2ad36ec047549d589d84dc07e0dbe2576dbf93ed4d8d0b761efea9ec9bd0e"
+        }
+    ]
+}

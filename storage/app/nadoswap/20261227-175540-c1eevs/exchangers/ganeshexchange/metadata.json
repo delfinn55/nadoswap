@@ -1,0 +1,17 @@
+{
+    "id": 25,
+    "name": "Ganesh Exchange",
+    "slug": "ganeshexchange",
+    "url": "https://nadoswap.com/ganeshexchange",
+    "profile_key": "exchanger-catalog-profile-ganeshexchange-ru",
+    "signals_key": "trust-signals-25",
+    "responses": [
+        {
+            "path": "exchangers/ganeshexchange/response.html",
+            "url": "https://nadoswap.com/ganeshexchange",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T17:58:02+00:00",
+            "sha256": "3d3394447f7e80f08f05b051f1d2e51b5e4f302e37e9370a6698675eb39fa382"
+        }
+    ]
+}

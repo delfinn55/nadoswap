@@ -1,0 +1,17 @@
+{
+    "id": 11,
+    "name": "Lemoon",
+    "slug": "lemoonpl",
+    "url": "https://nadoswap.com/lemoonpl",
+    "profile_key": "exchanger-catalog-profile-lemoonpl-ru",
+    "signals_key": "trust-signals-11",
+    "responses": [
+        {
+            "path": "exchangers/lemoonpl/response.html",
+            "url": "https://nadoswap.com/lemoonpl",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T17:58:04+00:00",
+            "sha256": "477fc8dfe5f2186bd1d6340a1d215ba45c0a1222038206de7b53e9568cae80d5"
+        }
+    ]
+}

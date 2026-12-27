@@ -1,0 +1,17 @@
+{
+    "id": 68,
+    "name": "24PayBanks",
+    "slug": "24paybanks",
+    "url": "https://nadoswap.com/24paybanks",
+    "profile_key": "exchanger-catalog-profile-24paybanks-ru",
+    "signals_key": "trust-signals-68",
+    "responses": [
+        {
+            "path": "exchangers/24paybanks/response.html",
+            "url": "https://nadoswap.com/24paybanks",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T17:57:57+00:00",
+            "sha256": "96a41443ee243c0109f754ec04674cfbd1df95f8cd2f5917897f2880b35994be"
+        }
+    ]
+}

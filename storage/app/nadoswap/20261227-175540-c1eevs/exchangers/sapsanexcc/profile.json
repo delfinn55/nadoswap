@@ -1,0 +1,155 @@
+{
+    "id": 20,
+    "name": "SapsanEx",
+    "slug": "sapsanexcc",
+    "available": true,
+    "url": "/sapsanexcc",
+    "logo": null,
+    "domain_name": "sapsanex.cc",
+    "city": "Москва",
+    "city_extra": 10,
+    "trust_score": 43,
+    "trust_tier": "moderate",
+    "checked_at": "2026-12-27T01:16:42.000000Z",
+    "has_license": false,
+    "open_disputes": 0,
+    "no_disputes": true,
+    "disputes_state": "fresh",
+    "summary": "Обменник возвращает деньги при задержке платежа и отмене до начала обработки. По остальным случаям (при техническом сбое обменника и после AML-проверки) — на усмотрение сервиса. Удерживается до 15%. Возврат только после прохождения AML.",
+    "refund": {
+        "score": 2,
+        "label": "Возврат описан частично",
+        "tone": "neutral"
+    },
+    "kyc": {
+        "label": "Заморозка средств при отказе от KYC",
+        "tone": "warning"
+    },
+    "aml": {
+        "label": "Могут заморозить средства",
+        "tone": "danger"
+    },
+    "refund_info": {
+        "aml_check": {
+            "code": "refund_after_docs",
+            "version": 1,
+            "evidence": [
+                {
+                    "text": "Если клиент предоставит все необходимые документы, SapsanEx обязуется вернуть денежные средства или завершить обмен в течение 7 (семи) календарных дней.",
+                    "document_type": "aml_policy",
+                    "translated_from": "en"
+                }
+            ],
+            "chip_term": {
+                "max": 7,
+                "min": null,
+                "firm": true,
+                "unit": "days",
+                "evidence": "If the client provides all required documents, SapsanEx undertakes to refund the funds or complete the exchange within 7 (seven) calendar days."
+            },
+            "aml_no_docs": "hold",
+            "aml_stop_pct": null,
+            "aml_no_refund": [],
+            "aml_with_docs": "refund",
+            "review_reasons": [
+                "refund_scenario_e_mismatch"
+            ],
+            "aml_no_docs_term": null,
+            "aml_refund_fee_cap": null,
+            "aml_refund_fee_pct": null,
+            "aml_with_docs_term": {
+                "max": 7,
+                "min": null,
+                "firm": true,
+                "unit": "days",
+                "evidence": "If the client provides all required documents, SapsanEx undertakes to refund the funds or complete the exchange within 7 (seven) calendar days."
+            },
+            "refund_fee_max_pct": 15,
+            "aml_no_docs_evidence": "If the client refuses to undergo identity verification and/or refuses to provide documents confirming the source of the cryptocurrency sent under the exchange request, SapsanEx shall conduct an additional investigation until instructions regarding the held funds are received from law enforcement and/or regulatory authorities.",
+            "aml_stop_high_risk_pct": null,
+            "aml_with_docs_evidence": "If the client provides all required documents, SapsanEx undertakes to refund the funds or complete the exchange within 7 (seven) calendar days.",
+            "aml_no_docs_document_type": "aml_policy",
+            "aml_with_docs_document_type": "aml_policy"
+        },
+        "coverage_score": 2,
+        "summary": "Обменник возвращает деньги при задержке платежа и отмене до начала обработки. По остальным случаям (при техническом сбое обменника и после AML-проверки) — на усмотрение сервиса. Удерживается до 15%. Возврат только после прохождения AML.",
+        "has_aml": true,
+        "aml_gated": true,
+        "explicit_refusal": false,
+        "fee_max_pct": 15,
+        "scenarios": {
+            "A": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "B": {
+                "status": "firm",
+                "evidence": "В случае, когда титульные знаки не отправляются Исполнителем на указанные реквизиты Заказчика в течение 24 часов, Заказчик имеет полное право потребовать расторжение соглашения и аннулировать свою заявку, тем самым совершая возврат титульных знаков на свой счет в полном объеме.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "C": {
+                "status": "discretion",
+                "evidence": "В случае любого технического сбоя, а так же намеренного воздействия на систему автоматической корректировки курса сервиса Исполнителя, Исполнитель оставляет за собой право произвести возврат средств по заявке и отменить обмен.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "D": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "E": {
+                "status": "discretion",
+                "evidence": "При возникновении ситуаций, в рамках которых Обменный пункт SapsanEx подозревает клиента в мошенничестве на основании серьёзных факторов, (Например: звонок от жертвы мошеннической схемы владельцу банковской карты, реквизиты которого были предоставлены обменным пунктом и др.) при которых обменный пункт обязан вернуть средства отправителю, сервис имеет право запросить верификацию личности у клиента, (Правила проведения верификации личности изложены на странице AML/KYC) если данные по подтверждению личности были предоставлены и успешно проверены, а так же ситуация урегулирована в пользу клиента — обменный пункт в праве выплатить средства клиенту по реквизитам из заявки.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "F": {
+                "status": "firm",
+                "evidence": "Заявка на расторжение соглашения и возврата титульных знаков выполняется Исполнителем в том случае, если денежные средства еще не были переведены на указанные реквизиты Заказчика. В случае аннулирования договора Заказчиком в одностороннем порядке, возврат электронной валюты производится в течение 24 часов с момента получения требования о расторжении договора за вычетом комиссии Исполнителя равной 5% (но не более 50 долларов и не менее 5 долларов в эквиваленте) от суммы указанной в заявке.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            }
+        },
+        "aml_outcome": "freeze",
+        "aml_outcome_evidence": "Осуществление возврата невозможно, если в отношении Пользователя установлены ограничения на основании Пользовательского соглашения и/или Политики AML/KYC.",
+        "aml_outcome_trigger_evidence": null,
+        "aml_outcome_document_type": "refund_policy",
+        "aml_recover_path": "denied",
+        "aml_recover_path_evidence": "Осуществление возврата невозможно, если в отношении Пользователя установлены ограничения на основании Пользовательского соглашения и/или Политики AML/KYC.",
+        "aml_recover_path_document_type": "refund_policy",
+        "translated_from": []
+    },
+    "kyc_info": {
+        "no_kyc": false,
+        "mode": "optional",
+        "required_always": false,
+        "refund_standard_no_kyc": null,
+        "refund_aml_no_kyc": null,
+        "freeze_on_refusal": true,
+        "regulator_on_refusal": false,
+        "refusal_evidence": "Если клиент отказывается пройти проверку личности и/или отказывается предоставить документы, подтверждающие происхождение криптовалюты, отправленной в рамках заявки на обмен, SapsanEx обязуется проводить дополнительное расследование до получения от правоохранительных и/или регулирующих органов указаний в отношении удерживаемых средств.",
+        "refusal_evidence_document_type": "aml_policy",
+        "triggers": [
+            "fraud_suspicion",
+            "card_payment",
+            "jurisdiction",
+            "aml_risk"
+        ],
+        "documents_requested": [
+            "passport",
+            "selfie",
+            "sof",
+            "address",
+            "video",
+            "card_photo"
+        ],
+        "max_days": null,
+        "summary": "KYC на основе AML-риска, при подозрении на мошенничество — потребуется паспорт / ID, селфи с документом, источник средств (SoF), подтверждение адреса, видео с документом и фото карты. При отказе от KYC средства замораживаются.",
+        "translated_from": {
+            "refusal_evidence": "en"
+        }
+    }
+}

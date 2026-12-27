@@ -1,0 +1,17 @@
+{
+    "id": 30,
+    "name": "RU-BAS",
+    "slug": "ru-bas",
+    "url": "https://nadoswap.com/ru-bas",
+    "profile_key": "exchanger-catalog-profile-ru-bas-ru",
+    "signals_key": "trust-signals-30",
+    "responses": [
+        {
+            "path": "exchangers/ru-bas/response.html",
+            "url": "https://nadoswap.com/ru-bas",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T17:57:39+00:00",
+            "sha256": "d6e119a1c9a574480b9d0164c0e9fe1d92dd997a188c203eca7f8312bcf38997"
+        }
+    ]
+}

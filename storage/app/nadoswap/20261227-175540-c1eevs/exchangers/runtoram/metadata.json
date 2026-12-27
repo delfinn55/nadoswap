@@ -1,0 +1,17 @@
+{
+    "id": 80,
+    "name": "RunToRam",
+    "slug": "runtoram",
+    "url": "https://nadoswap.com/runtoram",
+    "profile_key": "exchanger-catalog-profile-runtoram-ru",
+    "signals_key": "trust-signals-80",
+    "responses": [
+        {
+            "path": "exchangers/runtoram/response.html",
+            "url": "https://nadoswap.com/runtoram",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T17:57:04+00:00",
+            "sha256": "7ff7e1d032636aa5101e2d74354b8a5481e1bb9818d523394f72defa40051375"
+        }
+    ]
+}

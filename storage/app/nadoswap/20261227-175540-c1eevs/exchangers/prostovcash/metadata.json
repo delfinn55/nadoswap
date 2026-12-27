@@ -1,0 +1,17 @@
+{
+    "id": 60,
+    "name": "Prosto v Cash",
+    "slug": "prostovcash",
+    "url": "https://nadoswap.com/prostovcash",
+    "profile_key": "exchanger-catalog-profile-prostovcash-ru",
+    "signals_key": "trust-signals-60",
+    "responses": [
+        {
+            "path": "exchangers/prostovcash/response.html",
+            "url": "https://nadoswap.com/prostovcash",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T17:57:44+00:00",
+            "sha256": "d273e7789f66e2ae3918eb83ea7753463d3e147408607621bf1baf9a40a42d6d"
+        }
+    ]
+}

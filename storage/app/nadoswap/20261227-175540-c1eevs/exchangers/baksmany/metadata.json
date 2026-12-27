@@ -1,0 +1,17 @@
+{
+    "id": 54,
+    "name": "Baksmany",
+    "slug": "baksmany",
+    "url": "https://nadoswap.com/baksmany",
+    "profile_key": "exchanger-catalog-profile-baksmany-ru",
+    "signals_key": "trust-signals-54",
+    "responses": [
+        {
+            "path": "exchangers/baksmany/response.html",
+            "url": "https://nadoswap.com/baksmany",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T17:57:42+00:00",
+            "sha256": "b5f293343b04fb1dffa65929962175f09b499e931e902f6aba286c16348d7f9c"
+        }
+    ]
+}

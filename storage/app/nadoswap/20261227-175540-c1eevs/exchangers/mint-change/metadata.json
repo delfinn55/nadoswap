@@ -1,0 +1,17 @@
+{
+    "id": 9,
+    "name": "Mint Change",
+    "slug": "mint-change",
+    "url": "https://nadoswap.com/mint-change",
+    "profile_key": "exchanger-catalog-profile-mint-change-ru",
+    "signals_key": "trust-signals-9",
+    "responses": [
+        {
+            "path": "exchangers/mint-change/response.html",
+            "url": "https://nadoswap.com/mint-change",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T17:56:50+00:00",
+            "sha256": "07563c681df0ec0573733bad5e2c08b32df2a313014168afc001215427844fc9"
+        }
+    ]
+}

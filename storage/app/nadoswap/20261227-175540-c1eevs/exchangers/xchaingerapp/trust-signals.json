@@ -1,0 +1,405 @@
+{
+    "exchanger_id": 12,
+    "exchanger_name": "XChainger",
+    "context": [],
+    "canonical_signals": {
+        "trust_score": 60,
+        "negative_reviews_last_7d": null,
+        "negative_reviews_last_14d": null,
+        "negative_reviews_last_30d": null,
+        "open_disputes_count": 0,
+        "total_reviews_count": 30,
+        "total_reviews_last_30d": 0,
+        "delay_complaints_last_30d": null,
+        "support_silence_complaints_last_30d": null,
+        "eta_p50_minutes": null,
+        "eta_p90_minutes": null,
+        "avg_execution_minutes": null,
+        "kyc_mode": "required",
+        "kyc_required_always": false,
+        "kyc_refund_standard_no_kyc": null,
+        "kyc_refund_aml_no_kyc": null,
+        "kyc_freeze_on_refusal": false,
+        "kyc_regulator_on_refusal": false,
+        "refund_coverage_score": 0,
+        "refund_has_aml": false,
+        "refund_summary": "Процедура возврата в документах не описана.",
+        "aml_outcome": "manual_review",
+        "aml_recover_path": "described",
+        "license_status": "no_license",
+        "office_address": "Jelenia 3131/1, 811 05 Bratislava – mestská časť Staré Mesto, Slovakia",
+        "legal_address": null,
+        "on_bestchange": false,
+        "on_trustpilot": true,
+        "user_satisfaction_rate": null,
+        "unresolved_issues_count": 0,
+        "resolved_issues_count": 0
+    },
+    "computed_signals": {
+        "reviews_disputes": {
+            "no_negative_30d": {
+                "value": "unknown",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2026-12-28T01:16:41+00:00"
+            },
+            "no_disputes": {
+                "value": "true",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            }
+        },
+        "reviews": {
+            "no_negative_7d": {
+                "value": "unknown",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            },
+            "min_reviews_100": {
+                "value": "false",
+                "confidence": 0.8,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            }
+        },
+        "performance": {
+            "execution_under_30min": {
+                "value": "unknown",
+                "confidence": 0.7,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            }
+        },
+        "sources": {
+            "on_bestchange": {
+                "value": "false",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            },
+            "no_recent_exclusions": {
+                "value": "unknown",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            },
+            "on_trustpilot": {
+                "value": "true",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            }
+        },
+        "quality": {
+            "no_delay_complaints": {
+                "value": "unknown",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            },
+            "no_support_silence": {
+                "value": "unknown",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            }
+        },
+        "licenses": {
+            "has_license": {
+                "value": "false",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            }
+        },
+        "legalization": {
+            "has_office": {
+                "value": "true",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            },
+            "has_legal_address": {
+                "value": "unknown",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            }
+        },
+        "aml": {
+            "aml_outcome_refund": {
+                "value": "true",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            },
+            "aml_outcome_freeze": {
+                "value": "false",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            },
+            "aml_outcome_manual_review": {
+                "value": "true",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            },
+            "aml_outcome_unclear": {
+                "value": "false",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            }
+        },
+        "refund": {
+            "refund_good_coverage": {
+                "value": "false",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            },
+            "refund_has_aml": {
+                "value": "false",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            },
+            "refund_none": {
+                "value": "true",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            },
+            "refund_medium_coverage": {
+                "value": "false",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            }
+        },
+        "kyc": {
+            "kyc_not_required": {
+                "value": "false",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-26T01:16:41+00:00"
+            },
+            "kyc_outcome_described": {
+                "value": "false",
+                "confidence": 1,
+                "calculated_at": "2026-12-27T01:16:41+00:00",
+                "expires_at": "2027-01-03T01:16:41+00:00"
+            }
+        }
+    },
+    "route_signals": null,
+    "calculated_at": "2026-12-27T01:16:41+00:00",
+    "policy_changes": [
+        {
+            "date": "2026-11-04T00:07:47+00:00",
+            "document_type": "privacy_policy",
+            "description": "Политика конфиденциальности не содержит информации о возврате."
+        },
+        {
+            "date": "2026-11-04T00:07:47+00:00",
+            "document_type": "privacy_policy",
+            "description": "Политика конфиденциальности не содержит информации о возврате."
+        },
+        {
+            "date": "2026-11-04T00:07:39+00:00",
+            "document_type": "terms_of_service",
+            "description": "Процедура возврата в документах не описана."
+        },
+        {
+            "date": "2026-11-04T00:07:39+00:00",
+            "document_type": "terms_of_service",
+            "description": "Процедура возврата в документах не описана."
+        },
+        {
+            "date": "2026-11-02T00:07:12+00:00",
+            "document_type": "privacy_policy",
+            "description": "Политика конфиденциальности не содержит информации о возврате."
+        },
+        {
+            "date": "2026-10-15T00:03:00+00:00",
+            "document_type": "terms_of_service",
+            "description": "Процедура возврата в документах не описана."
+        },
+        {
+            "date": "2026-07-10T15:15:34+00:00",
+            "document_type": "refund_policy",
+            "description": "Процедура возврата в документах не описана. Удерживается до 5%."
+        },
+        {
+            "date": "2026-07-10T15:15:07+00:00",
+            "document_type": "aml_policy",
+            "description": "Обменник может вернуть деньги после AML-проверки, но решает сам в каждом случае. Удерживается до 5%; возврат только после прохождения AML."
+        },
+        {
+            "date": "2026-06-01T10:00:00+00:00",
+            "document_type": "aml_policy",
+            "description": "Обменник может вернуть деньги после AML-проверки, но решает сам в каждом случае. Удерживается до 5%; возврат только после прохождения AML."
+        },
+        {
+            "date": "2026-06-01T10:00:00+00:00",
+            "document_type": "refund_policy",
+            "description": "Процедура возврата в документах не описана. Удерживается до 5%."
+        }
+    ],
+    "trust_score_history": [
+        {
+            "date": "2026-11-28T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-11-29T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-11-30T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-01T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-02T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-03T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-04T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-05T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-06T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-07T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-08T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-09T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-10T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-11T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-12T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-13T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-14T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-15T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-16T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-17T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-18T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-19T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-20T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-21T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-22T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-23T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-24T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-25T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-26T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        },
+        {
+            "date": "2026-12-27T03:00:00+03:00",
+            "score": 60,
+            "event_type": "daily"
+        }
+    ],
+    "score_changes": []
+}

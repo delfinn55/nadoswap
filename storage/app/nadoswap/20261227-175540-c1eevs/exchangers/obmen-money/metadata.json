@@ -1,0 +1,17 @@
+{
+    "id": 66,
+    "name": "Obmen Money",
+    "slug": "obmen-money",
+    "url": "https://nadoswap.com/obmen-money",
+    "profile_key": "exchanger-catalog-profile-obmen-money-ru",
+    "signals_key": "trust-signals-66",
+    "responses": [
+        {
+            "path": "exchangers/obmen-money/response.html",
+            "url": "https://nadoswap.com/obmen-money",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T17:56:12+00:00",
+            "sha256": "e977f0314905a08c538d140037b4a39f9068c89ac1b82d4151fb962fec12142a"
+        }
+    ]
+}

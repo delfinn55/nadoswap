@@ -1,0 +1,17 @@
+{
+    "id": 67,
+    "name": "BitcoinBox",
+    "slug": "bitcoinbox",
+    "url": "https://nadoswap.com/bitcoinbox",
+    "profile_key": "exchanger-catalog-profile-bitcoinbox-ru",
+    "signals_key": "trust-signals-67",
+    "responses": [
+        {
+            "path": "exchangers/bitcoinbox/response.html",
+            "url": "https://nadoswap.com/bitcoinbox",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T17:56:36+00:00",
+            "sha256": "29260ab7bccae98bebd2e6c4d4a7329d3b7069ad8a321738d7ac4926159d94ae"
+        }
+    ]
+}
