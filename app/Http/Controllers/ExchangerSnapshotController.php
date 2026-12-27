@@ -17,7 +17,16 @@ class ExchangerSnapshotController extends Controller
 
         $snapshots = $availableIds->map(function (string $id): array {
             try {
-                $manifest = SnapshotReader::open($id)->manifest();
+                $reader = SnapshotReader::open($id);
+                $manifest = $reader->manifest();
+                try {
+                    $averageScore = $reader->all()
+                        ->map(fn (array $item) => $this->mapRow($item)['trust_score'])
+                        ->filter(fn ($value) => is_numeric($value))
+                        ->avg();
+                } catch (SnapshotReadException) {
+                    $averageScore = null;
+                }
 
                 return [
                     'id' => $id,
@@ -25,6 +34,8 @@ class ExchangerSnapshotController extends Controller
                     'status' => (string) ($manifest['status'] ?? 'unknown'),
                     'complete' => (bool) ($manifest['complete'] ?? false),
                     'exchangers_total' => (int) ($manifest['exchangers_total'] ?? 0),
+                    'average_score' => $averageScore,
+                    'started_at' => (string) ($manifest['started_at'] ?? ''),
                     'finished_at' => (string) ($manifest['finished_at'] ?? ''),
                     'error' => null,
                 ];
@@ -35,6 +46,8 @@ class ExchangerSnapshotController extends Controller
                     'status' => 'error',
                     'complete' => false,
                     'exchangers_total' => 0,
+                    'average_score' => null,
+                    'started_at' => '',
                     'finished_at' => '',
                     'error' => $e->getMessage(),
                 ];

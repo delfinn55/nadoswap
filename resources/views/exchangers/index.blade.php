@@ -395,8 +395,8 @@
                         <form method="GET" action="{{ route('snapshots.index') }}">
                             <select id="snapshot-select" name="snapshot" onchange="this.form.submit()" aria-label="Выбор снимка">
                                 @foreach($snapshots as $snap)
-                                    <option value="{{ $snap['id'] }}" @selected($snap['id'] === $selectedSnapshotId)>
-                                        {{ $snap['id'] }} ({{ $snap['mode'] }}, {{ $snap['exchangers_total'] }}, {{ $snap['status'] }})
+                                    <option value="{{ $snap['id'] }}" data-started-at="{{ $snap['started_at'] }}" data-details="Обменники: {{ $snap['exchangers_total'] }}, TrustScore: {{ $snap['average_score'] !== null ? number_format($snap['average_score'], 1, ',', '') : '—' }}" @selected($snap['id'] === $selectedSnapshotId)>
+                                        {{ $snap['id'] }} (Обменники: {{ $snap['exchangers_total'] }}, TrustScore: {{ $snap['average_score'] !== null ? number_format($snap['average_score'], 1, ',', '') : '—' }})
                                     </option>
                                 @endforeach
                             </select>
@@ -617,6 +617,18 @@
 @push('scripts')
 <script>
 (function () {
+    document.querySelectorAll('#snapshot-select option[data-started-at]').forEach((option) => {
+        const value = option.dataset.startedAt;
+        if (!value) return;
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return;
+        const formatted = new Intl.DateTimeFormat('ru-RU', {
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit',
+        }).format(date);
+        option.textContent = `${formatted} (${option.dataset.details})`;
+    });
+
     const table = document.getElementById('exchangers-table');
     const filterInput = document.getElementById('table-filter');
     const clearBtn = document.getElementById('table-filter-clear');
