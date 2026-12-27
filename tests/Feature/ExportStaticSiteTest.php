@@ -41,6 +41,7 @@ class ExportStaticSiteTest extends TestCase
         $this->assertFileExists($this->outputDir.'/favicon.svg');
         $this->assertFileExists($this->outputDir.'/index.html');
         $this->assertFileExists($this->outputDir.'/multi-model-analysis/index.html');
+        $this->assertFileExists($this->outputDir.'/issues/index.html');
         $this->assertFileExists($this->outputDir.'/snapshots/index.html');
         $this->assertFileExists($this->outputDir.'/snapshots/20261226-100000-older/index.html');
         $this->assertFileExists($this->outputDir.'/snapshots/20261227-100000-newer/index.html');
@@ -49,12 +50,24 @@ class ExportStaticSiteTest extends TestCase
         $this->assertStringContainsString('href="./favicon.svg"', $homeHtml);
         $this->assertStringContainsString('href="./snapshots/"', $homeHtml);
         $this->assertStringContainsString('href="./multi-model-analysis/"', $homeHtml);
+        $this->assertStringContainsString('href="./issues/"', $homeHtml);
         $this->assertStringNotContainsString('http://localhost', $homeHtml);
 
         $mmaHtml = File::get($this->outputDir.'/multi-model-analysis/index.html');
         $this->assertStringContainsString('href="../favicon.svg"', $mmaHtml);
         $this->assertStringContainsString('href="../snapshots/"', $mmaHtml);
+        $this->assertStringContainsString('href="../issues/"', $mmaHtml);
         $this->assertStringContainsString('href="https://github.com/delfinn55/multi-model-analysis"', $mmaHtml);
+
+        $issuesHtml = File::get($this->outputDir.'/issues/index.html');
+        $this->assertStringContainsString('href="../favicon.svg"', $issuesHtml);
+        $this->assertStringContainsString('href="../snapshots/"', $issuesHtml);
+        $this->assertStringContainsString('Избыточная выгрузка данных в публичном API', $issuesHtml);
+        $this->assertStringContainsString('../images/issues/mobile-exchange-widget.jpg', $issuesHtml);
+        $this->assertStringContainsString('../images/issues/mobile-trust-overview.jpg', $issuesHtml);
+        $this->assertFileExists($this->outputDir.'/images/issues/mobile-exchange-widget.jpg');
+        $this->assertFileExists($this->outputDir.'/images/issues/mobile-trust-overview.jpg');
+        $this->assertStringNotContainsString('http://localhost', $issuesHtml);
 
         $defaultSnapshotsHtml = File::get($this->outputDir.'/snapshots/index.html');
         $this->assertStringContainsString('Статический архив снимков Nadoswap', $defaultSnapshotsHtml);
