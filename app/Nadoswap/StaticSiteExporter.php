@@ -53,6 +53,14 @@ class StaticSiteExporter
         $totalBytes += $this->writeFile($resolvedOutputDir.'/multi-model-analysis/index.html', $mmaHtml);
         $pages[] = 'multi-model-analysis/index.html';
 
+        $issuesHtml = view('issues', [
+            'isStaticExport' => true,
+            'activeNav' => 'issues',
+            'navUrls' => $this->navUrls(depth: 1),
+        ])->render();
+        $totalBytes += $this->writeFile($resolvedOutputDir.'/issues/index.html', $issuesHtml);
+        $pages[] = 'issues/index.html';
+
         $snapshotIds = SnapshotReader::availableSnapshots($diskName)->reverse()->values()->all();
 
         $defaultData = $this->snapshotController->buildViewData(null, $diskName);
@@ -90,9 +98,11 @@ class StaticSiteExporter
     /**
      * @return array{
      *     favicon: string,
+     *     assets_prefix: string,
      *     home: string,
      *     snapshots: string,
-     *     multi_model_analysis: string
+     *     multi_model_analysis: string,
+     *     issues: string
      * }
      */
     private function navUrls(int $depth): array
@@ -101,9 +111,11 @@ class StaticSiteExporter
 
         return [
             'favicon' => $rootPrefix.'favicon.svg',
+            'assets_prefix' => $rootPrefix,
             'home' => $rootPrefix,
             'snapshots' => $rootPrefix.'snapshots/',
             'multi_model_analysis' => $rootPrefix.'multi-model-analysis/',
+            'issues' => $rootPrefix.'issues/',
         ];
     }
 
@@ -132,6 +144,14 @@ class StaticSiteExporter
                 $target = $outputDir.'/'.$asset;
                 File::copy($source, $target);
                 $bytes += (int) File::size($target);
+            }
+        }
+
+        $imagesDir = public_path('images');
+        if (File::isDirectory($imagesDir)) {
+            File::copyDirectory($imagesDir, $outputDir.'/images');
+            foreach (File::allFiles($outputDir.'/images') as $file) {
+                $bytes += $file->getSize();
             }
         }
 

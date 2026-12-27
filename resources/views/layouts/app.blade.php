@@ -3,10 +3,13 @@
     $homeUrl = $navUrls['home'] ?? route('home');
     $snapshotsUrl = $navUrls['snapshots'] ?? route('snapshots.index');
     $multiModelUrl = $navUrls['multi_model_analysis'] ?? route('multi-model-analysis');
+    $issuesUrl = $navUrls['issues'] ?? route('issues');
     $resolvedActiveNav = $activeNav ?? (
         request()->routeIs('snapshots.*')
             ? 'snapshots'
-            : (request()->routeIs('multi-model-analysis') ? 'multi-model-analysis' : 'home')
+            : (request()->routeIs('multi-model-analysis')
+                ? 'multi-model-analysis'
+                : (request()->routeIs('issues') ? 'issues' : 'home'))
     );
 @endphp
 <!DOCTYPE html>
@@ -160,6 +163,7 @@
         <nav class="nav" aria-label="Основная навигация">
             <a href="{{ $snapshotsUrl }}" @class(['active' => $resolvedActiveNav === 'snapshots'])>Снимки обменников</a>
             <a href="{{ $multiModelUrl }}" @class(['active' => $resolvedActiveNav === 'multi-model-analysis'])>Multi-model analysis</a>
+            <a href="{{ $issuesUrl }}" @class(['active' => $resolvedActiveNav === 'issues'])>Проблемы Nadoswap</a>
         </nav>
     </div>
 </header>
