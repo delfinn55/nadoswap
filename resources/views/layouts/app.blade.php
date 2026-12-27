@@ -125,6 +125,20 @@
             margin: 0 auto;
             padding: 26px 28px 48px;
         }
+        @media (max-width: 560px) {
+            .topbar-inner {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 10px 16px 8px;
+                gap: 4px 16px;
+            }
+            .nav {
+                margin-left: -13px;
+            }
+            .container {
+                padding: 22px 16px 40px;
+            }
+        }
     </style>
     @stack('styles')
 </head>
@@ -134,6 +148,7 @@
         <a href="{{ route('home') }}" class="brand">Nadoswap Test</a>
         <nav class="nav" aria-label="Основная навигация">
             <a href="{{ route('snapshots.index') }}" @class(['active' => request()->routeIs('snapshots.*')])>Снимки</a>
+            <a href="{{ route('multi-model-analysis') }}" @class(['active' => request()->routeIs('multi-model-analysis')])>Multi-model analysis</a>
         </nav>
     </div>
 </header>
