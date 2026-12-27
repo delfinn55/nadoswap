@@ -1,0 +1,17 @@
+{
+    "id": 26,
+    "name": "WayBit",
+    "slug": "waybit",
+    "url": "https://nadoswap.com/waybit",
+    "profile_key": "exchanger-catalog-profile-waybit-ru",
+    "signals_key": "trust-signals-26",
+    "responses": [
+        {
+            "path": "exchangers/waybit/response.html",
+            "url": "https://nadoswap.com/waybit",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T17:00:31+00:00",
+            "sha256": "c3f7d4bb218f88a2ca5d1b98727cc55f80ef8d70fded46832e0114112a37a4b4"
+        }
+    ]
+}

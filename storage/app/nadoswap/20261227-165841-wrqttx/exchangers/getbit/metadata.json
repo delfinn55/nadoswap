@@ -1,0 +1,17 @@
+{
+    "id": 39,
+    "name": "GetBit",
+    "slug": "getbit",
+    "url": "https://nadoswap.com/getbit",
+    "profile_key": "exchanger-catalog-profile-getbit-ru",
+    "signals_key": "trust-signals-39",
+    "responses": [
+        {
+            "path": "exchangers/getbit/response.html",
+            "url": "https://nadoswap.com/getbit",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T17:00:47+00:00",
+            "sha256": "505771f2c9019f78f3ed80fb7747826f5ec4f8fb71a47b257cbe6eeb3547c2a0"
+        }
+    ]
+}

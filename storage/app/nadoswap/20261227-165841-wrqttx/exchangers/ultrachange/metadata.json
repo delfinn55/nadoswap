@@ -1,0 +1,17 @@
+{
+    "id": 43,
+    "name": "UltraChange",
+    "slug": "ultrachange",
+    "url": "https://nadoswap.com/ultrachange",
+    "profile_key": "exchanger-catalog-profile-ultrachange-ru",
+    "signals_key": "trust-signals-43",
+    "responses": [
+        {
+            "path": "exchangers/ultrachange/response.html",
+            "url": "https://nadoswap.com/ultrachange",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T17:00:49+00:00",
+            "sha256": "b63e80ffb20e0dc2b502b173f77f6e0e2970c293b9e4f0bdc94f42dc42b9e2c6"
+        }
+    ]
+}

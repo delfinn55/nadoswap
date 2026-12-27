@@ -1,0 +1,158 @@
+{
+    "id": 77,
+    "name": "UAchanger",
+    "slug": "uachanger",
+    "available": true,
+    "url": "/uachanger",
+    "logo": "https://nadoswap.com/storage/logos/exchanger-77-uachanger.png",
+    "domain_name": "uachanger.com",
+    "city": "Стамбул",
+    "city_extra": 75,
+    "trust_score": 78,
+    "trust_tier": "high",
+    "checked_at": "2026-12-27T01:16:45.000000Z",
+    "has_license": false,
+    "open_disputes": 0,
+    "no_disputes": true,
+    "disputes_state": "fresh",
+    "summary": "Обменник возвращает деньги при техническом сбое обменника, отмене до начала обработки и после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети и задержке платежа) — на усмотрение сервиса. Удерживается до 5%.",
+    "refund": {
+        "score": 3,
+        "label": "Возврат описан",
+        "tone": "positive"
+    },
+    "kyc": {
+        "label": "KYC по риску",
+        "tone": "neutral"
+    },
+    "aml": {
+        "label": "На усмотрение сервиса",
+        "tone": "neutral"
+    },
+    "refund_info": {
+        "aml_check": {
+            "code": "refund_no_docs",
+            "version": 1,
+            "evidence": [
+                {
+                    "text": "При отказе Пользователя от прохождения AML/KYC-верификации средства подлежат возврату Пользователю в течение 10 дней при условии отсутствия с его стороны нарушений настоящего Соглашения или действующего законодательства.",
+                    "document_type": "terms_of_service",
+                    "translated_from": null
+                }
+            ],
+            "chip_term": {
+                "max": 10,
+                "min": null,
+                "firm": true,
+                "unit": "days",
+                "evidence": "При отказе Пользователя от прохождения AML/KYC-верификации средства подлежат возврату Пользователю в течение 10 дней при условии отсутствия с его стороны нарушений настоящего Соглашения или действующего законодательства."
+            },
+            "aml_no_docs": "refund",
+            "aml_stop_pct": 50,
+            "aml_no_refund": [],
+            "aml_with_docs": "refund",
+            "review_reasons": [],
+            "aml_no_docs_term": {
+                "max": 10,
+                "min": null,
+                "firm": true,
+                "unit": "days",
+                "evidence": "При отказе Пользователя от прохождения AML/KYC-верификации средства подлежат возврату Пользователю в течение 10 дней при условии отсутствия с его стороны нарушений настоящего Соглашения или действующего законодательства."
+            },
+            "aml_refund_fee_cap": {
+                "amount": 100,
+                "currency": "USD"
+            },
+            "aml_refund_fee_pct": 5,
+            "aml_with_docs_term": {
+                "max": 3,
+                "min": null,
+                "firm": true,
+                "unit": "business_days",
+                "evidence": "В случае AML-блокировки финальный статус предоставляется в течение 24 часов, возврат средств — до 3 рабочих дней."
+            },
+            "refund_fee_max_pct": 5,
+            "aml_no_docs_evidence": "При отказе Пользователя от прохождения AML/KYC-верификации средства подлежат возврату Пользователю в течение 10 дней при условии отсутствия с его стороны нарушений настоящего Соглашения или действующего законодательства.",
+            "aml_stop_high_risk_pct": 0,
+            "aml_with_docs_evidence": "В случае AML-блокировки финальный статус предоставляется в течение 24 часов, возврат средств — до 3 рабочих дней.",
+            "aml_no_docs_document_type": "terms_of_service",
+            "aml_with_docs_document_type": "refund_policy"
+        },
+        "coverage_score": 3,
+        "summary": "Обменник возвращает деньги при техническом сбое обменника, отмене до начала обработки и после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети и задержке платежа) — на усмотрение сервиса. Удерживается до 5%.",
+        "has_aml": true,
+        "aml_gated": false,
+        "explicit_refusal": false,
+        "fee_max_pct": 5,
+        "scenarios": {
+            "A": {
+                "status": "discretion",
+                "evidence": "12.2. Если автоматическое исполнение Заявки невозможно по независящим от Сервиса обстоятельствам — отсутствию связи, нехватке средств либо ошибочным данным Пользователя, — средства зачисляются на счёт в течение последующих 24 рабочих часов либо возвращаются на реквизиты Пользователя за вычетом комиссионных расходов.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "B": {
+                "status": "discretion",
+                "evidence": "Сервис вправе: Не производить возврат без обращения пользователя. Не компенсировать комиссии платёжных систем. Взимать комиссию за возврат неучтённых средств. Взимать комиссию за возврат при аннулировании заявки после таймаута.",
+                "document_type": "refund_policy",
+                "evidence_translated_from": null
+            },
+            "C": {
+                "status": "firm",
+                "evidence": "Сервис обязуется осуществить возврат в случае, если обмен не был завершён по техническим причинам, не зависящим от пользователя.",
+                "document_type": "refund_policy",
+                "evidence_translated_from": null
+            },
+            "D": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "E": {
+                "status": "firm",
+                "evidence": "При отказе Пользователя от прохождения AML/KYC-верификации средства подлежат возврату Пользователю в течение 10 дней при условии отсутствия с его стороны нарушений настоящего Соглашения или действующего законодательства.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "F": {
+                "status": "firm",
+                "evidence": "9.5. Соглашение вступает в силу с момента завершения формирования Заявки Пользователем, который вправе отказаться от совершения операции по Заявке до момента её оплаты.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            }
+        },
+        "aml_outcome": "manual_review",
+        "aml_outcome_evidence": "Основной принцип — прозрачность, отсутствие бессрочного удержания и понятный исход: возврат либо официальная эскалация.",
+        "aml_outcome_trigger_evidence": "При отказе от предоставления данных возможны два исхода:",
+        "aml_outcome_document_type": "aml_policy",
+        "aml_recover_path": "described",
+        "aml_recover_path_evidence": "Возврат средств в таком случае производится с удержанием комиссии Сервиса в размере до 5%, при этом сумма комиссии не может превышать эквивалент 100 долларов США. При отказе Пользователя от прохождения AML/KYC-верификации средства подлежат возврату Пользователю в течение 10 дней при условии отсутствия с его стороны нарушений настоящего Соглашения или действующего законодательства.",
+        "aml_recover_path_document_type": "terms_of_service",
+        "translated_from": []
+    },
+    "kyc_info": {
+        "no_kyc": false,
+        "mode": "optional",
+        "required_always": false,
+        "refund_standard_no_kyc": null,
+        "refund_aml_no_kyc": 1,
+        "freeze_on_refusal": false,
+        "regulator_on_refusal": true,
+        "refusal_evidence": "При отказе Пользователя от прохождения AML/KYC-верификации средства подлежат возврату Пользователю в течение 10 дней при условии отсутствия с его стороны нарушений настоящего Соглашения или действующего законодательства.",
+        "refusal_evidence_document_type": "terms_of_service",
+        "triggers": [
+            "aml_risk",
+            "fraud_suspicion",
+            "multiple_transfers"
+        ],
+        "documents_requested": [
+            "passport",
+            "address",
+            "selfie",
+            "sof"
+        ],
+        "max_days": null,
+        "summary": "KYC на основе AML-риска и при подозрении на мошенничество — потребуется паспорт / ID, селфи с документом, источник средств (SoF) и подтверждение адреса. При отказе — передача регулятору.",
+        "translated_from": []
+    }
+}

@@ -1,0 +1,144 @@
+{
+    "id": 59,
+    "name": "Moonlight Exchanger",
+    "slug": "moonlight-exchanger",
+    "available": true,
+    "url": "/moonlight-exchanger",
+    "logo": null,
+    "domain_name": "moonlightexchanger.com",
+    "city": "Москва",
+    "city_extra": 10,
+    "trust_score": 68,
+    "trust_tier": "moderate",
+    "checked_at": "2026-12-27T01:16:44.000000Z",
+    "has_license": false,
+    "open_disputes": 0,
+    "no_disputes": true,
+    "disputes_state": "fresh",
+    "summary": "Обменник возвращает деньги после AML-проверки. Возврат только после прохождения AML.",
+    "refund": {
+        "score": 1,
+        "label": "Возврат описан частично",
+        "tone": "neutral"
+    },
+    "kyc": {
+        "label": "Заморозка средств при отказе от KYC",
+        "tone": "warning"
+    },
+    "aml": {
+        "label": "На усмотрение сервиса",
+        "tone": "neutral"
+    },
+    "refund_info": {
+        "aml_check": {
+            "code": "refund_after_docs",
+            "version": 1,
+            "evidence": [
+                {
+                    "text": "После успешного завершения KYC-проверки средства возвращаются на адрес отправителя в течение суток или на другой адрес по запросу Заказчика в срок до 10 суток.",
+                    "document_type": "aml_policy",
+                    "translated_from": null
+                }
+            ],
+            "chip_term": {
+                "max": 1,
+                "min": null,
+                "firm": true,
+                "unit": "days",
+                "evidence": "После успешного завершения KYC-проверки средства возвращаются на адрес отправителя в течение суток или на другой адрес по запросу Заказчика в срок до 10 суток."
+            },
+            "aml_no_docs": "hold",
+            "aml_stop_pct": null,
+            "aml_no_refund": [],
+            "aml_with_docs": "refund",
+            "review_reasons": [],
+            "aml_no_docs_term": null,
+            "aml_refund_fee_cap": null,
+            "aml_refund_fee_pct": 0,
+            "aml_with_docs_term": {
+                "max": 1,
+                "min": null,
+                "firm": true,
+                "unit": "days",
+                "evidence": "После успешного завершения KYC-проверки средства возвращаются на адрес отправителя в течение суток или на другой адрес по запросу Заказчика в срок до 10 суток."
+            },
+            "refund_fee_max_pct": null,
+            "aml_no_docs_evidence": "Если транзакция будет иметь вышеуказанные метки, обмен будет приостановлен, и совершен возврат на адрес отправителя, после прохождения полной верификации личности.",
+            "aml_stop_high_risk_pct": 0.1,
+            "aml_with_docs_evidence": "После успешного завершения KYC-проверки средства возвращаются на адрес отправителя в течение суток или на другой адрес по запросу Заказчика в срок до 10 суток.",
+            "aml_no_docs_document_type": "aml_policy",
+            "aml_with_docs_document_type": "aml_policy"
+        },
+        "coverage_score": 1,
+        "summary": "Обменник возвращает деньги после AML-проверки. Возврат только после прохождения AML.",
+        "has_aml": true,
+        "aml_gated": true,
+        "explicit_refusal": false,
+        "fee_max_pct": 0,
+        "scenarios": {
+            "A": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "B": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "C": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "D": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "E": {
+                "status": "firm",
+                "evidence": "После успешного завершения KYC-проверки средства возвращаются на адрес отправителя в течение суток или на другой адрес по запросу Заказчика в срок до 10 суток.",
+                "document_type": "aml_policy",
+                "evidence_translated_from": null
+            },
+            "F": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            }
+        },
+        "aml_outcome": "manual_review",
+        "aml_outcome_evidence": "В том случае, если при отправке средств со стороны клиента, происходит блокировка биржевого аккаунта обменного пункта, по причине контроля рисков из-за проверки активов клиента, обменный сервис имеет право удерживать средства до момента полной разблокировки аккаунта кастодиального сервиса.",
+        "aml_outcome_trigger_evidence": "К данным активам относятся средства, имеющие следующие метки более 0.1% : Dark Service Dark Market Enforcement action Fraudulent Exchange Child Exploitation Gambling Illegal Service Ransom Mixer Sanctions Terrorism Financing Stolen Coins Scam",
+        "aml_outcome_document_type": "aml_policy",
+        "aml_recover_path": "described",
+        "aml_recover_path_evidence": "В таком случае клиенту необходимо предоставить другой адрес, соответствующий требованиям AML-политики обменного пункта.",
+        "aml_recover_path_document_type": "terms_of_service",
+        "translated_from": []
+    },
+    "kyc_info": {
+        "no_kyc": false,
+        "mode": "optional",
+        "required_always": false,
+        "refund_standard_no_kyc": null,
+        "refund_aml_no_kyc": 0,
+        "freeze_on_refusal": true,
+        "regulator_on_refusal": false,
+        "refusal_evidence": "4.3. Приостановить обмен и удерживать средства до полного подтверждения личности пользователя.",
+        "refusal_evidence_document_type": "terms_of_service",
+        "triggers": [
+            "card_payment",
+            "aml_risk"
+        ],
+        "documents_requested": [
+            "passport",
+            "card_photo",
+            "selfie",
+            "video"
+        ],
+        "max_days": null,
+        "summary": "KYC на основе AML-риска — потребуется паспорт / ID, селфи с документом и видео с документом. При отказе от KYC средства замораживаются.",
+        "translated_from": []
+    }
+}

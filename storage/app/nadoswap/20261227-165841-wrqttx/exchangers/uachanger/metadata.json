@@ -1,0 +1,17 @@
+{
+    "id": 77,
+    "name": "UAchanger",
+    "slug": "uachanger",
+    "url": "https://nadoswap.com/uachanger",
+    "profile_key": "exchanger-catalog-profile-uachanger-ru",
+    "signals_key": "trust-signals-77",
+    "responses": [
+        {
+            "path": "exchangers/uachanger/response.html",
+            "url": "https://nadoswap.com/uachanger",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T16:59:07+00:00",
+            "sha256": "ec454be60c92a74139cfd8009849a15e112d0e97659dbdff11799b482e143a38"
+        }
+    ]
+}

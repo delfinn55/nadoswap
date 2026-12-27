@@ -1,0 +1,17 @@
+{
+    "id": 48,
+    "name": "MoneyPort",
+    "slug": "moneyport",
+    "url": "https://nadoswap.com/moneyport",
+    "profile_key": "exchanger-catalog-profile-moneyport-ru",
+    "signals_key": "trust-signals-48",
+    "responses": [
+        {
+            "path": "exchangers/moneyport/response.html",
+            "url": "https://nadoswap.com/moneyport",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T16:59:18+00:00",
+            "sha256": "6e971e5f7b7f4bc2b66e65d28492368b07d9644aa1a7fbb0ddd323f15ad6e05d"
+        }
+    ]
+}

@@ -1,0 +1,162 @@
+{
+    "id": 91,
+    "name": "CriptHub",
+    "slug": "cripthub",
+    "available": true,
+    "url": "/cripthub",
+    "logo": null,
+    "domain_name": "cripthub.ru",
+    "city": "Москва",
+    "city_extra": 2,
+    "trust_score": 74,
+    "trust_tier": "high",
+    "checked_at": "2026-12-27T01:16:46.000000Z",
+    "has_license": false,
+    "open_disputes": 0,
+    "no_disputes": true,
+    "disputes_state": "fresh",
+    "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, задержке платежа, техническом сбое обменника и после AML-проверки. Удерживается до 5%.",
+    "refund": {
+        "score": 4,
+        "label": "Возврат описан",
+        "tone": "positive"
+    },
+    "kyc": {
+        "label": "KYC по риску",
+        "tone": "neutral"
+    },
+    "aml": {
+        "label": "На усмотрение сервиса",
+        "tone": "neutral"
+    },
+    "refund_info": {
+        "aml_check": {
+            "code": "refund_after_docs",
+            "version": 1,
+            "evidence": [
+                {
+                    "text": "12.3. После проверки — завершение или возврат.",
+                    "document_type": "aml_policy",
+                    "translated_from": null
+                },
+                {
+                    "text": "10.2. Срок — до 7 дней (до 10 рабочих).",
+                    "document_type": "aml_policy",
+                    "translated_from": null
+                }
+            ],
+            "chip_term": {
+                "max": 10,
+                "min": null,
+                "firm": true,
+                "unit": "business_days",
+                "evidence": "10.2. Срок — до 7 дней (до 10 рабочих)."
+            },
+            "aml_no_docs": "service_decides",
+            "aml_stop_pct": 40,
+            "aml_no_refund": [],
+            "aml_with_docs": "refund",
+            "review_reasons": [],
+            "aml_no_docs_term": {
+                "max": 10,
+                "min": null,
+                "firm": true,
+                "unit": "business_days",
+                "evidence": "10.2. Срок — до 7 дней (до 10 рабочих)."
+            },
+            "aml_refund_fee_cap": null,
+            "aml_refund_fee_pct": 5,
+            "aml_with_docs_term": {
+                "max": 10,
+                "min": null,
+                "firm": true,
+                "unit": "business_days",
+                "evidence": "10.2. Срок — до 7 дней (до 10 рабочих)."
+            },
+            "refund_fee_max_pct": 5,
+            "aml_no_docs_evidence": "9.2. При отказе операция отменяется. 9.3. Возможные исходы: возврат средств; эскалация;",
+            "aml_stop_high_risk_pct": 0,
+            "aml_with_docs_evidence": "12.3. После проверки — завершение или возврат.",
+            "aml_no_docs_document_type": "aml_policy",
+            "aml_with_docs_document_type": "aml_policy"
+        },
+        "coverage_score": 4,
+        "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, задержке платежа, техническом сбое обменника и после AML-проверки. Удерживается до 5%.",
+        "has_aml": true,
+        "aml_gated": false,
+        "explicit_refusal": false,
+        "fee_max_pct": 5,
+        "scenarios": {
+            "A": {
+                "status": "firm",
+                "evidence": "Когда сумма, переведенная на счет обменного Сервиса оказалась больше, чем указанная Клиентом в заявке, в размере более 10%, Сервис расторгает по своей инициативе договор, а вся поступившая сумма будет возвращена на указанные реквизиты Клиента, с вычетом всех комиссионных расходов за счет клиента. 6.2 В тех случаях, когда на счет Сервиса CRIPTHUB будет переведена сумма, которая отличается от указанной ранее Клиентом в Заявке и является меньше минимально допустимой суммы обмена — денежные средства на счет отправителя не возвращаются.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "B": {
+                "status": "firm",
+                "evidence": "Титульные знаки от Клиента, оказавшиеся на счете обменного Сервиса после того срока, который указан в заявке и в настоящем Соглашении перечисляются обратно на указанный счет Клиента с разницей всех комиссионных расходов за счет клиента .",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "C": {
+                "status": "firm",
+                "evidence": "6.3 В тех случаях, когда Сервис CRIPTHUB по своей вине задерживает перечисление титульных знаков на реальные реквизиты, которые Клиент указал в заявке на срок более 24 часов, Клиент имеет право требовать произвести расторжения заключенного договора на оказание услуг по обмену, аннулировать Заявку и совершить тем самым возврат своих титульных знаков на указанный в заявке счет. Титульные знаки будут возвращены в полном объеме. Все требования расторжения услуги и возврат затребованных знаков выполняются Сервисом в том случае, если затребованные денежные средства не были уже отправлены на указанные Клиентом в заявке реквизиты. При расторжении и аннулировании договора на обмен электронных титульных знаков их возврат производится Сервисом на протяжении срока в 24 часа с того момента, как Клиент заявил о расторжении договора.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "D": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "E": {
+                "status": "firm",
+                "evidence": "11.9 Возврат криптовалюты высоким риском производится только на кошелек с которого осуществлялся перевод. 11.10 Возврат криптовалюты высоким риском производится в течении 7 дней отделом службы безопасности.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "F": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            }
+        },
+        "aml_outcome": "manual_review",
+        "aml_outcome_evidence": "После проверки — завершение или возврат.",
+        "aml_outcome_trigger_evidence": "6.1. KYC может быть инициирован при: Risk-Score ≥ 60%; подозрительной активности; высокорисковых источниках; запросах регуляторов;",
+        "aml_outcome_document_type": "aml_policy",
+        "aml_recover_path": "described",
+        "aml_recover_path_evidence": "Возврат криптовалюты высоким риском производится только на кошелек с которого осуществлялся перевод. 11.10 Возврат криптовалюты высоким риском производится в течении 7 дней отделом службы безопасности. 11.11 Обменный пункт в праве удержать комиссию до 5% при возврате денежных средств c высоким риском.",
+        "aml_recover_path_document_type": "terms_of_service",
+        "translated_from": []
+    },
+    "kyc_info": {
+        "no_kyc": false,
+        "mode": "optional",
+        "required_always": false,
+        "refund_standard_no_kyc": null,
+        "refund_aml_no_kyc": null,
+        "freeze_on_refusal": false,
+        "regulator_on_refusal": false,
+        "refusal_evidence": null,
+        "refusal_evidence_document_type": null,
+        "triggers": [
+            "aml_risk",
+            "fraud_suspicion",
+            "card_payment",
+            "jurisdiction"
+        ],
+        "documents_requested": [
+            "passport",
+            "selfie",
+            "sof",
+            "address",
+            "video",
+            "card_photo"
+        ],
+        "max_days": null,
+        "summary": "KYC запрашивается на основе AML-риска и при подозрении на мошенничество. Потребуются: паспорт / ID, селфи с документом, источник средств (SoF), подтверждение адреса и видео с документом.",
+        "translated_from": []
+    }
+}

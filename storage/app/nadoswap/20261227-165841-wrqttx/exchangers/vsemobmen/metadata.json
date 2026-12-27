@@ -1,0 +1,17 @@
+{
+    "id": 75,
+    "name": "VsemObmen",
+    "slug": "vsemobmen",
+    "url": "https://nadoswap.com/vsemobmen",
+    "profile_key": "exchanger-catalog-profile-vsemobmen-ru",
+    "signals_key": "trust-signals-75",
+    "responses": [
+        {
+            "path": "exchangers/vsemobmen/response.html",
+            "url": "https://nadoswap.com/vsemobmen",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T17:00:32+00:00",
+            "sha256": "226e795e49db2cf25c639c61379190d18d08ead8ec9cf989169abc5b9c3615c1"
+        }
+    ]
+}

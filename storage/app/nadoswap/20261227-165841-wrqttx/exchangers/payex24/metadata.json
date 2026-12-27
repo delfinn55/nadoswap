@@ -1,0 +1,17 @@
+{
+    "id": 27,
+    "name": "PAYEX24",
+    "slug": "payex24",
+    "url": "https://nadoswap.com/payex24",
+    "profile_key": "exchanger-catalog-profile-payex24-ru",
+    "signals_key": "trust-signals-27",
+    "responses": [
+        {
+            "path": "exchangers/payex24/response.html",
+            "url": "https://nadoswap.com/payex24",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T16:59:30+00:00",
+            "sha256": "5991d21c6ba61bf0e303b9c34e517b5c502096c1a99cf98a68a2b80994b41ff3"
+        }
+    ]
+}

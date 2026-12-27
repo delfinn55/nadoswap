@@ -1,0 +1,17 @@
+{
+    "id": 14,
+    "name": "LeoExchanger",
+    "slug": "leoexchangernet",
+    "url": "https://nadoswap.com/leoexchangernet",
+    "profile_key": "exchanger-catalog-profile-leoexchangernet-ru",
+    "signals_key": "trust-signals-14",
+    "responses": [
+        {
+            "path": "exchangers/leoexchangernet/response.html",
+            "url": "https://nadoswap.com/leoexchangernet",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T16:59:15+00:00",
+            "sha256": "3ee254dcd17336cd6b7698132a5588416cb4e54bfe124123d74a194562662410"
+        }
+    ]
+}

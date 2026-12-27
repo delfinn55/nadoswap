@@ -1,0 +1,17 @@
+{
+    "id": 90,
+    "name": "Lemonchik",
+    "slug": "lemonchik",
+    "url": "https://nadoswap.com/lemonchik",
+    "profile_key": "exchanger-catalog-profile-lemonchik-ru",
+    "signals_key": "trust-signals-90",
+    "responses": [
+        {
+            "path": "exchangers/lemonchik/response.html",
+            "url": "https://nadoswap.com/lemonchik",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T17:00:16+00:00",
+            "sha256": "319982b9b77f8911063348de10ef8dcb4671f13b0abf00c1e72fa8745bfafdc9"
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "id": 87,
+    "name": "MultiKassa",
+    "slug": "multikassa",
+    "url": "https://nadoswap.com/multikassa",
+    "profile_key": "exchanger-catalog-profile-multikassa-ru",
+    "signals_key": "trust-signals-87",
+    "responses": [
+        {
+            "path": "exchangers/multikassa/response.html",
+            "url": "https://nadoswap.com/multikassa",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T17:00:39+00:00",
+            "sha256": "a913ea2857543eec559606732c1a25145543c632237d4f0f85b1a6440ac6206f"
+        }
+    ]
+}
