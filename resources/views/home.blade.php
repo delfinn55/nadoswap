@@ -48,6 +48,6 @@
     <div class="home-card">
         <h1>Nadoswap — локальные снимки</h1>
         <p>Просмотр собранных данных каталога и карточек обменников без сетевых запросов.</p>
-        <a class="home-link" href="{{ route('snapshots.index') }}">Открыть таблицу обменников →</a>
+        <a class="home-link" href="{{ $navUrls['snapshots'] ?? route('snapshots.index') }}">Открыть таблицу обменников →</a>
     </div>
 @endsection

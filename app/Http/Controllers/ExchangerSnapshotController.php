@@ -7,17 +7,39 @@ namespace App\Http\Controllers;
 use App\Nadoswap\Exceptions\SnapshotReadException;
 use App\Nadoswap\SnapshotReader;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
 class ExchangerSnapshotController extends Controller
 {
     public function index(Request $request): View
     {
-        $availableIds = SnapshotReader::availableSnapshots()->reverse()->values();
+        $requestedSnapshot = $request->query('snapshot');
 
-        $snapshots = $availableIds->map(function (string $id): array {
+        return view(
+            'exchangers.index',
+            $this->buildViewData(is_string($requestedSnapshot) ? $requestedSnapshot : null)
+        );
+    }
+
+    /**
+     * @return array{
+     *     snapshots: Collection<int, array<string, mixed>>,
+     *     selectedSnapshotId: string|null,
+     *     olderSnapshotId: string|null,
+     *     newerSnapshotId: string|null,
+     *     manifest: array<string, mixed>|null,
+     *     rows: Collection<int, array<string, mixed>>,
+     *     readError: string|null
+     * }
+     */
+    public function buildViewData(?string $requestedSnapshot = null, string $diskName = 'nadoswap'): array
+    {
+        $availableIds = SnapshotReader::availableSnapshots($diskName)->reverse()->values();
+
+        $snapshots = $availableIds->map(function (string $id) use ($diskName): array {
             try {
-                $reader = SnapshotReader::open($id);
+                $reader = SnapshotReader::open($id, $diskName);
                 $manifest = $reader->manifest();
                 try {
                     $averageScore = $reader->all()
@@ -54,7 +76,6 @@ class ExchangerSnapshotController extends Controller
             }
         });
 
-        $requestedSnapshot = $request->query('snapshot');
         $selectedId = is_string($requestedSnapshot) && trim($requestedSnapshot) !== ''
             ? trim($requestedSnapshot)
             : $this->pickDefaultSnapshotId($snapshots);
@@ -65,7 +86,7 @@ class ExchangerSnapshotController extends Controller
 
         if ($selectedId !== null) {
             try {
-                $reader = SnapshotReader::open($selectedId);
+                $reader = SnapshotReader::open($selectedId, $diskName);
                 $manifest = $reader->manifest();
                 $rows = $reader->all()
                     ->map(fn (array $item): array => $this->mapRow($item))
@@ -91,7 +112,7 @@ class ExchangerSnapshotController extends Controller
             ? $snapshots->get($selectedIndex + 1)['id']
             : null;
 
-        return view('exchangers.index', [
+        return [
             'snapshots' => $snapshots,
             'selectedSnapshotId' => $selectedId,
             'olderSnapshotId' => $olderSnapshotId,
@@ -99,13 +120,13 @@ class ExchangerSnapshotController extends Controller
             'manifest' => $manifest,
             'rows' => $rows,
             'readError' => $readError,
-        ]);
+        ];
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<int, array<string, mixed>>  $snapshots
+     * @param  Collection<int, array<string, mixed>>  $snapshots
      */
-    private function pickDefaultSnapshotId(\Illuminate\Support\Collection $snapshots): ?string
+    private function pickDefaultSnapshotId(Collection $snapshots): ?string
     {
         $preferred = $snapshots->first(
             fn (array $s): bool => $s['mode'] === 'catalog' && $s['complete'] === true

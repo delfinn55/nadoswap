@@ -362,7 +362,11 @@
         <div>
             <h1>Обменники — локальные снимки</h1>
             <div class="subtitle">
-                Данные читаются локально без сети через <code>App\Nadoswap\SnapshotReader</code>
+                @if($isStaticExport ?? false)
+                    Статический архив снимков Nadoswap
+                @else
+                    Данные читаются локально без сети через <code>App\Nadoswap\SnapshotReader</code>
+                @endif
                 @if($manifest)
                     · снимок <span class="mono slug-accent">{{ $manifest['snapshot_id'] }}</span>
                     · {{ $manifest['finished_at'] ?? '—' }}
@@ -377,7 +381,7 @@
                     <div class="snapshot-switcher">
                         @if($olderSnapshotId)
                             <a class="snapshot-nav-btn"
-                               href="{{ route('snapshots.index', ['snapshot' => $olderSnapshotId]) }}"
+                               href="{{ $snapshotUrls[$olderSnapshotId] ?? route('snapshots.index', ['snapshot' => $olderSnapshotId]) }}"
                                title="Предыдущий снимок: {{ $olderSnapshotId }}"
                                aria-label="Предыдущий снимок">
                                 <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -392,19 +396,31 @@
                             </span>
                         @endif
 
-                        <form method="GET" action="{{ route('snapshots.index') }}">
-                            <select id="snapshot-select" name="snapshot" onchange="this.form.submit()" aria-label="Выбор снимка">
-                                @foreach($snapshots as $snap)
-                                    <option value="{{ $snap['id'] }}" data-started-at="{{ $snap['started_at'] }}" data-details="Обменники: {{ $snap['exchangers_total'] }}, TrustScore: {{ $snap['average_score'] !== null ? number_format($snap['average_score'], 1, ',', '') : '—' }}" @selected($snap['id'] === $selectedSnapshotId)>
-                                        {{ $snap['id'] }} (Обменники: {{ $snap['exchangers_total'] }}, TrustScore: {{ $snap['average_score'] !== null ? number_format($snap['average_score'], 1, ',', '') : '—' }})
-                                    </option>
-                                @endforeach
-                            </select>
-                        </form>
+                        @if($isStaticExport ?? false)
+                            <form onsubmit="return false;">
+                                <select id="snapshot-select" name="snapshot" onchange="if (this.value) { window.location.href = this.value; }" aria-label="Выбор снимка">
+                                    @foreach($snapshots as $snap)
+                                        <option value="{{ $snapshotUrls[$snap['id']] ?? '#' }}" data-started-at="{{ $snap['started_at'] }}" data-details="Обменники: {{ $snap['exchangers_total'] }}, TrustScore: {{ $snap['average_score'] !== null ? number_format($snap['average_score'], 1, ',', '') : '—' }}" @selected($snap['id'] === $selectedSnapshotId)>
+                                            {{ $snap['id'] }} (Обменники: {{ $snap['exchangers_total'] }}, TrustScore: {{ $snap['average_score'] !== null ? number_format($snap['average_score'], 1, ',', '') : '—' }})
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </form>
+                        @else
+                            <form method="GET" action="{{ route('snapshots.index') }}">
+                                <select id="snapshot-select" name="snapshot" onchange="this.form.submit()" aria-label="Выбор снимка">
+                                    @foreach($snapshots as $snap)
+                                        <option value="{{ $snap['id'] }}" data-started-at="{{ $snap['started_at'] }}" data-details="Обменники: {{ $snap['exchangers_total'] }}, TrustScore: {{ $snap['average_score'] !== null ? number_format($snap['average_score'], 1, ',', '') : '—' }}" @selected($snap['id'] === $selectedSnapshotId)>
+                                            {{ $snap['id'] }} (Обменники: {{ $snap['exchangers_total'] }}, TrustScore: {{ $snap['average_score'] !== null ? number_format($snap['average_score'], 1, ',', '') : '—' }})
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </form>
+                        @endif
 
                         @if($newerSnapshotId)
                             <a class="snapshot-nav-btn"
-                               href="{{ route('snapshots.index', ['snapshot' => $newerSnapshotId]) }}"
+                               href="{{ $snapshotUrls[$newerSnapshotId] ?? route('snapshots.index', ['snapshot' => $newerSnapshotId]) }}"
                                title="Следующий снимок: {{ $newerSnapshotId }}"
                                aria-label="Следующий снимок">
                                 <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">

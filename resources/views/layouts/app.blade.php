@@ -1,9 +1,20 @@
+@php
+    $faviconUrl = $navUrls['favicon'] ?? '/favicon.svg';
+    $homeUrl = $navUrls['home'] ?? route('home');
+    $snapshotsUrl = $navUrls['snapshots'] ?? route('snapshots.index');
+    $multiModelUrl = $navUrls['multi_model_analysis'] ?? route('multi-model-analysis');
+    $resolvedActiveNav = $activeNav ?? (
+        request()->routeIs('snapshots.*')
+            ? 'snapshots'
+            : (request()->routeIs('multi-model-analysis') ? 'multi-model-analysis' : 'home')
+    );
+@endphp
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="{{ $faviconUrl }}">
     <title>@yield('title', 'Nadoswap Test')</title>
     <style>
         :root {
@@ -145,10 +156,10 @@
 <body>
 <header class="topbar">
     <div class="topbar-inner">
-        <a href="{{ route('home') }}" class="brand">Nadoswap Test</a>
+        <a href="{{ $homeUrl }}" class="brand">Nadoswap Test</a>
         <nav class="nav" aria-label="Основная навигация">
-            <a href="{{ route('snapshots.index') }}" @class(['active' => request()->routeIs('snapshots.*')])>Снимки</a>
-            <a href="{{ route('multi-model-analysis') }}" @class(['active' => request()->routeIs('multi-model-analysis')])>Multi-model analysis</a>
+            <a href="{{ $snapshotsUrl }}" @class(['active' => $resolvedActiveNav === 'snapshots'])>Снимки</a>
+            <a href="{{ $multiModelUrl }}" @class(['active' => $resolvedActiveNav === 'multi-model-analysis'])>Multi-model analysis</a>
         </nav>
     </div>
 </header>

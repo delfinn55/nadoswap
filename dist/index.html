@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <title>Nadoswap Test — Главная</title>
+    <style>
+        :root {
+            --bg: #fbf7ec;
+            --surface: #fffdf7;
+            --surface-alt: #f4eee0;
+            --surface-hover: #f7f1e3;
+            --border: #e5dec9;
+            --border-strong: #d5ccb3;
+            --text: #2e3438;
+            --heading: #263036;
+            --muted: #6f6a5c;
+            --accent: #8c5a2b;
+            --accent-hover: #734820;
+            --accent-soft: #f2e8d5;
+            --accent-ring: rgba(140, 90, 43, 0.18);
+            --code-bg: #f3ecdc;
+            --pos-bg: #e7f0e4;
+            --pos-text: #2f5c37;
+            --neu-bg: #f1ebdd;
+            --neu-text: #595448;
+            --neg-bg: #f6e3df;
+            --neg-text: #8c342b;
+            --warn-bg: #f8eccf;
+            --warn-text: #865718;
+            --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: var(--font-serif);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+            font-size: 15px;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3 {
+            color: var(--heading);
+            font-family: var(--font-serif);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.88em;
+            background: var(--code-bg);
+            color: var(--heading);
+            padding: 1px 6px;
+            border-radius: 5px;
+        }
+        a {
+            color: var(--accent);
+        }
+        a:hover {
+            color: var(--accent-hover);
+        }
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(251, 247, 236, 0.94);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+        .topbar-inner {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 28px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .brand {
+            font-family: var(--font-serif);
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--heading);
+            text-decoration: none;
+            letter-spacing: -0.01em;
+        }
+        .brand:hover {
+            color: var(--accent);
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav a {
+            display: inline-flex;
+            align-items: center;
+            height: 34px;
+            padding: 0 13px;
+            border-radius: 8px;
+            font-family: var(--font-serif);
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .nav a:hover {
+            color: var(--heading);
+            background: var(--surface-alt);
+        }
+        .nav a.active {
+            color: var(--accent-hover);
+            background: var(--accent-soft);
+            font-weight: 700;
+        }
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 26px 28px 48px;
+        }
+        @media (max-width: 560px) {
+            .topbar-inner {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 10px 16px 8px;
+                gap: 4px 16px;
+            }
+            .nav {
+                margin-left: -13px;
+            }
+            .container {
+                padding: 22px 16px 40px;
+            }
+        }
+    </style>
+    <style>
+    .home-card {
+        max-width: 600px;
+        margin: 56px auto;
+        padding: 32px 36px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: 0 2px 12px rgba(46, 52, 56, 0.04);
+    }
+    .home-card h1 {
+        margin: 0 0 10px;
+        font-size: 28px;
+        line-height: 1.25;
+    }
+    .home-card p {
+        margin: 0 0 24px;
+        color: var(--muted);
+        font-size: 16px;
+    }
+    .home-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 18px;
+        border-radius: 9px;
+        background: var(--accent);
+        color: #fffdf7;
+        font-family: var(--font-serif);
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+    }
+    .home-link:hover {
+        background: var(--accent-hover);
+        color: #fffdf7;
+    }
+</style>
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="./" class="brand">Nadoswap Test</a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a href="./snapshots/" class="">Снимки</a>
+            <a href="./multi-model-analysis/" class="">Multi-model analysis</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+        <div class="home-card">
+        <h1>Nadoswap — локальные снимки</h1>
+        <p>Просмотр собранных данных каталога и карточек обменников без сетевых запросов.</p>
+        <a class="home-link" href="./snapshots/">Открыть таблицу обменников →</a>
+    </div>
+</main>
+
+</body>
+</html>
