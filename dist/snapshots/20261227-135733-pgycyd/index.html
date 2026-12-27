@@ -530,6 +530,9 @@
                         
                                                     <form onsubmit="return false;">
                                 <select id="snapshot-select" name="snapshot" onchange="if (this.value) { window.location.href = this.value; }" aria-label="Выбор снимка">
+                                                                            <option value="../20261227-142258-ktyzrt/" data-started-at="2026-12-27T14:22:58+00:00" data-details="Обменники: 74, TrustScore: 67,7" >
+                                            20261227-142258-ktyzrt (Обменники: 74, TrustScore: 67,7)
+                                        </option>
                                                                             <option value="../20261227-135733-pgycyd/" data-started-at="2026-12-27T13:57:33+00:00" data-details="Обменники: 74, TrustScore: 67,7" selected>
                                             20261227-135733-pgycyd (Обменники: 74, TrustScore: 67,7)
                                         </option>
@@ -551,11 +554,14 @@
                                                                     </select>
                             </form>
                         
-                                                    <span class="snapshot-nav-btn disabled" title="Это самый свежий снимок" aria-disabled="true">
+                                                    <a class="snapshot-nav-btn"
+                               href="../20261227-142258-ktyzrt/"
+                               title="Следующий снимок: 20261227-142258-ktyzrt"
+                               aria-label="Следующий снимок">
                                 <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                                     <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
-                            </span>
+                            </a>
                                             </div>
                 </div>
                         <div class="control-group">
