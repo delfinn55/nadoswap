@@ -581,6 +581,45 @@
     .lightbox__nav--prev { left: 18px; }
     .lightbox__nav--next { right: 18px; }
 
+    /* Gauge gradient preview strip */
+    .gauge-strip {
+        margin: 12px 0 14px;
+        padding: 12px 14px;
+        border-radius: 9px;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+    }
+    .gauge-strip__bar {
+        position: relative;
+        height: 12px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #ff0000 0%, #ff612a 22.6%, #bcd700 50%, #0097ff 75%, #00d53f 100%);
+    }
+    .gauge-strip__marker {
+        position: absolute;
+        top: 50%;
+        left: 77%;
+        transform: translate(-50%, -50%);
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 3px solid #28282d;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+    .gauge-strip__stops {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        margin-top: 8px;
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--muted);
+    }
+    .shot-grid--single {
+        grid-template-columns: minmax(0, 420px);
+    }
+
     @media (max-width: 860px) {
         .summary-bar {
             grid-template-columns: repeat(2, 1fr);
@@ -629,7 +668,7 @@
         </div>
         <h1>Проблемы и расхождения на nadoswap.com</h1>
         <p class="issues-lead">
-            Реестр из 14 подтверждённых проблем и расхождений между методикой TrustScore, публичным API, клиентским кодом, мобильной вёрсткой и информационными страницами сайта. Все факты перепроверены по живым страницам, 39 JS-чанкам и снимкам каталога до <code>20261227-192556-xemvt4</code>.
+            Реестр из 15 подтверждённых проблем и расхождений между методикой TrustScore, публичным API, клиентским кодом, дизайном/вёрсткой и информационными страницами сайта. Все факты перепроверены по живым страницам, 39 JS-чанкам и снимкам каталога до <code>20261227-192556-xemvt4</code>.
         </p>
         <div class="decision-box">
             <span class="decision-tag">Эталон</span>
@@ -642,7 +681,7 @@
         <div class="summary-bar" role="group" aria-label="Фильтр по приоритету">
             <button type="button" class="filter-card is-active" data-filter="all">
                 <div class="filter-card__top">
-                    <span class="filter-card__num">14</span>
+                    <span class="filter-card__num">15</span>
                     <span class="badge badge--all">Все</span>
                 </div>
                 <div class="filter-card__desc">Полный список проверенных расхождений</div>
@@ -663,10 +702,10 @@
             </button>
             <button type="button" class="filter-card filter-card--low" data-filter="low">
                 <div class="filter-card__top">
-                    <span class="filter-card__num">4</span>
+                    <span class="filter-card__num">5</span>
                     <span class="badge badge--low">Low</span>
                 </div>
-                <div class="filter-card__desc">UI-отличия, порядок <code>/rating</code>, закрытые веса и <code>/blog</code></div>
+                <div class="filter-card__desc">UI-отличия, цвета шкалы, порядок <code>/rating</code>, закрытые веса и <code>/blog</code></div>
             </button>
         </div>
     </section>
@@ -768,21 +807,28 @@
                     <tr data-priority="low">
                         <td class="matrix-num">12</td>
                         <td><span class="badge badge--low">Low</span></td>
-                        <td><a class="matrix-link" href="#issue-12">Порядок обменников на <code>/rating</code></a></td>
-                        <td><span class="surface-tag">/rating</span> <span class="surface-tag">ByuE0mtb.js</span></td>
-                        <td class="matrix-impact">Заявлено «по убыванию TrustScore», фактически скачок на 47→48 месте (42 → 73) без пояснения</td>
+                        <td><a class="matrix-link" href="#issue-12">Несогласованная цветовая шкала в «Обзоре надёжности»</a></td>
+                        <td><span class="surface-tag">TrustGauge</span> <span class="surface-tag">UX / дизайн</span></td>
+                        <td class="matrix-impact">При балле <code>77</code> («Высокий») маркер в синей зоне <code>#0097FF</code>, слева остаётся яркий красный хвост, а зелёный почти не виден</td>
                     </tr>
                     <tr data-priority="low">
                         <td class="matrix-num">13</td>
                         <td><span class="badge badge--low">Low</span></td>
-                        <td><a class="matrix-link" href="#issue-13">Не опубликованы веса и формула ранжирования</a></td>
-                        <td><span class="surface-tag">/methodology</span></td>
-                        <td class="matrix-impact">В документации нет весов и формулы выдачи; 6+ редких ветвей ни разу не наблюдались (0/814)</td>
+                        <td><a class="matrix-link" href="#issue-13">Порядок обменников на <code>/rating</code></a></td>
+                        <td><span class="surface-tag">/rating</span> <span class="surface-tag">ByuE0mtb.js</span></td>
+                        <td class="matrix-impact">Заявлено «по убыванию TrustScore», фактически скачок на 47→48 месте (42 → 73) без пояснения</td>
                     </tr>
                     <tr data-priority="low">
                         <td class="matrix-num">14</td>
                         <td><span class="badge badge--low">Low</span></td>
-                        <td><a class="matrix-link" href="#issue-14">Счётчики и описание TrustScore в <code>/blog</code></a></td>
+                        <td><a class="matrix-link" href="#issue-14">Не опубликованы веса и формула ранжирования</a></td>
+                        <td><span class="surface-tag">/methodology</span></td>
+                        <td class="matrix-impact">В документации нет весов и формулы выдачи; 6+ редких ветвей ни разу не наблюдались (0/814)</td>
+                    </tr>
+                    <tr data-priority="low">
+                        <td class="matrix-num">15</td>
+                        <td><span class="badge badge--low">Low</span></td>
+                        <td><a class="matrix-link" href="#issue-15">Счётчики и описание TrustScore в <code>/blog</code></a></td>
                         <td><span class="surface-tag">/blog</span></td>
                         <td class="matrix-impact">В статье от 19.11.2026 указано «Возвраты (из 4)» и «Споры (из 2)», споры исключены из TrustScore</td>
                     </tr>
@@ -1131,9 +1177,9 @@
     {{-- LOW --}}
     <section class="priority-group" data-group="low">
         <div class="priority-group__header">
-            <span class="badge badge--low">Low · 4</span>
+            <span class="badge badge--low">Low · 5</span>
             <h2>Минорные расхождения и пробелы</h2>
-            <span class="priority-group__hint">Латентные или локальные UI-отличия, сортировка списка, пробелы документации и устаревший блог</span>
+            <span class="priority-group__hint">Латентные или локальные UI-отличия, цвета шкалы, сортировка списка, пробелы документации и устаревший блог</span>
         </div>
 
         <div class="issue-list">
@@ -1160,6 +1206,62 @@
                 <div class="issue-card__head">
                     <span class="issue-card__num">#12</span>
                     <span class="badge badge--low">Low</span>
+                    <span class="surface-tag">TrustGauge</span>
+                    <span class="surface-tag">D9JA2YpB.js</span>
+                    <span class="surface-tag">UX / дизайн цвета</span>
+                </div>
+                <h3>Несогласованная цветовая шкала в блоке «Обзор надёжности» (<code>TrustGauge</code>)</h3>
+                <p class="issue-card__summary">
+                    Шкала <code>TrustGauge</code> в блоке «Обзор надёжности» использует фиксированный 5-цветный градиент от <code>0</code> до <code>100</code>, который не совпадает с порогами уровней доверия Nadoswap (<code>35 / 70 / 85</code>) и визуально создаёт тревожное впечатление даже у обменников с высоким рейтингом (например, <a href="https://nadoswap.com/onemoment" target="_blank" rel="noopener">OneMoment</a>, 77 баллов — 6-е место в каталоге).
+                </p>
+
+                <div class="gauge-strip" aria-label="Градиент TrustGauge с отметкой 77">
+                    <div class="gauge-strip__bar">
+                        <span class="gauge-strip__marker" title="Позиция 77 баллов"></span>
+                    </div>
+                    <div class="gauge-strip__stops">
+                        <span>0% #FF0000</span>
+                        <span>22.6% #FF612A</span>
+                        <span>50% #BCD700</span>
+                        <span>75% #0097FF (← 77)</span>
+                        <span>100% #00D53F</span>
+                    </div>
+                </div>
+
+                <ul class="issue-points">
+                    <li><strong>Противоречие собственной палитре уровней:</strong> по <code>/methodology</code> и шапке карточки <code>70–84</code> — зелёная зона («Высокий уровень доверия», <code>#00b774</code>). На шкале <code>TrustGauge</code> в точке <code>77</code> дуга окрашена в <strong>сине-голубой (<code>#0097FF</code>)</strong>, которого нет в легенде уровней, а чистый зелёный (<code>#00D53F</code>) начинается только у <code>100</code> (при фактическом потолке формулы <code>81</code>).</li>
+                    <li><strong>Неисчезающий «красный хвост»:</strong> поскольку активная дуга всегда закрашивается от <code>0</code> до текущего балла, самая яркая красно-оранжевая треть (<code>0–35</code>) постоянно остаётся на экране слева даже у лидеров каталога, а зелёный участок на <code>77</code> почти не виден.</li>
+                    <li><strong>Усиление тревожности правым блоком:</strong> рядом на том же экране счётчики <code>KYC / AML: 3 из 6</code> и <code>Качество сервиса: 1 из 2</code> (фактический максимум в каталоге) подсвечены тёплым красновато-оранжевым фоном, усиливая диссонанс с вердиктом «Высокий уровень доверия».</li>
+                </ul>
+
+                <div class="shot-grid shot-grid--single">
+                    <button
+                        type="button"
+                        class="shot-thumb"
+                        data-lightbox-src="{{ $mobileTrustImg }}"
+                        data-lightbox-caption="Блок «Обзор надёжности OneMoment» (балл 77): слева на дуге доминирует красно-оранжевый сегмент, маркер на 77 стоит в синей зоне (#0097FF), а зелёный почти не виден."
+                    >
+                        <span class="shot-thumb__frame">
+                            <img src="{{ $mobileTrustImg }}" alt="Цветовая шкала TrustGauge при балле 77 в блоке Обзор надёжности" loading="lazy">
+                            <span class="shot-thumb__zoom">Увеличить ↗</span>
+                        </span>
+                        <span class="shot-thumb__cap">
+                            <strong>Пример: OneMoment (77 баллов)</strong>
+                            Высокий уровень доверия, но на шкале красный хвост и синий цвет на 77
+                        </span>
+                    </button>
+                </div>
+
+                <div class="issue-verdict">
+                    <strong>Рекомендация:</strong> красить активную дугу одним цветом текущего уровня (<code>&lt; 35</code> красный, <code>35–69</code> оранжевый, <code>70+</code> зелёный) либо привязать остановки градиента к реальным порогам методики (<code>35 / 70 / 85</code>) без постороннего синего <code>#0097FF</code>.
+                </div>
+            </article>
+
+            {{-- #13 --}}
+            <article class="issue-card issue-card--low" id="issue-13" data-priority="low">
+                <div class="issue-card__head">
+                    <span class="issue-card__num">#13</span>
+                    <span class="badge badge--low">Low</span>
                     <span class="surface-tag">/rating</span>
                     <span class="surface-tag">ByuE0mtb.js</span>
                 </div>
@@ -1179,10 +1281,10 @@
                 </div>
             </article>
 
-            {{-- #13 --}}
-            <article class="issue-card issue-card--low" id="issue-13" data-priority="low">
+            {{-- #14 --}}
+            <article class="issue-card issue-card--low" id="issue-14" data-priority="low">
                 <div class="issue-card__head">
-                    <span class="issue-card__num">#13</span>
+                    <span class="issue-card__num">#14</span>
                     <span class="badge badge--low">Low</span>
                     <span class="surface-tag">/methodology</span>
                     <span class="surface-tag">Документация</span>
@@ -1197,10 +1299,10 @@
                 </ul>
             </article>
 
-            {{-- #14 --}}
-            <article class="issue-card issue-card--low" id="issue-14" data-priority="low">
+            {{-- #15 --}}
+            <article class="issue-card issue-card--low" id="issue-15" data-priority="low">
                 <div class="issue-card__head">
-                    <span class="issue-card__num">#14</span>
+                    <span class="issue-card__num">#15</span>
                     <span class="badge badge--low">Low</span>
                     <span class="surface-tag">/blog</span>
                 </div>

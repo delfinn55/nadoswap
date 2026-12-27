@@ -18,8 +18,9 @@ class IssuesPageTest extends TestCase
         $response->assertSee('Две модели оценки на сайте');
         $response->assertSee('Счётчики и описание TrustScore в');
         $response->assertSee('id="issue-1"', false);
-        $response->assertSee('id="issue-14"', false);
+        $response->assertSee('id="issue-15"', false);
         $response->assertSee('Проблемы с вёрсткой для мобильных на странице обменника');
+        $response->assertSee('Несогласованная цветовая шкала в блоке «Обзор надёжности»');
         $response->assertSee('/images/issues/mobile-exchange-widget.jpg', false);
         $response->assertSee('/images/issues/mobile-trust-overview.jpg', false);
         $response->assertSee('id="issues-lightbox"', false);
