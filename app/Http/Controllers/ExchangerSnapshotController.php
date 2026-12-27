@@ -66,9 +66,23 @@ class ExchangerSnapshotController extends Controller
             }
         }
 
+        $selectedIndex = $selectedId !== null
+            ? $snapshots->search(fn (array $s): bool => $s['id'] === $selectedId)
+            : false;
+
+        $newerSnapshotId = is_int($selectedIndex) && $selectedIndex > 0
+            ? $snapshots->get($selectedIndex - 1)['id']
+            : null;
+
+        $olderSnapshotId = is_int($selectedIndex) && $selectedIndex < $snapshots->count() - 1
+            ? $snapshots->get($selectedIndex + 1)['id']
+            : null;
+
         return view('exchangers.index', [
             'snapshots' => $snapshots,
             'selectedSnapshotId' => $selectedId,
+            'olderSnapshotId' => $olderSnapshotId,
+            'newerSnapshotId' => $newerSnapshotId,
             'manifest' => $manifest,
             'rows' => $rows,
             'readError' => $readError,

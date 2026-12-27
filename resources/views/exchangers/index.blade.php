@@ -26,20 +26,180 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 10px;
+        gap: 14px;
+    }
+    .control-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .control-label {
+        font-size: 13px;
+        font-weight: 550;
+        color: var(--muted);
+        white-space: nowrap;
+        user-select: none;
+    }
+    .snapshot-switcher {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid #d5dce6;
+        border-radius: 9px;
+        background-color: var(--surface);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        overflow: hidden;
+    }
+    .snapshot-switcher:hover {
+        border-color: #b7c2d2;
+    }
+    .snapshot-switcher:focus-within {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+    .snapshot-nav-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 36px;
+        color: var(--text);
+        text-decoration: none;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .snapshot-nav-btn:first-child {
+        border-right: 1px solid var(--border);
+    }
+    .snapshot-nav-btn:last-child {
+        border-left: 1px solid var(--border);
+    }
+    .snapshot-nav-btn:hover:not(.disabled) {
+        background: var(--neu-bg);
+        color: var(--accent);
+    }
+    .snapshot-nav-btn.disabled {
+        color: #c0c8d4;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+    .snapshot-switcher form {
+        margin: 0;
+        display: flex;
+    }
+    .control-field {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+    }
+    .control-icon {
+        position: absolute;
+        left: 11px;
+        width: 15px;
+        height: 15px;
+        color: var(--muted);
+        pointer-events: none;
     }
     .controls select,
     .controls input {
-        height: 36px;
-        padding: 0 10px;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        background: var(--surface);
+        height: 38px;
+        border: 1px solid #d5dce6;
+        border-radius: 9px;
+        background-color: var(--surface);
         color: var(--text);
+        font-family: inherit;
         font-size: 13px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
-    .controls input {
-        width: 240px;
+    .controls select {
+        appearance: none;
+        -webkit-appearance: none;
+        padding: 0 34px 0 12px;
+        cursor: pointer;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M6 8l4 4 4-4' stroke='%235d6778' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 11px center;
+    }
+    .controls .snapshot-switcher select {
+        height: 36px;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        background-color: transparent;
+        min-width: 320px;
+    }
+    .controls .snapshot-switcher select:hover,
+    .controls .snapshot-switcher select:focus {
+        outline: none;
+        border: none;
+        box-shadow: none;
+    }
+    .controls input[type="search"] {
+        width: 380px;
+        padding: 0 32px 0 34px;
+    }
+    .controls input[type="search"]::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+        appearance: none;
+    }
+    .controls input::placeholder {
+        color: #8b95a5;
+    }
+    .controls input:hover {
+        border-color: #b7c2d2;
+    }
+    .controls input:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+    .search-clear {
+        position: absolute;
+        right: 8px;
+        width: 20px;
+        height: 20px;
+        border: none;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+    }
+    .search-clear:hover {
+        background: var(--neu-bg);
+        color: var(--text);
+    }
+    .search-clear.visible {
+        display: inline-flex;
+    }
+    @media (max-width: 760px) {
+        .controls,
+        .control-group,
+        .snapshot-switcher,
+        .snapshot-switcher form,
+        .control-field,
+        .controls select,
+        .controls input[type="search"] {
+            width: 100%;
+            min-width: 0;
+        }
+        .control-group {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+        }
+        .snapshot-switcher form {
+            flex: 1;
+        }
     }
     .summary-bar {
         display: flex;
@@ -86,18 +246,20 @@
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 10px;
-        overflow-x: auto;
+        overflow-x: clip;
     }
     table {
         width: 100%;
-        border-collapse: collapse;
+        border-collapse: separate;
+        border-spacing: 0;
         min-width: 1080px;
     }
     thead th {
         position: sticky;
         top: 52px;
+        z-index: 10;
         background: #f9fafb;
-        border-bottom: 1px solid var(--border);
+        box-shadow: inset 0 -1px 0 var(--border);
         text-align: left;
         padding: 10px 12px;
         font-size: 12px;
@@ -106,6 +268,21 @@
         white-space: nowrap;
         cursor: pointer;
         user-select: none;
+    }
+    thead th:first-child {
+        border-top-left-radius: 9px;
+    }
+    thead th:last-child {
+        border-top-right-radius: 9px;
+    }
+    @media (max-width: 1128px) {
+        .table-wrap {
+            overflow-x: auto;
+        }
+        thead th {
+            position: static;
+            top: auto;
+        }
     }
     thead th:hover { color: var(--text); }
     thead th[data-sort-dir="asc"]::after { content: " ▲"; font-size: 10px; }
@@ -177,17 +354,66 @@
 
         <div class="controls">
             @if($snapshots->isNotEmpty())
-                <form method="GET" action="{{ route('snapshots.index') }}">
-                    <select name="snapshot" onchange="this.form.submit()" aria-label="Выбор снимка">
-                        @foreach($snapshots as $snap)
-                            <option value="{{ $snap['id'] }}" @selected($snap['id'] === $selectedSnapshotId)>
-                                {{ $snap['id'] }} ({{ $snap['mode'] }}, {{ $snap['exchangers_total'] }}, {{ $snap['status'] }})
-                            </option>
-                        @endforeach
-                    </select>
-                </form>
+                <div class="control-group">
+                    <label class="control-label" for="snapshot-select">Снимок</label>
+                    <div class="snapshot-switcher">
+                        @if($olderSnapshotId)
+                            <a class="snapshot-nav-btn"
+                               href="{{ route('snapshots.index', ['snapshot' => $olderSnapshotId]) }}"
+                               title="Предыдущий снимок: {{ $olderSnapshotId }}"
+                               aria-label="Предыдущий снимок">
+                                <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                    <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        @else
+                            <span class="snapshot-nav-btn disabled" title="Более ранних снимков нет" aria-disabled="true">
+                                <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                    <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        @endif
+
+                        <form method="GET" action="{{ route('snapshots.index') }}">
+                            <select id="snapshot-select" name="snapshot" onchange="this.form.submit()" aria-label="Выбор снимка">
+                                @foreach($snapshots as $snap)
+                                    <option value="{{ $snap['id'] }}" @selected($snap['id'] === $selectedSnapshotId)>
+                                        {{ $snap['id'] }} ({{ $snap['mode'] }}, {{ $snap['exchangers_total'] }}, {{ $snap['status'] }})
+                                    </option>
+                                @endforeach
+                            </select>
+                        </form>
+
+                        @if($newerSnapshotId)
+                            <a class="snapshot-nav-btn"
+                               href="{{ route('snapshots.index', ['snapshot' => $newerSnapshotId]) }}"
+                               title="Следующий снимок: {{ $newerSnapshotId }}"
+                               aria-label="Следующий снимок">
+                                <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                    <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        @else
+                            <span class="snapshot-nav-btn disabled" title="Это самый свежий снимок" aria-disabled="true">
+                                <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                    <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        @endif
+                    </div>
+                </div>
             @endif
-            <input type="search" id="table-filter" placeholder="Поиск по названию, slug, домену, AML..." autocomplete="off">
+            <div class="control-group">
+                <label class="control-label" for="table-filter">Поиск</label>
+                <div class="control-field">
+                    <svg class="control-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    <input type="search" id="table-filter" placeholder="Поиск по названию, slug, домену, AML..." autocomplete="off">
+                    <button type="button" id="table-filter-clear" class="search-clear" aria-label="Очистить поиск">×</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -375,22 +601,35 @@
 (function () {
     const table = document.getElementById('exchangers-table');
     const filterInput = document.getElementById('table-filter');
+    const clearBtn = document.getElementById('table-filter-clear');
     const visibleCountEl = document.getElementById('visible-count');
     if (!table) return;
 
     const tbody = table.tBodies[0];
     const allRows = Array.from(tbody.rows);
 
+    const applyFilter = () => {
+        const q = filterInput ? filterInput.value.trim().toLowerCase() : '';
+        if (clearBtn) {
+            clearBtn.classList.toggle('visible', q.length > 0);
+        }
+        let visible = 0;
+        for (const row of allRows) {
+            const match = !q || row.textContent.toLowerCase().includes(q);
+            row.style.display = match ? '' : 'none';
+            if (match) visible++;
+        }
+        if (visibleCountEl) visibleCountEl.textContent = String(visible);
+    };
+
     if (filterInput) {
-        filterInput.addEventListener('input', () => {
-            const q = filterInput.value.trim().toLowerCase();
-            let visible = 0;
-            for (const row of allRows) {
-                const match = !q || row.textContent.toLowerCase().includes(q);
-                row.style.display = match ? '' : 'none';
-                if (match) visible++;
-            }
-            if (visibleCountEl) visibleCountEl.textContent = String(visible);
+        filterInput.addEventListener('input', applyFilter);
+    }
+    if (clearBtn && filterInput) {
+        clearBtn.addEventListener('click', () => {
+            filterInput.value = '';
+            applyFilter();
+            filterInput.focus();
         });
     }
 
