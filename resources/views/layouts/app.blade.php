@@ -158,7 +158,7 @@
     <div class="topbar-inner">
         <a href="{{ $homeUrl }}" class="brand">Nadoswap Test</a>
         <nav class="nav" aria-label="Основная навигация">
-            <a href="{{ $snapshotsUrl }}" @class(['active' => $resolvedActiveNav === 'snapshots'])>Снимки</a>
+            <a href="{{ $snapshotsUrl }}" @class(['active' => $resolvedActiveNav === 'snapshots'])>Снимки обменников</a>
             <a href="{{ $multiModelUrl }}" @class(['active' => $resolvedActiveNav === 'multi-model-analysis'])>Multi-model analysis</a>
         </nav>
     </div>
