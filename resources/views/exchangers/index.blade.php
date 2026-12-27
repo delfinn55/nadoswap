@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Nadoswap — Снимки и показатели обменников')
+@section('title', 'Nadoswap Test — Обменники — локальные снимки')
 
 @push('styles')
 <style>
@@ -9,18 +9,17 @@
         flex-wrap: wrap;
         align-items: flex-end;
         justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 16px;
+        gap: 18px;
+        margin-bottom: 22px;
     }
     .header h1 {
-        margin: 0 0 4px;
-        font-size: 22px;
-        font-weight: 650;
-        letter-spacing: -0.01em;
+        margin: 0 0 6px;
+        font-size: 28px;
+        line-height: 1.22;
     }
     .subtitle {
         color: var(--muted);
-        font-size: 13px;
+        font-size: 14px;
     }
     .controls {
         display: flex;
@@ -34,8 +33,9 @@
         gap: 8px;
     }
     .control-label {
-        font-size: 13px;
-        font-weight: 550;
+        font-family: var(--font-serif);
+        font-size: 14px;
+        font-weight: 600;
         color: var(--muted);
         white-space: nowrap;
         user-select: none;
@@ -43,19 +43,19 @@
     .snapshot-switcher {
         display: inline-flex;
         align-items: center;
-        border: 1px solid #d5dce6;
+        border: 1px solid var(--border-strong);
         border-radius: 9px;
         background-color: var(--surface);
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 1px 2px rgba(46, 52, 56, 0.04);
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
         overflow: hidden;
     }
     .snapshot-switcher:hover {
-        border-color: #b7c2d2;
+        border-color: #bfa989;
     }
     .snapshot-switcher:focus-within {
         border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+        box-shadow: 0 0 0 3px var(--accent-ring);
     }
     .snapshot-nav-btn {
         display: inline-flex;
@@ -63,7 +63,7 @@
         justify-content: center;
         width: 34px;
         height: 36px;
-        color: var(--text);
+        color: var(--heading);
         text-decoration: none;
         background: transparent;
         border: none;
@@ -78,11 +78,11 @@
         border-left: 1px solid var(--border);
     }
     .snapshot-nav-btn:hover:not(.disabled) {
-        background: var(--neu-bg);
+        background: var(--surface-alt);
         color: var(--accent);
     }
     .snapshot-nav-btn.disabled {
-        color: #c0c8d4;
+        color: #c9c1ae;
         cursor: not-allowed;
         pointer-events: none;
     }
@@ -106,13 +106,13 @@
     .controls select,
     .controls input {
         height: 38px;
-        border: 1px solid #d5dce6;
+        border: 1px solid var(--border-strong);
         border-radius: 9px;
         background-color: var(--surface);
         color: var(--text);
-        font-family: inherit;
+        font-family: var(--font-sans);
         font-size: 13px;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 1px 2px rgba(46, 52, 56, 0.04);
         transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
     .controls select {
@@ -120,7 +120,7 @@
         -webkit-appearance: none;
         padding: 0 34px 0 12px;
         cursor: pointer;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M6 8l4 4 4-4' stroke='%235d6778' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M6 8l4 4 4-4' stroke='%236f6a5c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
         background-repeat: no-repeat;
         background-position: right 11px center;
     }
@@ -147,15 +147,15 @@
         appearance: none;
     }
     .controls input::placeholder {
-        color: #8b95a5;
+        color: #9a9382;
     }
     .controls input:hover {
-        border-color: #b7c2d2;
+        border-color: #bfa989;
     }
     .controls input:focus {
         outline: none;
         border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+        box-shadow: 0 0 0 3px var(--accent-ring);
     }
     .search-clear {
         position: absolute;
@@ -175,8 +175,8 @@
         padding: 0;
     }
     .search-clear:hover {
-        background: var(--neu-bg);
-        color: var(--text);
+        background: var(--surface-alt);
+        color: var(--heading);
     }
     .search-clear.visible {
         display: inline-flex;
@@ -204,41 +204,44 @@
     .summary-bar {
         display: flex;
         flex-wrap: wrap;
-        gap: 10px;
-        margin-bottom: 16px;
+        gap: 12px;
+        margin-bottom: 20px;
     }
     .stat-card {
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 10px;
-        padding: 10px 14px;
-        min-width: 150px;
+        padding: 11px 16px;
+        min-width: 156px;
     }
     .stat-label {
+        font-family: var(--font-sans);
         font-size: 11px;
         text-transform: uppercase;
         letter-spacing: 0.04em;
         color: var(--muted);
     }
     .stat-value {
-        margin-top: 2px;
-        font-size: 18px;
-        font-weight: 650;
-        font-variant-numeric: tabular-nums;
+        margin-top: 3px;
+        font-family: var(--font-serif);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--heading);
+        font-variant-numeric: lining-nums tabular-nums;
     }
     .alert {
         background: var(--neg-bg);
         color: var(--neg-text);
-        border: 1px solid #f5c2c2;
+        border: 1px solid #e4bdb6;
         border-radius: 10px;
         padding: 12px 16px;
-        margin-bottom: 16px;
+        margin-bottom: 18px;
     }
     .empty {
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 10px;
-        padding: 28px;
+        padding: 32px;
         text-align: center;
         color: var(--muted);
     }
@@ -247,21 +250,24 @@
         border: 1px solid var(--border);
         border-radius: 10px;
         overflow-x: clip;
+        box-shadow: 0 1px 4px rgba(46, 52, 56, 0.03);
     }
     table {
         width: 100%;
         border-collapse: separate;
         border-spacing: 0;
         min-width: 1080px;
+        font-size: 14px;
     }
     thead th {
         position: sticky;
-        top: 52px;
+        top: 54px;
         z-index: 10;
-        background: #f9fafb;
-        box-shadow: inset 0 -1px 0 var(--border);
+        background: var(--surface-alt);
+        box-shadow: inset 0 -1px 0 var(--border-strong);
         text-align: left;
-        padding: 10px 12px;
+        padding: 11px 12px;
+        font-family: var(--font-sans);
         font-size: 12px;
         font-weight: 600;
         color: var(--muted);
@@ -284,41 +290,52 @@
             top: auto;
         }
     }
-    thead th:hover { color: var(--text); }
-    thead th[data-sort-dir="asc"]::after { content: " ▲"; font-size: 10px; }
-    thead th[data-sort-dir="desc"]::after { content: " ▼"; font-size: 10px; }
+    thead th:hover { color: var(--heading); }
+    thead th[data-sort-dir="asc"]::after { content: " ▲"; font-size: 10px; color: var(--accent); }
+    thead th[data-sort-dir="desc"]::after { content: " ▼"; font-size: 10px; color: var(--accent); }
     tbody td {
         border-bottom: 1px solid var(--border);
-        padding: 9px 12px;
+        padding: 10px 12px;
         vertical-align: top;
     }
     tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background: #f8fafc; }
+    tbody tr:hover { background: var(--surface-hover); }
     .num {
         text-align: right;
-        font-variant-numeric: tabular-nums;
+        font-family: var(--font-sans);
+        font-variant-numeric: lining-nums tabular-nums;
         white-space: nowrap;
     }
     .name-main {
-        font-weight: 600;
-        color: var(--text);
+        font-family: var(--font-serif);
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--heading);
     }
     .meta-line {
+        font-family: var(--font-sans);
         font-size: 12px;
         color: var(--muted);
         margin-top: 2px;
     }
     .mono {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-family: var(--font-mono);
         font-size: 12px;
+    }
+    .slug-accent {
+        color: var(--accent);
     }
     .badge {
         display: inline-block;
-        padding: 2px 7px;
+        padding: 2px 8px;
         border-radius: 999px;
+        font-family: var(--font-sans);
         font-size: 12px;
         font-weight: 550;
         white-space: nowrap;
+    }
+    .badge.mono {
+        font-family: var(--font-mono);
     }
     .badge-pos { background: var(--pos-bg); color: var(--pos-text); }
     .badge-neu { background: var(--neu-bg); color: var(--neu-text); }
@@ -326,12 +343,13 @@
     .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
     .score-pill {
         display: inline-block;
-        min-width: 38px;
+        min-width: 40px;
         text-align: center;
-        padding: 3px 8px;
+        padding: 3px 9px;
         border-radius: 8px;
+        font-family: var(--font-sans);
         font-weight: 700;
-        font-variant-numeric: tabular-nums;
+        font-variant-numeric: lining-nums tabular-nums;
     }
     .score-high { background: var(--pos-bg); color: var(--pos-text); }
     .score-mid { background: var(--warn-bg); color: var(--warn-text); }
@@ -342,11 +360,11 @@
 @section('content')
     <div class="header">
         <div>
-            <h1>Обменники Nadoswap — локальный снимок</h1>
+            <h1>Обменники — локальные снимки</h1>
             <div class="subtitle">
                 Данные читаются локально без сети через <code>App\Nadoswap\SnapshotReader</code>
                 @if($manifest)
-                    · снимок <span class="mono">{{ $manifest['snapshot_id'] }}</span>
+                    · снимок <span class="mono slug-accent">{{ $manifest['snapshot_id'] }}</span>
                     · {{ $manifest['finished_at'] ?? '—' }}
                 @endif
             </div>
@@ -528,7 +546,7 @@
                             <td data-sort="{{ strtolower((string) $row['name']) }}">
                                 <div class="name-main">{{ $row['name'] }}</div>
                                 <div class="meta-line">
-                                    <span class="mono">{{ $row['slug'] }}</span>
+                                    <span class="mono slug-accent">/{{ $row['slug'] }}</span>
                                     @if($row['domain_name'])
                                         · {{ $row['domain_name'] }}
                                     @endif
