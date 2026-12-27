@@ -135,7 +135,7 @@
             <div class="eyebrow">TrustScore · Аудит возвратов · 28 декабря 2026</div>
             <h1>Четыре карточки обещают больше, чем правила</h1>
             <p class="lead">Клиент видит «вернут без документов» и рассчитывает получить деньги без проверки личности. Но обменник может запросить документы или задержать возврат. <strong>Сначала нужно уточнить подписи.</strong> За условный возврат +4 не начисляем.</p>
-            <p class="note"><a href="#cyber-money">CyberMoney ↓</a>&ensp;<a href="#code">Код и автотест ↓</a>&ensp;<a href="#journal">Переписка с ИИ ↓</a></p>
+            <p class="note"><a href="https://claude.ai/artifact/Qj2jSG8tPtkrCPUbCr2vZ3" target="_blank" rel="noopener">Исходное задание «TrustScore спорит с подписью» ↗</a></p>
         </div>
         <figure class="chart">
             <figcaption class="kicker">Проверены все {{ $cards->count() }} обменника</figcaption>
@@ -167,12 +167,12 @@
                     $fixed = \App\Nadoswap\AmlRefund::correct($card, $reviews);
                 @endphp
                 <tr>
-                    <td><a href="https://nadoswap.com/{{ $slug }}">{{ $review['name'] }} ↗</a><small>TrustScore <span class="before">{{ $card['trust_score'] }}</span><span class="after">{{ $fixed['trust_score'] }}</span></small></td>
+                    <td><a href="https://nadoswap.com/{{ $slug }}" target="_blank" rel="noopener">{{ $review['name'] }} ↗</a><small>TrustScore <span class="before">{{ $card['trust_score'] }}</span><span class="after">{{ $fixed['trust_score'] }}</span></small></td>
                     <td><span class="before">«{{ $card['label'] }}»</span><span class="after">{{ $fixed['label'] }}</span></td>
                     <td><span class="badge before">Нет</span><span class="badge after">{{ $fixed['kyc_refund_aml_no_kyc'] === true ? 'Да' : 'Нет' }}</span></td>
                     <td>
                         <span class="verdict before">Ошибка в подписи.</span> {{ $review['reason'] }}
-                        <blockquote>«{{ $review['quote'] }}»<a href="{{ $review['url'] }}">{{ $review['section'] }} ↗</a></blockquote>
+                        <blockquote>«{{ $review['quote'] }}»<a href="{{ $review['url'] }}" target="_blank" rel="noopener">{{ $review['section'] }} ↗</a></blockquote>
                     </td>
                 </tr>
             @endforeach
@@ -183,7 +183,7 @@
     <details>
         <summary>Как проверили все 74 карточки</summary>
         <div class="method">
-            Сохранили <a href="https://nadoswap.com/exchangers">8 страниц каталога</a> и 74 карточки без дублей и ошибок.
+            Сохранили <a href="https://nadoswap.com/exchangers" target="_blank" rel="noopener">8 страниц каталога</a> и 74 карточки без дублей и ошибок.
             Снимок <code>20261227-195938-k2dovj</code> начат 27 декабря в 22:59 по Москве.
             Сверили текст в шапке карточки с <code>refund_info.aml_check.code</code>.
             У 17 код равен <code>refund_no_docs</code>. Из них у 13 в загруженных данных
@@ -206,12 +206,12 @@
             </div>
         </div>
         <p><strong class="verdict">Ошибка в балле.</strong> Подпись «{{ $cyber['label'] }}» в
-            <a href="https://nadoswap.com/cyber-money">карточке CyberMoney</a> соответствует правилам.
+            <a href="https://nadoswap.com/cyber-money" target="_blank" rel="noopener">карточке CyberMoney</a> соответствует правилам.
             При среднем риске сервис может вернуть деньги без документов. При высоком риске (от 70%) он блокирует операцию до проверки личности и источника средств.</p>
         <blockquote>«При Medium Risk, если риск не подтверждён или документы не предоставлены — возможен возврат за вычетом комиссии сети»
-            <a href="https://cyber-money.org/aml">AML-политика CyberMoney, версия 1.1, разделы 3 и 7 ↗</a>
+            <a href="https://cyber-money.org/aml" target="_blank" rel="noopener">AML-политика CyberMoney, версия 1.1, разделы 3 и 7 ↗</a>
         </blockquote>
-        <p>В <a href="https://cyber-money.org/rules">общем регламенте</a> упомянут возврат на банковские реквизиты плательщика при невозможности пройти верификацию. Это не гарантирует возврат криптовалюты после AML-проверки.</p>
+        <p>В <a href="https://cyber-money.org/rules" target="_blank" rel="noopener">общем регламенте</a> упомянут возврат на банковские реквизиты плательщика при невозможности пройти верификацию. Это не гарантирует возврат криптовалюты после AML-проверки.</p>
         <p class="note">В данных карточки <code>aml_no_docs = hold</code>, но <code>kyc_refund_aml_no_kyc = true</code>.
             По восстановленной формуле этот признак даёт +4. Если убрать только этот бонус, получится {{ $cyberEstimate['score'] }}.
             Это отдельный расчёт. Исправление четырёх карточек в таблице его не применяет.</p>

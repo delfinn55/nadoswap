@@ -48,7 +48,7 @@
                 @foreach($step[3] ?? [] as $slug => $name)
                     @php($card = $cards[$slug])
                     <div class="evidence">
-                        <a href="https://nadoswap.com/{{ $slug }}">{{ $name }} ↗</a>
+                        <a href="https://nadoswap.com/{{ $slug }}" target="_blank" rel="noopener">{{ $name }} ↗</a>
                         <span>«{{ $card['label'] }}»</span>
                         <code>refund_aml_no_kyc = {{ json_encode($card['kyc_refund_aml_no_kyc']) }}</code>
                         <b>{{ $card['trust_score'] }} {{ $card['kyc_refund_aml_no_kyc'] ? '(с +4)' : '(без +4)' }}</b>

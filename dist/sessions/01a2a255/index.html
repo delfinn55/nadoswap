@@ -1765,9 +1765,9 @@ MEMORY.md:507-524|note=[Vocaboo tmux wrappers and model effort configuration ref
 </table>
 <p>Особенно полезны для нас три механизма:</p>
 <ul>
-<li><a href="https://docs.langchain.com/oss/python/langgraph/interrupts">Human-in-the-loop</a> — остановка процесса для получения ответа пользователя.</li>
-<li><a href="https://docs.langchain.com/oss/python/langgraph/graph-api-send-command">Send и Command</a> — динамическое создание параллельных веток.</li>
-<li><a href="https://docs.langchain.com/oss/python/langgraph/persistence">Persistence</a> — хранение состояния и восстановление выполнения.</li>
+<li><a href="https://docs.langchain.com/oss/python/langgraph/interrupts" target="_blank" rel="noopener">Human-in-the-loop</a> — остановка процесса для получения ответа пользователя.</li>
+<li><a href="https://docs.langchain.com/oss/python/langgraph/graph-api-send-command" target="_blank" rel="noopener">Send и Command</a> — динамическое создание параллельных веток.</li>
+<li><a href="https://docs.langchain.com/oss/python/langgraph/persistence" target="_blank" rel="noopener">Persistence</a> — хранение состояния и восстановление выполнения.</li>
 </ul>
 <h2>3. Можно ли сохранить использование Codex CLI, Claude CLI и Gemini?</h2>
 <p><strong>Да. Переходить на прямое использование API моделей необязательно.</strong></p>
@@ -1856,7 +1856,7 @@ interrupt → Effort аналитика №1?
 </tbody>
 </table>
 <p>При аварийном завершении можно будет продолжить исследование с сохранённого состояния.</p>
-<p>При этом запуск внешних CLI потребуется сделать устойчивым к повторному выполнению. Иначе при восстановлении графа существует риск повторно отправить запрос модели и потратить токены. Это отдельно оговаривается в документации <a href="https://docs.langchain.com/oss/python/langgraph/durable-execution">Durable execution</a>.</p>
+<p>При этом запуск внешних CLI потребуется сделать устойчивым к повторному выполнению. Иначе при восстановлении графа существует риск повторно отправить запрос модели и потратить токены. Это отдельно оговаривается в документации <a href="https://docs.langchain.com/oss/python/langgraph/durable-execution" target="_blank" rel="noopener">Durable execution</a>.</p>
 <h2>6. Нужен ли тогда tmux?</h2>
 <p>Да, я бы оставил.</p>
 <table>

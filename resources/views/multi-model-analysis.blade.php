@@ -335,7 +335,7 @@
         а ещё одна модель, аудитор, сверяет каждый ответ с исходными материалами.
         В отчёте видно, что подтвердилось, а что нет.
     </p>
-    <a class="mma-button" href="https://github.com/delfinn55/multi-model-analysis">Открыть репозиторий на GitHub</a>
+    <a class="mma-button" href="https://github.com/delfinn55/multi-model-analysis" target="_blank" rel="noopener">Открыть репозиторий на GitHub</a>
 
     <ol class="mma-flow" aria-label="Общая схема работы">
         <li>
@@ -577,7 +577,7 @@
         </ul>
         <p class="mma-text mma-after">
             Исходный код:
-            <a href="https://github.com/delfinn55/multi-model-analysis">github.com/delfinn55/multi-model-analysis</a>
+            <a href="https://github.com/delfinn55/multi-model-analysis" target="_blank" rel="noopener">github.com/delfinn55/multi-model-analysis</a>
         </p>
     </section>
 </article>

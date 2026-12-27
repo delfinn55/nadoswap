@@ -27,7 +27,7 @@
             <h2>NadoSwap</h2>
             <p>Приложение сохраняет снимки карточек обменников. В коде можно проверить, как условия возврата после AML влияют на подпись и балл TrustScore.</p>
             <footer>
-                <a class="github" href="https://github.com/delfinn55/nadoswap" aria-label="Открыть NadoSwap на GitHub">GitHub ↗</a>
+                <a class="github" href="https://github.com/delfinn55/nadoswap" target="_blank" rel="noopener" aria-label="Открыть NadoSwap на GitHub">GitHub ↗</a>
                 <a href="{{ $navUrls['home'] ?? route('home') }}#journal">Этапы решения →</a>
             </footer>
         </article>
@@ -36,7 +36,7 @@
             <h2>Multi-model analysis</h2>
             <p>Три модели независимо изучают карточки и правила обменников. Аудитор сверяет их выводы с источниками и отмечает расхождения.</p>
             <footer>
-                <a class="github" href="https://github.com/delfinn55/multi-model-analysis" aria-label="Открыть Multi-model analysis на GitHub">GitHub ↗</a>
+                <a class="github" href="https://github.com/delfinn55/multi-model-analysis" target="_blank" rel="noopener" aria-label="Открыть Multi-model analysis на GitHub">GitHub ↗</a>
                 <a href="{{ $navUrls['multi_model_analysis'] ?? route('multi-model-analysis') }}">Как устроен анализ →</a>
             </footer>
         </article>

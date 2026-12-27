@@ -520,7 +520,7 @@ app.get_graph().draw_mermaid_png(output_file_path=&quot;graph.png&quot;)  # ка
 app.get_graph(xray=True).draw_mermaid()                # вместе с подграфами
 </code></pre>
 <ul>
-<li><strong>Текст Mermaid</strong> можно вставить на <a href="https://mermaid.live">mermaid.live</a> или в Markdown на GitHub в блок <code>mermaid</code>.</li>
+<li><strong>Текст Mermaid</strong> можно вставить на <a href="https://mermaid.live" target="_blank" rel="noopener">mermaid.live</a> или в Markdown на GitHub в блок <code>mermaid</code>.</li>
 <li><strong>PNG</strong> по умолчанию рисует внешний сервис mermaid.ink, то есть названия узлов уйдут в интернет.</li>
 <li><strong>LangGraph Studio</strong> (<code>langgraph dev</code>) показывает граф интерактивно, вместе с ходом выполнения. Для него нужны отдельная установка и <code>langgraph.json</code>.</li>
 </ul>
@@ -543,7 +543,7 @@ graph.add_conditional_edges(&quot;launch&quot;, distribute, [&quot;worker&quot;]
             <p>Готово: в схеме теперь видны все переходы, включая те, что внутри подграфов. Напечатать её можно так:</p>
 <pre><code class="language-bash">~/Sites/multi-model-analysis/mma graph
 </code></pre>
-<p>Команда выводит текст Mermaid и ничего не отправляет в интернет. Вставьте его на <a href="https://mermaid.live">mermaid.live</a> или в Markdown в блок <code>mermaid</code>.</p>
+<p>Команда выводит текст Mermaid и ничего не отправляет в интернет. Вставьте его на <a href="https://mermaid.live" target="_blank" rel="noopener">mermaid.live</a> или в Markdown в блок <code>mermaid</code>.</p>
 <ul>
 <li><strong>Переходы</strong> собраны в одной таблице <code>ROUTES</code> в <code>src/graph.py</code>. Из неё берут стрелки и основной граф, и подграфы, логика анализа не изменилась.</li>
 <li><strong>Новый переход</strong> в узле нужно вписать и в <code>ROUTES</code>. Если забыть, новый тест <code>tests/test_graph.py</code> сразу это покажет: он сверяет таблицу с кодом.</li>
@@ -639,7 +639,7 @@ graph.add_conditional_edges(&quot;launch&quot;, distribute, [&quot;worker&quot;]
 <li><strong>Шапка на телефоне:</strong> два пункта меню не помещались рядом с названием, поэтому на узком экране меню теперь на второй строке. Это видно на всех страницах.</li>
 <li><strong>Laravel Boost:</strong> <code>CLAUDE.md</code> требовал установить его до любых изменений, и я это сделал. Он добавил зависимость для разработки, папку <code>.claude/</code>, файлы <code>.mcp.json</code> и <code>boost.json</code> и переписал <code>CLAUDE.md</code>. В <code>AGENTS.md</code> осталась старая инструкция по установке.</li>
 </ul>
-<p>Сама страница лежит в <a href="https://github.com/delfinn55/nadoswap/blob/main/resources/views/multi-model-analysis.blade.php">multi-model-analysis.blade.php</a>.</p>
+<p>Сама страница лежит в <a href="https://github.com/delfinn55/nadoswap/blob/main/resources/views/multi-model-analysis.blade.php" target="_blank" rel="noopener">multi-model-analysis.blade.php</a>.</p>
 <p>Сделать в <code>nadoswap</code> два локальных коммита в <code>main</code>, отдельно страницу и отдельно Laravel Boost, без папки <code>docs/</code>?</p>
 
         </article>

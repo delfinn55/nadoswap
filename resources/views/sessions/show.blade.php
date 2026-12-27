@@ -30,7 +30,15 @@
         @if($message['part'])<h2 class="chapter" id="part-{{ $message['number'] }}">{{ $message['part'] }}</h2>@endif
         <article class="bubble {{ $message['role'] }}">
             <div class="speaker">{{ $message['role'] === 'user' ? 'Пользователь' : $entry['source'] }}</div>
-            {!! strtr(Illuminate\Support\Str::markdown($message['text'], ['html_input' => 'escape', 'allow_unsafe_links' => false]), $links) !!}
+            @php
+                $html = strtr(Illuminate\Support\Str::markdown($message['text'], ['html_input' => 'escape', 'allow_unsafe_links' => false]), $links);
+                $html = preg_replace(
+                    '~<a href="((?:https?:)?//(?!delfinn55\.github\.io/nadoswap(?:[/#?"]|$))[^"]*)"~i',
+                    '<a href="$1" target="_blank" rel="noopener"',
+                    $html,
+                );
+            @endphp
+            {!! $html !!}
         </article>
     @endforeach
     <div class="heading"><a href="{{ $navUrls['sessions'] ?? route('research.index') }}">← Все сессии</a><a href="#start">К началу ↑</a></div>
