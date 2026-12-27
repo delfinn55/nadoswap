@@ -1,0 +1,7 @@
+<?php
+
+use App\Http\Controllers\ExchangerSnapshotController;
+use Illuminate\Support\Facades\Route;
+
+Route::view('/', 'home')->name('home');
+Route::get('/snapshots', [ExchangerSnapshotController::class, 'index'])->name('snapshots.index');

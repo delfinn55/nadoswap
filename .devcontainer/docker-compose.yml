@@ -1,0 +1,27 @@
+services:
+  workspace:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+      args:
+        PHP_VERSION: ${NADOSWAP_PHP_VERSION:-8.4}
+    init: true
+    volumes:
+      - ..:/workspaces/nadoswap:cached
+    working_dir: /workspaces/nadoswap
+    command:
+      - /bin/sh
+      - /workspaces/nadoswap/.devcontainer/scripts/workspace-entrypoint.sh
+    environment:
+      COMPOSER_ALLOW_SUPERUSER: '1'
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:${NADOSWAP_HTTP_PORT:-13088}:80'
+    volumes:
+      - ./nginx:/etc/nginx:ro
+    depends_on:
+      workspace:
+        condition: service_started
