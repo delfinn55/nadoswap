@@ -1,0 +1,520 @@
+[
+    {
+        "slug": "onlycrypto",
+        "trust_score": 81,
+        "label": "вернут без документов",
+        "code": "refund_no_docs",
+        "kyc_refund_aml_no_kyc": true
+    },
+    {
+        "slug": "best-obmen",
+        "trust_score": 79,
+        "label": "вернут без документов за 10 дней",
+        "code": "refund_no_docs",
+        "kyc_refund_aml_no_kyc": true
+    },
+    {
+        "slug": "mrmoney",
+        "trust_score": 78,
+        "label": "вернут без документов за 7 рабочих дней",
+        "code": "refund_no_docs",
+        "kyc_refund_aml_no_kyc": true
+    },
+    {
+        "slug": "uachanger",
+        "trust_score": 78,
+        "label": "вернут без документов за 10 дней",
+        "code": "refund_no_docs",
+        "kyc_refund_aml_no_kyc": true
+    },
+    {
+        "slug": "xchangiccom",
+        "trust_score": 77,
+        "label": "могут не вернуть",
+        "code": "no_refund",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "onemoment",
+        "trust_score": 77,
+        "label": "вернут без документов за 7–10 рабочих дней",
+        "code": "refund_no_docs",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "catchange",
+        "trust_score": 76,
+        "label": "вернут без документов",
+        "code": "refund_no_docs",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "leoexchangernet",
+        "trust_score": 75,
+        "label": "вернут без документов",
+        "code": "refund_no_docs",
+        "kyc_refund_aml_no_kyc": true
+    },
+    {
+        "slug": "moneyport",
+        "trust_score": 75,
+        "label": "вернут без документов за 7 дней",
+        "code": "refund_no_docs",
+        "kyc_refund_aml_no_kyc": true
+    },
+    {
+        "slug": "obmen-money",
+        "trust_score": 75,
+        "label": "вернут без документов за 30 рабочих дней",
+        "code": "refund_no_docs",
+        "kyc_refund_aml_no_kyc": true
+    },
+    {
+        "slug": "satoshi",
+        "trust_score": 75,
+        "label": "вернут без документов за 30 дней",
+        "code": "refund_no_docs",
+        "kyc_refund_aml_no_kyc": true
+    },
+    {
+        "slug": "cyber-money",
+        "trust_score": 75,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": true
+    },
+    {
+        "slug": "payex24",
+        "trust_score": 74,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "cripthub",
+        "trust_score": 74,
+        "label": "вернут после документов за 10 рабочих дней",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "btcchange24com",
+        "trust_score": 73,
+        "label": "могут не вернуть",
+        "code": "no_refund",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "echange",
+        "trust_score": 73,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "cryptoxchange",
+        "trust_score": 73,
+        "label": "вернут без документов",
+        "code": "refund_no_docs",
+        "kyc_refund_aml_no_kyc": true
+    },
+    {
+        "slug": "yaobmen",
+        "trust_score": 73,
+        "label": "могут не вернуть",
+        "code": "no_refund",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "1mile",
+        "trust_score": 72,
+        "label": "вернут после документов",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "x-pay",
+        "trust_score": 72,
+        "label": "вернут без документов за 7–10 рабочих дней",
+        "code": "refund_no_docs",
+        "kyc_refund_aml_no_kyc": true
+    },
+    {
+        "slug": "bitcoinbox",
+        "trust_score": 72,
+        "label": "вернут после документов",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "coinshop24",
+        "trust_score": 71,
+        "label": "вернут после документов за 7 дней",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "the-grail",
+        "trust_score": 71,
+        "label": "могут не вернуть",
+        "code": "no_refund",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "bitcoinobmennik",
+        "trust_score": 71,
+        "label": "вернут после документов",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "moneta365com",
+        "trust_score": 70,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "coins-black",
+        "trust_score": 70,
+        "label": "вернут после документов за 5–30 дней",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "coinstart",
+        "trust_score": 70,
+        "label": "могут не вернуть",
+        "code": "no_refund",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "mint-change",
+        "trust_score": 69,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "garantiya",
+        "trust_score": 69,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "111obmen",
+        "trust_score": 68,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "tsunami",
+        "trust_score": 68,
+        "label": "могут не вернуть",
+        "code": "no_refund",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "metka",
+        "trust_score": 68,
+        "label": "вернут без документов",
+        "code": "refund_no_docs",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "moonlight-exchanger",
+        "trust_score": 68,
+        "label": "вернут после документов за 1 день",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "lemonchik",
+        "trust_score": 68,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "purechange",
+        "trust_score": 67,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "runtoram",
+        "trust_score": 67,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "tochkaobmena",
+        "trust_score": 67,
+        "label": "вернут после документов",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "changeproject",
+        "trust_score": 65,
+        "label": "вернут после документов",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "bitok777",
+        "trust_score": 65,
+        "label": "вернут после документов за 3 рабочих дня",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "waybit",
+        "trust_score": 64,
+        "label": "вернут после документов",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "vsemobmen",
+        "trust_score": 64,
+        "label": "вернут после документов",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "yochange",
+        "trust_score": 64,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "exway",
+        "trust_score": 64,
+        "label": "вернут после документов за 15 дней",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "multikassa",
+        "trust_score": 64,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "ff",
+        "trust_score": 63,
+        "label": "вернут после документов",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "sapsanexcc",
+        "trust_score": 43,
+        "label": "вернут после документов за 7 дней",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "samurai-exchange",
+        "trust_score": 42,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "getbit",
+        "trust_score": 73,
+        "label": "вернут после документов за 30 дней",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "ultrachange",
+        "trust_score": 73,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "royalcash",
+        "trust_score": 73,
+        "label": "вернут без документов за 7–10 рабочих дней",
+        "code": "refund_no_docs",
+        "kyc_refund_aml_no_kyc": true
+    },
+    {
+        "slug": "eecrypto",
+        "trust_score": 72,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "btcworm-net",
+        "trust_score": 72,
+        "label": "вернут без документов за 30 дней",
+        "code": "refund_no_docs",
+        "kyc_refund_aml_no_kyc": true
+    },
+    {
+        "slug": "poteme",
+        "trust_score": 70,
+        "label": "могут не вернуть",
+        "code": "no_refund",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "ex-money",
+        "trust_score": 70,
+        "label": "вернут после документов",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "monetkins",
+        "trust_score": 70,
+        "label": "могут не вернуть",
+        "code": "no_refund",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "ru-bas",
+        "trust_score": 69,
+        "label": "вернут после документов за 3 рабочих дня",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "mchanger",
+        "trust_score": 69,
+        "label": "могут не вернуть",
+        "code": "no_refund",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "baksmany",
+        "trust_score": 69,
+        "label": "могут не вернуть",
+        "code": "no_refund",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "prostovcash",
+        "trust_score": 69,
+        "label": "вернут после документов",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "multixchange",
+        "trust_score": 69,
+        "label": "вернут без документов за 30 дней",
+        "code": "refund_no_docs",
+        "kyc_refund_aml_no_kyc": true
+    },
+    {
+        "slug": "uniochangecom",
+        "trust_score": 68,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "o-paxum",
+        "trust_score": 68,
+        "label": "вернут после документов за 7 рабочих дней",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "crystalmoney",
+        "trust_score": 68,
+        "label": "вернут без документов",
+        "code": "refund_no_docs",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "blablamoney",
+        "trust_score": 68,
+        "label": "могут не вернуть",
+        "code": "no_refund",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "easyswap",
+        "trust_score": 67,
+        "label": "могут не вернуть",
+        "code": "no_refund",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "barskiydvorobmencom",
+        "trust_score": 65,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "24paybanks",
+        "trust_score": 64,
+        "label": "вернут после документов",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "nadex",
+        "trust_score": 64,
+        "label": "вернут после документов за 15 дней",
+        "code": "refund_after_docs",
+        "kyc_refund_aml_no_kyc": false
+    },
+    {
+        "slug": "xchaingerapp",
+        "trust_score": 60,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "ganeshexchange",
+        "trust_score": 58,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "lemoonpl",
+        "trust_score": 56,
+        "label": "порядок возврата не описан",
+        "code": "not_described",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "nimlabeu",
+        "trust_score": 38,
+        "label": "порядок возврата не описан",
+        "code": "not_described",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "atm24pro",
+        "trust_score": 38,
+        "label": "порядок возврата не описан",
+        "code": "not_described",
+        "kyc_refund_aml_no_kyc": null
+    },
+    {
+        "slug": "alfabitorg",
+        "trust_score": 32,
+        "label": "решает сервис",
+        "code": "service_decides",
+        "kyc_refund_aml_no_kyc": null
+    }
+]
