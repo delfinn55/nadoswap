@@ -66,13 +66,15 @@ class StaticSiteExporter
             ])->render());
         }
 
-        $mmaHtml = view('multi-model-analysis', [
-            'isStaticExport' => true,
-            'activeNav' => 'multi-model-analysis',
-            'navUrls' => $this->navUrls(depth: 1),
-        ])->render();
-        $totalBytes += $this->writeFile($resolvedOutputDir.'/multi-model-analysis/index.html', $mmaHtml);
-        $pages[] = 'multi-model-analysis/index.html';
+        foreach (['repositories', 'multi-model-analysis'] as $view) {
+            $page = $view.'/index.html';
+            $pages[] = $page;
+            $totalBytes += $this->writeFile($resolvedOutputDir.'/'.$page, view($view, [
+                'isStaticExport' => true,
+                'activeNav' => 'repositories',
+                'navUrls' => $this->navUrls(depth: 1),
+            ])->render());
+        }
 
         $issuesHtml = view('issues', [
             'isStaticExport' => true,
@@ -122,6 +124,7 @@ class StaticSiteExporter
      *     assets_prefix: string,
      *     home: string,
      *     snapshots: string,
+     *     repositories: string,
      *     multi_model_analysis: string,
      *     sessions: string,
      *     issues: string
@@ -136,6 +139,7 @@ class StaticSiteExporter
             'assets_prefix' => $rootPrefix,
             'home' => $rootPrefix,
             'snapshots' => $rootPrefix.'snapshots/',
+            'repositories' => $rootPrefix.'repositories/',
             'multi_model_analysis' => $rootPrefix.'multi-model-analysis/',
             'sessions' => $rootPrefix.'sessions/',
             'issues' => $rootPrefix.'issues/',

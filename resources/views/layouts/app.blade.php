@@ -2,12 +2,12 @@
     $faviconUrl = $navUrls['favicon'] ?? '/favicon.svg';
     $homeUrl = $navUrls['home'] ?? route('home');
     $snapshotsUrl = $navUrls['snapshots'] ?? route('snapshots.index');
-    $multiModelUrl = $navUrls['multi_model_analysis'] ?? route('multi-model-analysis');
+    $repositoriesUrl = $navUrls['repositories'] ?? route('repositories');
     $issuesUrl = $navUrls['issues'] ?? route('issues');
     $sessionsUrl = $navUrls['sessions'] ?? route('research.index');
     $resolvedActiveNav = $activeNav ?? match (true) {
         request()->routeIs('snapshots.*') => 'snapshots',
-        request()->routeIs('multi-model-analysis') => 'multi-model-analysis',
+        request()->routeIs('repositories', 'multi-model-analysis') => 'repositories',
         request()->routeIs('issues') => 'issues',
         request()->routeIs('research.*') => 'sessions',
         default => 'home',
@@ -235,7 +235,7 @@
         <nav class="nav" aria-label="Основная навигация">
             <a href="{{ $homeUrl }}" @class(['active' => $resolvedActiveNav === 'home'])>Решение задания</a>
             <a href="{{ $snapshotsUrl }}" @class(['active' => $resolvedActiveNav === 'snapshots'])>Снимки обменников</a>
-            <a href="{{ $multiModelUrl }}" @class(['active' => $resolvedActiveNav === 'multi-model-analysis'])>Multi-model analysis</a>
+            <a href="{{ $repositoriesUrl }}" @class(['active' => $resolvedActiveNav === 'repositories'])>Репозитории</a>
             <a href="{{ $issuesUrl }}" @class(['active' => $resolvedActiveNav === 'issues'])>Выявленные проблемы</a>
             <a href="{{ $sessionsUrl }}" @class(['active' => $resolvedActiveNav === 'sessions'])>Сессии</a>
         </nav>

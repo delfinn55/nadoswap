@@ -328,6 +328,7 @@
 
 @section('content')
 <article class="mma">
+    <a href="{{ $navUrls['repositories'] ?? route('repositories') }}">← Репозитории</a>
     <h1>Multi-model analysis</h1>
     <p class="mma-lead">
         Программа задаёт один вопрос нескольким ИИ-моделям. Они отвечают независимо друг от друга,

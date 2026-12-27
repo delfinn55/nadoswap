@@ -15,11 +15,11 @@ class MultiModelAnalysisPageTest extends TestCase
         $response->assertSee('href="https://github.com/delfinn55/multi-model-analysis"', false);
     }
 
-    public function test_header_menu_links_to_the_page_from_the_home_page(): void
+    public function test_header_menu_links_to_repositories_from_the_home_page(): void
     {
         $response = $this->get('/');
 
         $response->assertOk();
-        $response->assertSee('href="'.route('multi-model-analysis').'"', false);
+        $response->assertSee('href="'.route('repositories').'"', false);
     }
 }

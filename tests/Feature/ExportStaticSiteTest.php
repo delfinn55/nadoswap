@@ -49,7 +49,10 @@ class ExportStaticSiteTest extends TestCase
         $homeHtml = File::get($this->outputDir.'/index.html');
         $this->assertStringContainsString('href="./favicon.svg"', $homeHtml);
         $this->assertStringContainsString('href="./snapshots/"', $homeHtml);
-        $this->assertStringContainsString('href="./multi-model-analysis/"', $homeHtml);
+        $this->assertStringContainsString('href="./repositories/"', $homeHtml);
+        $repositoriesHtml = File::get($this->outputDir.'/repositories/index.html');
+        $this->assertStringContainsString('href="../multi-model-analysis/"', $repositoriesHtml);
+        $this->assertStringContainsString('href="https://github.com/delfinn55/nadoswap"', $repositoriesHtml);
         $this->assertStringContainsString('href="./issues/"', $homeHtml);
         $this->assertStringNotContainsString('http://localhost', $homeHtml);
 
