@@ -466,7 +466,7 @@
         width: 100%;
         border-collapse: separate;
         border-spacing: 0;
-        min-width: 1080px;
+        min-width: 1290px;
         font-size: 14px;
     }
     thead th {
@@ -491,7 +491,10 @@
     thead th:last-child {
         border-top-right-radius: 9px;
     }
-    @media (max-width: 1128px) {
+    .card-label { min-width: 168px; font-weight: 600; color: var(--heading); }
+    .snapshot-key { max-width: 94ch; color: var(--muted); font-size: 14px; margin: 20px 0 14px; }
+    thead th, tbody td { padding-inline: 8px; }
+    @media (max-width: 1439px) {
         .table-wrap {
             overflow-x: auto;
         }
@@ -605,7 +608,7 @@
                                     <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </a>
-                        
+
                                                     <form onsubmit="return false;">
                                 <select id="snapshot-select" name="snapshot" onchange="if (this.value) { window.location.href = this.value; }" aria-label="Выбор снимка">
                                                                             <option value="../20261227-195938-k2dovj/" data-started-at="2026-12-27T19:59:38+00:00" data-details="Обменники: 74, TrustScore: 67,7" >
@@ -646,7 +649,7 @@
                                         </option>
                                                                     </select>
                             </form>
-                        
+
                                                     <a class="snapshot-nav-btn"
                                href="../20261227-142258-ktyzrt/"
                                title="Следующий снимок: 20261227-142258-ktyzrt"
@@ -671,7 +674,7 @@
         </div>
     </div>
 
-    
+
                     <div class="summary-bar">
             <div class="stat-card">
                 <div class="stat-label">Обменников</div>
@@ -702,8 +705,14 @@
                 </div>
             </div>
         </div>
-    
-                    <div class="table-wrap">
+
+                    <div class="snapshot-key">
+                            <strong>Во всём снимке «вернут без документов» — 17.</strong>
+                С бонусом +4 — 13, без бонуса — 4.
+                        <p>В колонке «Подпись на карточке» приведён текст после «Проверка KYC и AML» из сохранённой страницы.
+                Служебные поля <code>aml_no_docs</code> и <code>aml.label</code> могут отличаться от этой подписи.</p>
+        </div>
+        <div class="table-wrap">
             <table id="exchangers-table">
                 <thead>
                     <tr>
@@ -711,10 +720,11 @@
                         <th data-type="num">ID</th>
                         <th data-type="str">Обменник</th>
                         <th data-type="num" data-sort-dir="desc">TrustScore</th>
+                        <th data-type="str">Подпись на карточке</th>
+                        <th data-type="str">kyc_refund_aml_no_kyc</th>
                         <th data-type="str">KYC</th>
                         <th data-type="str">Возврат</th>
-                        <th data-type="str">AML / aml_no_docs</th>
-                        <th data-type="str">kyc_refund_aml_no_kyc</th>
+                        <th data-type="str">Данные AML</th>
                         <th data-type="num">Отзывы</th>
                         <th data-type="num">Споры</th>
                         <th data-type="num">Изм. балла</th>
@@ -736,6 +746,13 @@
                                 <span class="score-pill score-high">81</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут без документов</td>
+                            <td data-sort="true">
+                                <span class="badge badge-pos mono">true</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 1
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC по риску</div>
                                 <div class="meta-line mono">optional</div>
@@ -748,17 +765,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="refund">
-                                <span class="badge badge-pos mono">refund</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-pos mono">refund</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_no_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="true">
-                                <span class="badge badge-pos mono">true</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 1
-                                </div>
                             </td>
                             <td class="num" data-sort="70">
                                 <div>70</div>
@@ -791,6 +802,13 @@
                                 <span class="score-pill score-high">79</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут без документов за 10 дней</td>
+                            <td data-sort="true">
+                                <span class="badge badge-pos mono">true</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 1
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -803,17 +821,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="refund">
-                                <span class="badge badge-pos mono">refund</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-pos mono">refund</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_no_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="true">
-                                <span class="badge badge-pos mono">true</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 1
-                                </div>
                             </td>
                             <td class="num" data-sort="242">
                                 <div>242</div>
@@ -844,6 +856,13 @@
                                 <span class="score-pill score-high">78</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут без документов за 7 рабочих дней</td>
+                            <td data-sort="true">
+                                <span class="badge badge-pos mono">true</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 1
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC по риску</div>
                                 <div class="meta-line mono">optional</div>
@@ -856,17 +875,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="refund">
-                                <span class="badge badge-pos mono">refund</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-pos mono">refund</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_no_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="true">
-                                <span class="badge badge-pos mono">true</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 1
-                                </div>
                             </td>
                             <td class="num" data-sort="1122">
                                 <div>1122</div>
@@ -899,6 +912,13 @@
                                 <span class="score-pill score-high">78</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут без документов за 10 дней</td>
+                            <td data-sort="true">
+                                <span class="badge badge-pos mono">true</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 1
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC по риску</div>
                                 <div class="meta-line mono">optional</div>
@@ -911,17 +931,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="refund">
-                                <span class="badge badge-pos mono">refund</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-pos mono">refund</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_no_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="true">
-                                <span class="badge badge-pos mono">true</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 1
-                                </div>
                             </td>
                             <td class="num" data-sort="392">
                                 <div>392</div>
@@ -954,6 +968,13 @@
                                 <span class="score-pill score-high">77</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут без документов за 7–10 рабочих дней</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC по риску</div>
                                 <div class="meta-line mono">optional</div>
@@ -966,17 +987,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="refund">
-                                <span class="badge badge-pos mono">refund</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-pos mono">refund</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_no_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="217">
                                 <div>217</div>
@@ -1009,6 +1024,13 @@
                                 <span class="score-pill score-high">77</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">могут не вернуть</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -1020,17 +1042,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">no_refund</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="193">
                                 <div>193</div>
@@ -1061,6 +1077,13 @@
                                 <span class="score-pill score-high">76</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут без документов</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -1073,17 +1096,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="refund">
-                                <span class="badge badge-pos mono">refund</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-pos mono">refund</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_no_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="1681">
                                 <div>1681</div>
@@ -1114,6 +1131,13 @@
                                 <span class="score-pill score-high">75</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="true">
+                                <span class="badge badge-pos mono">true</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 1
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -1125,17 +1149,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="true">
-                                <span class="badge badge-pos mono">true</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 1
-                                </div>
                             </td>
                             <td class="num" data-sort="118">
                                 <div>118</div>
@@ -1166,6 +1184,13 @@
                                 <span class="score-pill score-high">75</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут без документов</td>
+                            <td data-sort="true">
+                                <span class="badge badge-pos mono">true</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 1
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -1178,17 +1203,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="refund">
-                                <span class="badge badge-pos mono">refund</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-pos mono">refund</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_no_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="true">
-                                <span class="badge badge-pos mono">true</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 1
-                                </div>
                             </td>
                             <td class="num" data-sort="127">
                                 <div>127</div>
@@ -1219,6 +1238,13 @@
                                 <span class="score-pill score-high">75</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут без документов за 7 дней</td>
+                            <td data-sort="true">
+                                <span class="badge badge-pos mono">true</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 1
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC по риску</div>
                                 <div class="meta-line mono">optional</div>
@@ -1231,17 +1257,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="refund">
-                                <span class="badge badge-pos mono">refund</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-pos mono">refund</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_no_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="true">
-                                <span class="badge badge-pos mono">true</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 1
-                                </div>
                             </td>
                             <td class="num" data-sort="819">
                                 <div>819</div>
@@ -1273,6 +1293,13 @@
                                 <span class="score-pill score-high">75</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут без документов за 30 рабочих дней</td>
+                            <td data-sort="true">
+                                <span class="badge badge-pos mono">true</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 1
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC по риску</div>
                                 <div class="meta-line mono">optional</div>
@@ -1285,17 +1312,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="refund">
-                                <span class="badge badge-pos mono">refund</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-pos mono">refund</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_no_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="true">
-                                <span class="badge badge-pos mono">true</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 1
-                                </div>
                             </td>
                             <td class="num" data-sort="578">
                                 <div>578</div>
@@ -1327,6 +1348,13 @@
                                 <span class="score-pill score-high">75</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут без документов за 30 дней</td>
+                            <td data-sort="true">
+                                <span class="badge badge-pos mono">true</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 1
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC по риску</div>
                                 <div class="meta-line mono">optional</div>
@@ -1339,17 +1367,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="refund">
-                                <span class="badge badge-pos mono">refund</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-pos mono">refund</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_no_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="true">
-                                <span class="badge badge-pos mono">true</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 1
-                                </div>
                             </td>
                             <td class="num" data-sort="284">
                                 <div>284</div>
@@ -1381,6 +1403,13 @@
                                 <span class="score-pill score-high">74</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут после документов за 10 рабочих дней</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC по риску</div>
                                 <div class="meta-line mono">optional</div>
@@ -1393,17 +1422,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="service_decides">
-                                <span class="badge badge-warn mono">service_decides</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-warn mono">service_decides</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="95">
                                 <div>95</div>
@@ -1436,6 +1459,13 @@
                                 <span class="score-pill score-high">74</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -1448,17 +1478,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="1215">
                                 <div>1215</div>
@@ -1490,6 +1514,13 @@
                                 <span class="score-pill score-high">73</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">могут не вернуть</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -1502,17 +1533,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="service_decides">
-                                <span class="badge badge-warn mono">service_decides</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-warn mono">service_decides</span>
                                 <div class="meta-line">
                                     <span class="mono">no_refund</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="1563">
                                 <div>1563</div>
@@ -1543,6 +1568,13 @@
                                 <span class="score-pill score-high">73</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут без документов</td>
+                            <td data-sort="true">
+                                <span class="badge badge-pos mono">true</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 1
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC по риску</div>
                                 <div class="meta-line mono">optional</div>
@@ -1555,17 +1587,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="refund">
-                                <span class="badge badge-pos mono">refund</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-pos mono">refund</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_no_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="true">
-                                <span class="badge badge-pos mono">true</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 1
-                                </div>
                             </td>
                             <td class="num" data-sort="135">
                                 <div>135</div>
@@ -1597,6 +1623,13 @@
                                 <span class="score-pill score-high">73</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC по риску</div>
                                 <div class="meta-line mono">optional</div>
@@ -1609,17 +1642,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="77">
                                 <div>77</div>
@@ -1650,6 +1677,13 @@
                                 <span class="score-pill score-high">73</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут после документов за 30 дней</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC по риску</div>
                                 <div class="meta-line mono">optional</div>
@@ -1662,17 +1696,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="not_stated">
-                                <span class="badge badge-neu mono">not_stated</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neu mono">not_stated</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="3438">
                                 <div>3438</div>
@@ -1703,6 +1731,13 @@
                                 <span class="score-pill score-high">73</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут без документов за 7–10 рабочих дней</td>
+                            <td data-sort="true">
+                                <span class="badge badge-pos mono">true</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 1
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -1715,17 +1750,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="refund">
-                                <span class="badge badge-pos mono">refund</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-pos mono">refund</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_no_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="true">
-                                <span class="badge badge-pos mono">true</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 1
-                                </div>
                             </td>
                             <td class="num" data-sort="119">
                                 <div>119</div>
@@ -1756,6 +1785,13 @@
                                 <span class="score-pill score-high">73</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC по риску</div>
                                 <div class="meta-line mono">optional</div>
@@ -1768,17 +1804,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="not_stated">
-                                <span class="badge badge-neu mono">not_stated</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neu mono">not_stated</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="102">
                                 <div>102</div>
@@ -1810,6 +1840,13 @@
                                 <span class="score-pill score-high">73</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">могут не вернуть</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -1822,17 +1859,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="refund">
-                                <span class="badge badge-pos mono">refund</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-pos mono">refund</span>
                                 <div class="meta-line">
                                     <span class="mono">no_refund</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="219">
                                 <div>219</div>
@@ -1864,6 +1895,13 @@
                                 <span class="score-pill score-high">72</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут после документов</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -1876,17 +1914,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="1455">
                                 <div>1455</div>
@@ -1917,6 +1949,13 @@
                                 <span class="score-pill score-high">72</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут без документов за 30 дней</td>
+                            <td data-sort="true">
+                                <span class="badge badge-pos mono">true</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 1
+                                </div>
+                            </td>
                             <td data-sort="depends_on_amount">
                                 <div>KYC при крупных суммах</div>
                                 <div class="meta-line mono">depends_on_amount</div>
@@ -1929,17 +1968,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="refund">
-                                <span class="badge badge-pos mono">refund</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-pos mono">refund</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_no_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="true">
-                                <span class="badge badge-pos mono">true</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 1
-                                </div>
                             </td>
                             <td class="num" data-sort="117">
                                 <div>117</div>
@@ -1970,6 +2003,13 @@
                                 <span class="score-pill score-high">72</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут после документов</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -1982,17 +2022,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="457">
                                 <div>457</div>
@@ -2024,6 +2058,13 @@
                                 <span class="score-pill score-high">72</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -2036,17 +2077,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="2">
                                 <div>2</div>
@@ -2077,6 +2112,13 @@
                                 <span class="score-pill score-high">72</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут без документов за 7–10 рабочих дней</td>
+                            <td data-sort="true">
+                                <span class="badge badge-pos mono">true</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 1
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC по риску</div>
                                 <div class="meta-line mono">optional</div>
@@ -2089,17 +2131,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="refund">
-                                <span class="badge badge-pos mono">refund</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-pos mono">refund</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_no_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="true">
-                                <span class="badge badge-pos mono">true</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 1
-                                </div>
                             </td>
                             <td class="num" data-sort="1041">
                                 <div>1041</div>
@@ -2131,6 +2167,13 @@
                                 <span class="score-pill score-high">71</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут после документов</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -2143,17 +2186,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="99">
                                 <div>99</div>
@@ -2184,6 +2221,13 @@
                                 <span class="score-pill score-high">71</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут после документов за 7 дней</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -2196,17 +2240,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="service_decides">
-                                <span class="badge badge-warn mono">service_decides</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-warn mono">service_decides</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="821">
                                 <div>821</div>
@@ -2237,6 +2275,13 @@
                                 <span class="score-pill score-high">71</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">могут не вернуть</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -2249,17 +2294,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">no_refund</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="638">
                                 <div>638</div>
@@ -2290,6 +2329,13 @@
                                 <span class="score-pill score-high">70</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">могут не вернуть</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -2302,17 +2348,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">no_refund</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="132">
                                 <div>132</div>
@@ -2345,6 +2385,13 @@
                                 <span class="score-pill score-high">70</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут после документов за 5–30 дней</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -2357,17 +2404,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="service_decides">
-                                <span class="badge badge-warn mono">service_decides</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-warn mono">service_decides</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="314">
                                 <div>314</div>
@@ -2399,6 +2440,13 @@
                                 <span class="score-pill score-high">70</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">вернут после документов</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="depends_on_amount">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">depends_on_amount</div>
@@ -2411,17 +2459,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="233">
                                 <div>233</div>
@@ -2453,6 +2495,13 @@
                                 <span class="score-pill score-high">70</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -2465,17 +2514,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="1166">
                                 <div>1166</div>
@@ -2506,6 +2549,13 @@
                                 <span class="score-pill score-high">70</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">могут не вернуть</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -2518,17 +2568,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">no_refund</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="191">
                                 <div>191</div>
@@ -2560,6 +2604,13 @@
                                 <span class="score-pill score-high">70</span>
                                                                     <div class="meta-line">high</div>
                                                             </td>
+                            <td class="card-label">могут не вернуть</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -2572,17 +2623,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">no_refund</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="667">
                                 <div>667</div>
@@ -2613,6 +2658,13 @@
                                 <span class="score-pill score-mid">69</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">могут не вернуть</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -2625,17 +2677,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">no_refund</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="319">
                                 <div>319</div>
@@ -2666,6 +2712,13 @@
                                 <span class="score-pill score-mid">69</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -2678,17 +2731,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="210">
                                 <div>210</div>
@@ -2721,6 +2768,13 @@
                                 <span class="score-pill score-mid">69</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC по риску</div>
                                 <div class="meta-line mono">optional</div>
@@ -2733,17 +2787,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="not_stated">
-                                <span class="badge badge-neu mono">not_stated</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neu mono">not_stated</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="330">
                                 <div>330</div>
@@ -2774,6 +2822,13 @@
                                 <span class="score-pill score-mid">69</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">вернут без документов за 30 дней</td>
+                            <td data-sort="true">
+                                <span class="badge badge-pos mono">true</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 1
+                                </div>
+                            </td>
                             <td data-sort="required">
                                 <div>KYC обязателен</div>
                                 <div class="meta-line mono">required</div>
@@ -2786,17 +2841,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="refund">
-                                <span class="badge badge-pos mono">refund</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-pos mono">refund</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_no_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="true">
-                                <span class="badge badge-pos mono">true</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 1
-                                </div>
                             </td>
                             <td class="num" data-sort="503">
                                 <div>503</div>
@@ -2828,6 +2877,13 @@
                                 <span class="score-pill score-mid">69</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">вернут после документов</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -2840,17 +2896,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="411">
                                 <div>411</div>
@@ -2881,6 +2931,13 @@
                                 <span class="score-pill score-mid">69</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">вернут после документов за 3 рабочих дня</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="required">
                                 <div>KYC обязателен</div>
                                 <div class="meta-line mono">required</div>
@@ -2893,17 +2950,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="not_stated">
-                                <span class="badge badge-neu mono">not_stated</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neu mono">not_stated</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="44">
                                 <div>44</div>
@@ -2934,6 +2985,13 @@
                                 <span class="score-pill score-mid">69</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">могут не вернуть</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="depends_on_amount">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">depends_on_amount</div>
@@ -2946,17 +3004,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">no_refund</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="155">
                                 <div>155</div>
@@ -2988,6 +3040,13 @@
                                 <span class="score-pill score-mid">68</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="required">
                                 <div>KYC обязателен</div>
                                 <div class="meta-line mono">required</div>
@@ -3000,17 +3059,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="855">
                                 <div>855</div>
@@ -3041,6 +3094,13 @@
                                 <span class="score-pill score-mid">68</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">могут не вернуть</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -3053,17 +3113,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">no_refund</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="124">
                                 <div>124</div>
@@ -3094,6 +3148,13 @@
                                 <span class="score-pill score-mid">68</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">вернут без документов</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC обязателен</div>
                                 <div class="meta-line mono">optional</div>
@@ -3106,17 +3167,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="refund">
-                                <span class="badge badge-pos mono">refund</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-pos mono">refund</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_no_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="97">
                                 <div>97</div>
@@ -3149,6 +3204,13 @@
                                 <span class="score-pill score-mid">68</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -3161,17 +3223,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="130">
                                 <div>130</div>
@@ -3203,6 +3259,13 @@
                                 <span class="score-pill score-mid">68</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">вернут без документов</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -3215,17 +3278,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="refund">
-                                <span class="badge badge-pos mono">refund</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-pos mono">refund</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_no_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="1113">
                                 <div>1113</div>
@@ -3257,6 +3314,13 @@
                                 <span class="score-pill score-mid">68</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">вернут после документов за 1 день</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -3269,17 +3333,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="752">
                                 <div>752</div>
@@ -3311,6 +3369,13 @@
                                 <span class="score-pill score-mid">68</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">вернут после документов за 7 рабочих дней</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC по риску</div>
                                 <div class="meta-line mono">optional</div>
@@ -3323,17 +3388,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="not_stated">
-                                <span class="badge badge-neu mono">not_stated</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neu mono">not_stated</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="247">
                                 <div>247</div>
@@ -3364,6 +3423,13 @@
                                 <span class="score-pill score-mid">68</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">могут не вернуть</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -3376,17 +3442,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">no_refund</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="3103">
                                 <div>3103</div>
@@ -3418,6 +3478,13 @@
                                 <span class="score-pill score-mid">68</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -3430,17 +3497,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="138">
                                 <div>138</div>
@@ -3472,6 +3533,13 @@
                                 <span class="score-pill score-mid">67</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">могут не вернуть</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="required">
                                 <div>KYC обязателен</div>
                                 <div class="meta-line mono">required</div>
@@ -3484,17 +3552,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">no_refund</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="240">
                                 <div>240</div>
@@ -3526,6 +3588,13 @@
                                 <span class="score-pill score-mid">67</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -3537,17 +3606,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="service_decides">
-                                <span class="badge badge-warn mono">service_decides</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-warn mono">service_decides</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="546">
                                 <div>546</div>
@@ -3579,6 +3642,13 @@
                                 <span class="score-pill score-mid">67</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC по риску</div>
                                 <div class="meta-line mono">optional</div>
@@ -3591,17 +3661,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="105">
                                 <div>105</div>
@@ -3634,6 +3698,13 @@
                                 <span class="score-pill score-mid">67</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">вернут после документов</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -3646,17 +3717,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="service_decides">
-                                <span class="badge badge-warn mono">service_decides</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-warn mono">service_decides</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="114">
                                 <div>114</div>
@@ -3689,6 +3754,13 @@
                                 <span class="score-pill score-mid">65</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -3700,17 +3772,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="2033">
                                 <div>2033</div>
@@ -3742,6 +3808,13 @@
                                 <span class="score-pill score-mid">65</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">вернут после документов за 3 рабочих дня</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Возврат только после KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -3754,17 +3827,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="365">
                                 <div>365</div>
@@ -3796,6 +3863,13 @@
                                 <span class="score-pill score-mid">65</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">вернут после документов</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Возврат только после KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -3808,17 +3882,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="84">
                                 <div>84</div>
@@ -3849,6 +3917,13 @@
                                 <span class="score-pill score-mid">64</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">вернут после документов</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="required">
                                 <div>KYC обязателен</div>
                                 <div class="meta-line mono">required</div>
@@ -3861,17 +3936,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="service_decides">
-                                <span class="badge badge-warn mono">service_decides</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-warn mono">service_decides</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="139">
                                 <div>139</div>
@@ -3903,6 +3972,13 @@
                                 <span class="score-pill score-mid">64</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">вернут после документов за 15 дней</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -3915,17 +3991,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="62">
                                 <div>62</div>
@@ -3958,6 +4028,13 @@
                                 <span class="score-pill score-mid">64</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC по риску</div>
                                 <div class="meta-line mono">optional</div>
@@ -3970,17 +4047,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="not_stated">
-                                <span class="badge badge-neu mono">not_stated</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neu mono">not_stated</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="73">
                                 <div>73</div>
@@ -4012,6 +4083,13 @@
                                 <span class="score-pill score-mid">64</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">вернут после документов за 15 дней</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -4024,17 +4102,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="119">
                                 <div>119</div>
@@ -4067,6 +4139,13 @@
                                 <span class="score-pill score-mid">64</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">вернут после документов</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -4079,17 +4158,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="363">
                                 <div>363</div>
@@ -4122,6 +4195,13 @@
                                 <span class="score-pill score-mid">64</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">вернут после документов</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="depends_on_amount">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">depends_on_amount</div>
@@ -4134,17 +4214,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="512">
                                 <div>512</div>
@@ -4176,6 +4250,13 @@
                                 <span class="score-pill score-mid">64</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -4188,17 +4269,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="345">
                                 <div>345</div>
@@ -4230,6 +4305,13 @@
                                 <span class="score-pill score-mid">63</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">вернут после документов</td>
+                            <td data-sort="false">
+                                <span class="badge badge-neg mono">false</span>
+                                <div class="meta-line mono">
+                                    kyc_info: 0
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -4242,17 +4324,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="false">
-                                <span class="badge badge-neg mono">false</span>
-                                <div class="meta-line mono">
-                                    kyc_info: 0
-                                </div>
                             </td>
                             <td class="num" data-sort="668">
                                 <div>668</div>
@@ -4284,6 +4360,13 @@
                                 <span class="score-pill score-mid">60</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="required">
                                 <div>KYC обязателен</div>
                                 <div class="meta-line mono">required</div>
@@ -4295,17 +4378,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="not_stated">
-                                <span class="badge badge-neu mono">not_stated</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neu mono">not_stated</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="30">
                                 <div>30</div>
@@ -4336,6 +4413,13 @@
                                 <span class="score-pill score-mid">58</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC по риску</div>
                                 <div class="meta-line mono">optional</div>
@@ -4348,17 +4432,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="237">
                                 <div>237</div>
@@ -4389,6 +4467,13 @@
                                 <span class="score-pill score-mid">56</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">порядок возврата не описан</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="depends_on_amount">
                                 <div>KYC при крупных суммах</div>
                                 <div class="meta-line mono">depends_on_amount</div>
@@ -4400,17 +4485,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="not_stated">
-                                <span class="badge badge-neu mono">not_stated</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neu mono">not_stated</span>
                                 <div class="meta-line">
                                     <span class="mono">not_described</span>
-                                                                            · На усмотрение сервиса
+                                                                            <div><span class="mono">aml.label</span> · На усмотрение сервиса</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="1">
                                 <div>1</div>
@@ -4442,6 +4521,13 @@
                                 <span class="score-pill score-low">43</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">вернут после документов за 7 дней</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -4454,17 +4540,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">refund_after_docs</span>
-                                                                            · Могут заморозить средства
+                                                                            <div><span class="mono">aml.label</span> · Могут заморозить средства</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="813">
                                 <div>813</div>
@@ -4496,6 +4576,13 @@
                                 <span class="score-pill score-low">42</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Заморозка средств при отказе от KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -4507,17 +4594,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="not_stated">
-                                <span class="badge badge-neu mono">not_stated</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neu mono">not_stated</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · Могут заморозить средства
+                                                                            <div><span class="mono">aml.label</span> · Могут заморозить средства</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="2">
                                 <div>2</div>
@@ -4548,6 +4629,13 @@
                                 <span class="score-pill score-low">38</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">порядок возврата не описан</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>Без обязательного KYC</div>
                                 <div class="meta-line mono">optional</div>
@@ -4559,17 +4647,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="hold">
-                                <span class="badge badge-neg mono">hold</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neg mono">hold</span>
                                 <div class="meta-line">
                                     <span class="mono">not_described</span>
-                                                                            · Могут заморозить средства
+                                                                            <div><span class="mono">aml.label</span> · Могут заморозить средства</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="149">
                                 <div>149</div>
@@ -4600,6 +4682,13 @@
                                 <span class="score-pill score-low">38</span>
                                                                     <div class="meta-line">moderate</div>
                                                             </td>
+                            <td class="card-label">порядок возврата не описан</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC по риску</div>
                                 <div class="meta-line mono">optional</div>
@@ -4611,17 +4700,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="not_stated">
-                                <span class="badge badge-neu mono">not_stated</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-neu mono">not_stated</span>
                                 <div class="meta-line">
                                     <span class="mono">not_described</span>
-                                                                            · Могут заморозить средства
+                                                                            <div><span class="mono">aml.label</span> · Могут заморозить средства</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="22">
                                 <div>22</div>
@@ -4652,6 +4735,13 @@
                                 <span class="score-pill score-low">32</span>
                                                                     <div class="meta-line">risk</div>
                                                             </td>
+                            <td class="card-label">решает сервис</td>
+                            <td data-sort="null">
+                                <span class="badge badge-neu mono">null</span>
+                                <div class="meta-line mono">
+                                    kyc_info: null
+                                </div>
+                            </td>
                             <td data-sort="optional">
                                 <div>KYC обязателен</div>
                                 <div class="meta-line mono">optional</div>
@@ -4663,17 +4753,11 @@
                                                                     </div>
                             </td>
                             <td data-sort="service_decides">
-                                <span class="badge badge-warn mono">service_decides</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge badge-warn mono">service_decides</span>
                                 <div class="meta-line">
                                     <span class="mono">service_decides</span>
-                                                                            · Могут заморозить средства
+                                                                            <div><span class="mono">aml.label</span> · Могут заморозить средства</div>
                                                                     </div>
-                            </td>
-                            <td data-sort="null">
-                                <span class="badge badge-neu mono">null</span>
-                                <div class="meta-line mono">
-                                    kyc_info: null
-                                </div>
                             </td>
                             <td class="num" data-sort="1174">
                                 <div>1174</div>

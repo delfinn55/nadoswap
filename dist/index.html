@@ -245,6 +245,13 @@
     .switch button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px #152f2c20}
     .table-wrap:not(.corrected) .after,.table-wrap.corrected .before{display:none}
     .corrected .badge{background:var(--sage);color:var(--green)}
+    .criterion{max-width:82ch;margin:0 0 22px;color:#36524b}
+    .criterion strong{color:var(--ink)}
+    .code-links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+    .code-links a{padding:9px 14px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);text-decoration:none}
+    .code-links a:hover{background:var(--sage)}
+    .code-links a:first-child{background:var(--green);color:white;border-color:var(--green)}
+    .code-links a:first-child:hover{background:var(--accent-hover)}
     .table-wrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
     table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
     th,td{text-align:left;vertical-align:top;padding:22px 20px}
@@ -385,6 +392,7 @@
             <button type="button" aria-pressed="false" aria-controls="comparison">После правки</button>
         </div>
     </div>
+    <p class="criterion"><strong>Когда начисляем +4?</strong> Только если правила гарантируют возврат без документов. Если решение остаётся за сервисом или зависит от дополнительных условий, обещать возврат клиенту нельзя.</p>
     <div class="table-wrap" id="comparison">
         <table aria-label="Расхождения в карточках и основания для исправления">
             <thead><tr><th>Обменник</th><th>Подпись</th><th>Есть +4?</th><th>Что неверно и почему</th></tr></thead>
@@ -433,14 +441,14 @@
         <summary>Как проверили все 74 карточки</summary>
         <div class="method">
             Сохранили <a href="https://nadoswap.com/exchangers" target="_blank" rel="noopener">8 страниц каталога</a> и 74 карточки без дублей и ошибок.
-            Снимок <code>20261227-195938-k2dovj</code> начат 27 декабря в 22:59 по Москве.
+            Снимок <a href="./snapshots/20261227-195938-k2dovj/">20261227-195938-k2dovj</a> начат 27 декабря в 22:59 по Москве.
             Сверили текст в шапке карточки с <code>refund_info.aml_check.code</code>.
             У 17 код равен <code>refund_no_docs</code>. Из них у 13 в загруженных данных
             <code>canonical_signals.kyc_refund_aml_no_kyc</code> равен <code>true</code>.
             У CatChange и Metka он равен <code>false</code>, у OneMoment и CrystalMoney — <code>null</code>.
             Отсутствие данных само по себе не означает отказ. Поэтому для каждой из четырёх карточек открыли правила.
             <p class="note">Вес +4 взят из условия задания. Связь с полем восстановлена по открытым данным и предыдущему аудиту.
-            Внутренний код NadoSwap недоступен. В этом решении +4 даём только за явно гарантированный возврат без документов. В таблицу включили только обещания без бонуса. Снимок подтверждает пример OneMoment за 24 декабря на более позднюю дату.</p>
+            Внутренний код NadoSwap недоступен. В таблицу включили только обещания без бонуса. Снимок подтверждает пример OneMoment за 24 декабря на более позднюю дату.</p>
         </div>
     </details>
 
@@ -463,7 +471,7 @@
         <p>В <a href="https://cyber-money.org/rules" target="_blank" rel="noopener">общем регламенте</a> упомянут возврат на банковские реквизиты плательщика при невозможности пройти верификацию. Это не гарантирует возврат криптовалюты после AML-проверки.</p>
         <p class="note">В данных карточки <code>aml_no_docs = hold</code>, но <code>kyc_refund_aml_no_kyc = true</code>.
             По восстановленной формуле этот признак даёт +4. Если убрать только этот бонус, получится 71.
-            Это отдельный расчёт. Исправление четырёх карточек в таблице его не применяет.</p>
+            Тот же код снимает бонус и сохраняет подпись «решает сервис». Это отдельный пример. В список четырёх правок он не входит.</p>
     </aside>
 
     <section class="fix">
@@ -478,6 +486,7 @@
             <select class="report-select" id="policy">
                                                         <option value="Conditional" data-label="Возврат без документов возможен при определённых условиях" data-score="77" data-bonus="0">Есть условия, как у OneMoment</option>
                                                         <option value="Guaranteed" data-label="Вернут без документов" data-score="81" data-bonus="4">Возврат гарантирован</option>
+                                                        <option value="ServiceDecides" data-label="решает сервис" data-score="77" data-bonus="0">Решение за сервисом</option>
                                                         <option value="DocumentsRequired" data-label="Для возврата нужны документы" data-score="77" data-bonus="0">Документы обязательны</option>
                                                         <option value="Unknown" data-label="Условия возврата не подтверждены" data-score="77" data-bonus="0">Сведений недостаточно</option>
                             </select>
@@ -2052,10 +2061,17 @@ Laravel-проект не изменялся. PHPUnit не запускался,
 
     <section id="code" style="scroll-margin-top:90px">
         <div class="section-head"><h2>Код и проверка</h2></div>
-        <p>На реконструкции старой логики тест упал на четырёх карточках. После исправления все семь тестов прошли. Расхождений в этом направлении осталось 0 из 74. Другие 70 карточек не изменились.</p>
+        <nav class="code-links" aria-label="Код на GitHub">
+            <a href="https://github.com/delfinn55/nadoswap" target="_blank" rel="noopener">Репозиторий ↗</a>
+            <a href="https://github.com/delfinn55/nadoswap/blob/main/app/Nadoswap/AmlRefund.php" target="_blank" rel="noopener">Исправление ↗</a>
+            <a href="https://github.com/delfinn55/nadoswap/blob/main/tests/Unit/AmlRefundTest.php" target="_blank" rel="noopener">Автотест ↗</a>
+        </nav>
+        <p>На реконструкции старой логики тест упал на четырёх карточках. После исправления все семь тестов прошли. Расхождений в этом направлении осталось 0 из 74. Другие 70 карточек не изменились. В отдельной проверке CyberMoney тот же алгоритм снимает лишние 4 балла только один раз.</p>
         <details>
             <summary>Как повторить проверку до и после</summary>
-            <p>Запустите команды по отдельности в терминале из корня проекта с установленными зависимостями. Они используют один сохранённый снимок из 74 карточек (<code>tests/Fixtures/aml-20261227.json</code>) и работают без сети и базы данных.</p>
+            <p>Для запуска нужны PHP 8.4.1 или новее и Composer 2. В корне проекта установите зависимости, включая PHPUnit.</p>
+            <pre><code>composer install</code></pre>
+            <p>Запустите две команды по отдельности. Они используют один сохранённый снимок из 74 карточек (<code>tests/Fixtures/aml-20261227.json</code>) и работают без сети и базы данных.</p>
             <p><strong>1. До исправления — реконструкция по сохранённому снимку.</strong> Параметр <code>--bootstrap</code> подставляет реализацию из <code>AmlRefundBefore.inc</code>. Она берёт подпись из карточки, а бонус +4 определяет отдельно по полю <code>kyc_refund_aml_no_kyc</code>. Эта модель воспроизводит поведение, видимое в снимке. Git остаётся на текущем коммите.</p>
             <pre><code>vendor/bin/phpunit --bootstrap tests/Fixtures/AmlRefundBefore.inc --filter test_conditional_refund tests/Unit/AmlRefundTest.php</code></pre>
             <p><strong>Ожидаемый результат — 4 падения.</strong> Фильтр запускает один тест на четырёх карточках. Например, у OneMoment прежняя подпись обещает возврат без документов за 7–10 рабочих дней, а тест ожидает «Возврат без документов возможен при определённых условиях».</p>
@@ -2065,7 +2081,7 @@ Laravel-проект не изменялся. PHPUnit не запускался,
         </details>
         <div class="proof">
                             <details id="source-0"><summary>app/Nadoswap/AmlRefund.php</summary>
-                    <a download="AmlRefund.php" href="data:text/plain;charset=utf-8;base64,PD9waHAKCmRlY2xhcmUoc3RyaWN0X3R5cGVzPTEpOwoKbmFtZXNwYWNlIEFwcFxOYWRvc3dhcDsKCmVudW0gQW1sUmVmdW5kCnsKICAgIGNhc2UgR3VhcmFudGVlZDsKICAgIGNhc2UgQ29uZGl0aW9uYWw7CiAgICBjYXNlIERvY3VtZW50c1JlcXVpcmVkOwogICAgY2FzZSBVbmtub3duOwoKICAgIC8qKiBBcHBseSByZXZpZXdlZCBkZWNpc2lvbnMgb25seSB0byB0aGUgZGlzcHV0ZWQgcHJvbWlzZXMgaW4gdGhpcyBzbmFwc2hvdC4gKi8KICAgIHB1YmxpYyBzdGF0aWMgZnVuY3Rpb24gY29ycmVjdChhcnJheSAkY2FyZCwgYXJyYXkgJHJldmlld3MpOiBhcnJheQogICAgewogICAgICAgIGlmICgkY2FyZFsnY29kZSddICE9PSAncmVmdW5kX25vX2RvY3MnIHx8ICRjYXJkWydreWNfcmVmdW5kX2FtbF9ub19reWMnXSA9PT0gdHJ1ZSkgewogICAgICAgICAgICByZXR1cm4gJGNhcmQ7CiAgICAgICAgfQoKICAgICAgICAkcG9saWN5ID0gJHJldmlld3NbJGNhcmRbJ3NsdWcnXV1bJ3BvbGljeSddID8/IHNlbGY6OlVua25vd247CiAgICAgICAgJHJlc3VsdCA9ICRwb2xpY3ktPnByZXNlbnQoJGNhcmQpOwogICAgICAgICRjYXJkWydsYWJlbCddID0gJHJlc3VsdFsnbGFiZWwnXTsKICAgICAgICAkY2FyZFsndHJ1c3Rfc2NvcmUnXSA9ICRyZXN1bHRbJ3Njb3JlJ107CiAgICAgICAgJGNhcmRbJ2NvZGUnXSA9IG1hdGNoICgkcG9saWN5KSB7CiAgICAgICAgICAgIHNlbGY6Okd1YXJhbnRlZWQgPT4gJ3JlZnVuZF9ub19kb2NzJywKICAgICAgICAgICAgc2VsZjo6Q29uZGl0aW9uYWwgPT4gJ2NvbmRpdGlvbmFsJywKICAgICAgICAgICAgc2VsZjo6RG9jdW1lbnRzUmVxdWlyZWQgPT4gJ3JlZnVuZF9hZnRlcl9kb2NzJywKICAgICAgICAgICAgc2VsZjo6VW5rbm93biA9PiAnbm90X2Rlc2NyaWJlZCcsCiAgICAgICAgfTsKICAgICAgICAkY2FyZFsna3ljX3JlZnVuZF9hbWxfbm9fa3ljJ10gPSAkcG9saWN5ID09PSBzZWxmOjpVbmtub3duID8gbnVsbCA6ICRyZXN1bHRbJ2JvbnVzJ10gPT09IDQ7CgogICAgICAgIHJldHVybiAkY2FyZDsKICAgIH0KCiAgICAvKiogUmVwbGFjZSBvbmx5IHRoZSBBTUwgY29tcG9uZW50IG9mIGEgcHVibGlzaGVkIHNjb3JlLCBleGFjdGx5IG9uY2UuCiAgICAgKgogICAgICogQHBhcmFtICBhcnJheXt0cnVzdF9zY29yZTppbnQsIGt5Y19yZWZ1bmRfYW1sX25vX2t5Yzo/Ym9vbH0gICRjYXJkCiAgICAgKiBAcmV0dXJuIGFycmF5e2xhYmVsOnN0cmluZywgYm9udXM6aW50LCBzY29yZTppbnR9CiAgICAgKi8KICAgIHB1YmxpYyBmdW5jdGlvbiBwcmVzZW50KGFycmF5ICRjYXJkKTogYXJyYXkKICAgIHsKICAgICAgICAkb2xkQm9udXMgPSAkY2FyZFsna3ljX3JlZnVuZF9hbWxfbm9fa3ljJ10gPT09IHRydWUgPyA0IDogMDsKICAgICAgICAkYm9udXMgPSAkdGhpcyA9PT0gc2VsZjo6R3VhcmFudGVlZCA/IDQgOiAwOwoKICAgICAgICByZXR1cm4gWwogICAgICAgICAgICAnbGFiZWwnID0+IG1hdGNoICgkdGhpcykgewogICAgICAgICAgICAgICAgc2VsZjo6R3VhcmFudGVlZCA9PiAn0JLQtdGA0L3Rg9GCINCx0LXQtyDQtNC+0LrRg9C80LXQvdGC0L7QsicsCiAgICAgICAgICAgICAgICBzZWxmOjpDb25kaXRpb25hbCA9PiAn0JLQvtC30LLRgNCw0YIg0LHQtdC3INC00L7QutGD0LzQtdC90YLQvtCyINCy0L7Qt9C80L7QttC10L0g0L/RgNC4INC+0L/RgNC10LTQtdC70ZHQvdC90YvRhSDRg9GB0LvQvtCy0LjRj9GFJywKICAgICAgICAgICAgICAgIHNlbGY6OkRvY3VtZW50c1JlcXVpcmVkID0+ICfQlNC70Y8g0LLQvtC30LLRgNCw0YLQsCDQvdGD0LbQvdGLINC00L7QutGD0LzQtdC90YLRiycsCiAgICAgICAgICAgICAgICBzZWxmOjpVbmtub3duID0+ICfQo9GB0LvQvtCy0LjRjyDQstC+0LfQstGA0LDRgtCwINC90LUg0L/QvtC00YLQstC10YDQttC00LXQvdGLJywKICAgICAgICAgICAgfSwKICAgICAgICAgICAgJ2JvbnVzJyA9PiAkYm9udXMsCiAgICAgICAgICAgICdzY29yZScgPT4gJGNhcmRbJ3RydXN0X3Njb3JlJ10gLSAkb2xkQm9udXMgKyAkYm9udXMsCiAgICAgICAgXTsKICAgIH0KfQo=">Скачать AmlRefund.php</a>
+                    <a download="AmlRefund.php" href="data:text/plain;charset=utf-8;base64,PD9waHAKCmRlY2xhcmUoc3RyaWN0X3R5cGVzPTEpOwoKbmFtZXNwYWNlIEFwcFxOYWRvc3dhcDsKCmVudW0gQW1sUmVmdW5kCnsKICAgIGNhc2UgR3VhcmFudGVlZDsKICAgIGNhc2UgQ29uZGl0aW9uYWw7CiAgICBjYXNlIFNlcnZpY2VEZWNpZGVzOwogICAgY2FzZSBEb2N1bWVudHNSZXF1aXJlZDsKICAgIGNhc2UgVW5rbm93bjsKCiAgICBwcml2YXRlIGNvbnN0IEJPTlVTID0gNDsKCiAgICAvKiogQXBwbHkgYSByZXZpZXdlZCBwb2xpY3kgcmVnYXJkbGVzcyBvZiB0aGUgcHJldmlvdXMgbGFiZWwgb3IgYm9udXMuICovCiAgICBwdWJsaWMgZnVuY3Rpb24gYXBwbHlUbyhhcnJheSAkY2FyZCk6IGFycmF5CiAgICB7CiAgICAgICAgJHJlc3VsdCA9ICR0aGlzLT5wcmVzZW50KCRjYXJkKTsKICAgICAgICAkY2FyZFsnbGFiZWwnXSA9ICRyZXN1bHRbJ2xhYmVsJ107CiAgICAgICAgJGNhcmRbJ3RydXN0X3Njb3JlJ10gPSAkcmVzdWx0WydzY29yZSddOwogICAgICAgICRjYXJkWydjb2RlJ10gPSAkcmVzdWx0Wydjb2RlJ107CiAgICAgICAgJGNhcmRbJ2t5Y19yZWZ1bmRfYW1sX25vX2t5YyddID0gJHJlc3VsdFsnZ3VhcmFudGVlZCddOwoKICAgICAgICByZXR1cm4gJGNhcmQ7CiAgICB9CgogICAgLyoqCiAgICAgKiBSZXBsYWNlIG9ubHkgdGhlIEFNTCBjb21wb25lbnQgb2YgYSBwdWJsaXNoZWQgc2NvcmUsIGV4YWN0bHkgb25jZS4KICAgICAqCiAgICAgKiBAcGFyYW0gIGFycmF5e3RydXN0X3Njb3JlOmludCwga3ljX3JlZnVuZF9hbWxfbm9fa3ljOj9ib29sfSAgJGNhcmQKICAgICAqIEByZXR1cm4gYXJyYXl7bGFiZWw6c3RyaW5nLCBjb2RlOnN0cmluZywgZ3VhcmFudGVlZDo/Ym9vbCwgYm9udXM6aW50LCBzY29yZTppbnR9CiAgICAgKi8KICAgIHB1YmxpYyBmdW5jdGlvbiBwcmVzZW50KGFycmF5ICRjYXJkKTogYXJyYXkKICAgIHsKICAgICAgICBbJGxhYmVsLCAkY29kZSwgJGd1YXJhbnRlZWRdID0gbWF0Y2ggKCR0aGlzKSB7CiAgICAgICAgICAgIHNlbGY6Okd1YXJhbnRlZWQgPT4gWyfQktC10YDQvdGD0YIg0LHQtdC3INC00L7QutGD0LzQtdC90YLQvtCyJywgJ3JlZnVuZF9ub19kb2NzJywgdHJ1ZV0sCiAgICAgICAgICAgIHNlbGY6OkNvbmRpdGlvbmFsID0+IFsn0JLQvtC30LLRgNCw0YIg0LHQtdC3INC00L7QutGD0LzQtdC90YLQvtCyINCy0L7Qt9C80L7QttC10L0g0L/RgNC4INC+0L/RgNC10LTQtdC70ZHQvdC90YvRhSDRg9GB0LvQvtCy0LjRj9GFJywgJ2NvbmRpdGlvbmFsJywgZmFsc2VdLAogICAgICAgICAgICBzZWxmOjpTZXJ2aWNlRGVjaWRlcyA9PiBbJ9GA0LXRiNCw0LXRgiDRgdC10YDQstC40YEnLCAnc2VydmljZV9kZWNpZGVzJywgZmFsc2VdLAogICAgICAgICAgICBzZWxmOjpEb2N1bWVudHNSZXF1aXJlZCA9PiBbJ9CU0LvRjyDQstC+0LfQstGA0LDRgtCwINC90YPQttC90Ysg0LTQvtC60YPQvNC10L3RgtGLJywgJ3JlZnVuZF9hZnRlcl9kb2NzJywgZmFsc2VdLAogICAgICAgICAgICBzZWxmOjpVbmtub3duID0+IFsn0KPRgdC70L7QstC40Y8g0LLQvtC30LLRgNCw0YLQsCDQvdC1INC/0L7QtNGC0LLQtdGA0LbQtNC10L3RiycsICdub3RfZGVzY3JpYmVkJywgbnVsbF0sCiAgICAgICAgfTsKCiAgICAgICAgJG9sZEJvbnVzID0gJGNhcmRbJ2t5Y19yZWZ1bmRfYW1sX25vX2t5YyddID09PSB0cnVlID8gc2VsZjo6Qk9OVVMgOiAwOwogICAgICAgICRib251cyA9ICRndWFyYW50ZWVkID09PSB0cnVlID8gc2VsZjo6Qk9OVVMgOiAwOwoKICAgICAgICByZXR1cm4gWwogICAgICAgICAgICAnbGFiZWwnID0+ICRsYWJlbCwKICAgICAgICAgICAgJ2NvZGUnID0+ICRjb2RlLAogICAgICAgICAgICAnZ3VhcmFudGVlZCcgPT4gJGd1YXJhbnRlZWQsCiAgICAgICAgICAgICdib251cycgPT4gJGJvbnVzLAogICAgICAgICAgICAnc2NvcmUnID0+ICRjYXJkWyd0cnVzdF9zY29yZSddIC0gJG9sZEJvbnVzICsgJGJvbnVzLAogICAgICAgIF07CiAgICB9Cn0K">Скачать AmlRefund.php</a>
                     <pre>&lt;?php
 
 declare(strict_types=1);
@@ -2076,48 +2092,47 @@ enum AmlRefund
 {
     case Guaranteed;
     case Conditional;
+    case ServiceDecides;
     case DocumentsRequired;
     case Unknown;
 
-    /** Apply reviewed decisions only to the disputed promises in this snapshot. */
-    public static function correct(array $card, array $reviews): array
-    {
-        if ($card[&#039;code&#039;] !== &#039;refund_no_docs&#039; || $card[&#039;kyc_refund_aml_no_kyc&#039;] === true) {
-            return $card;
-        }
+    private const BONUS = 4;
 
-        $policy = $reviews[$card[&#039;slug&#039;]][&#039;policy&#039;] ?? self::Unknown;
-        $result = $policy-&gt;present($card);
+    /** Apply a reviewed policy regardless of the previous label or bonus. */
+    public function applyTo(array $card): array
+    {
+        $result = $this-&gt;present($card);
         $card[&#039;label&#039;] = $result[&#039;label&#039;];
         $card[&#039;trust_score&#039;] = $result[&#039;score&#039;];
-        $card[&#039;code&#039;] = match ($policy) {
-            self::Guaranteed =&gt; &#039;refund_no_docs&#039;,
-            self::Conditional =&gt; &#039;conditional&#039;,
-            self::DocumentsRequired =&gt; &#039;refund_after_docs&#039;,
-            self::Unknown =&gt; &#039;not_described&#039;,
-        };
-        $card[&#039;kyc_refund_aml_no_kyc&#039;] = $policy === self::Unknown ? null : $result[&#039;bonus&#039;] === 4;
+        $card[&#039;code&#039;] = $result[&#039;code&#039;];
+        $card[&#039;kyc_refund_aml_no_kyc&#039;] = $result[&#039;guaranteed&#039;];
 
         return $card;
     }
 
-    /** Replace only the AML component of a published score, exactly once.
+    /**
+     * Replace only the AML component of a published score, exactly once.
      *
      * @param  array{trust_score:int, kyc_refund_aml_no_kyc:?bool}  $card
-     * @return array{label:string, bonus:int, score:int}
+     * @return array{label:string, code:string, guaranteed:?bool, bonus:int, score:int}
      */
     public function present(array $card): array
     {
-        $oldBonus = $card[&#039;kyc_refund_aml_no_kyc&#039;] === true ? 4 : 0;
-        $bonus = $this === self::Guaranteed ? 4 : 0;
+        [$label, $code, $guaranteed] = match ($this) {
+            self::Guaranteed =&gt; [&#039;Вернут без документов&#039;, &#039;refund_no_docs&#039;, true],
+            self::Conditional =&gt; [&#039;Возврат без документов возможен при определённых условиях&#039;, &#039;conditional&#039;, false],
+            self::ServiceDecides =&gt; [&#039;решает сервис&#039;, &#039;service_decides&#039;, false],
+            self::DocumentsRequired =&gt; [&#039;Для возврата нужны документы&#039;, &#039;refund_after_docs&#039;, false],
+            self::Unknown =&gt; [&#039;Условия возврата не подтверждены&#039;, &#039;not_described&#039;, null],
+        };
+
+        $oldBonus = $card[&#039;kyc_refund_aml_no_kyc&#039;] === true ? self::BONUS : 0;
+        $bonus = $guaranteed === true ? self::BONUS : 0;
 
         return [
-            &#039;label&#039; =&gt; match ($this) {
-                self::Guaranteed =&gt; &#039;Вернут без документов&#039;,
-                self::Conditional =&gt; &#039;Возврат без документов возможен при определённых условиях&#039;,
-                self::DocumentsRequired =&gt; &#039;Для возврата нужны документы&#039;,
-                self::Unknown =&gt; &#039;Условия возврата не подтверждены&#039;,
-            },
+            &#039;label&#039; =&gt; $label,
+            &#039;code&#039; =&gt; $code,
+            &#039;guaranteed&#039; =&gt; $guaranteed,
             &#039;bonus&#039; =&gt; $bonus,
             &#039;score&#039; =&gt; $card[&#039;trust_score&#039;] - $oldBonus + $bonus,
         ];
@@ -2171,7 +2186,7 @@ return [
 </pre>
                 </details>
                             <details id="source-2"><summary>tests/Unit/AmlRefundTest.php</summary>
-                    <a download="AmlRefundTest.php" href="data:text/plain;charset=utf-8;base64,PD9waHAKCmRlY2xhcmUoc3RyaWN0X3R5cGVzPTEpOwoKbmFtZXNwYWNlIFRlc3RzXFVuaXQ7Cgp1c2UgQXBwXE5hZG9zd2FwXEFtbFJlZnVuZDsKdXNlIFBIUFVuaXRcRnJhbWV3b3JrXEF0dHJpYnV0ZXNcRGF0YVByb3ZpZGVyOwp1c2UgUEhQVW5pdFxGcmFtZXdvcmtcVGVzdENhc2U7CgpmaW5hbCBjbGFzcyBBbWxSZWZ1bmRUZXN0IGV4dGVuZHMgVGVzdENhc2UKewogICAgcHVibGljIHN0YXRpYyBmdW5jdGlvbiBjb25mbGljdHMoKTogaXRlcmFibGUKICAgIHsKICAgICAgICAkY2FyZHMgPSBqc29uX2RlY29kZShmaWxlX2dldF9jb250ZW50cyhfX0RJUl9fLicvLi4vRml4dHVyZXMvYW1sLTIwMjYxMjI3Lmpzb24nKSwgdHJ1ZSwgZmxhZ3M6IEpTT05fVEhST1dfT05fRVJST1IpOwoKICAgICAgICBmb3JlYWNoICgkY2FyZHMgYXMgJGNhcmQpIHsKICAgICAgICAgICAgaWYgKCRjYXJkWydjb2RlJ10gPT09ICdyZWZ1bmRfbm9fZG9jcycgJiYgJGNhcmRbJ2t5Y19yZWZ1bmRfYW1sX25vX2t5YyddICE9PSB0cnVlKSB7CiAgICAgICAgICAgICAgICB5aWVsZCAkY2FyZFsnc2x1ZyddID0+IFskY2FyZF07CiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9CgogICAgI1tEYXRhUHJvdmlkZXIoJ2NvbmZsaWN0cycpXQogICAgcHVibGljIGZ1bmN0aW9uIHRlc3RfY29uZGl0aW9uYWxfcmVmdW5kX25ldmVyX3Byb21pc2VzX2FfZ3VhcmFudGVlKGFycmF5ICRjYXJkKTogdm9pZAogICAgewogICAgICAgICRyZXZpZXdzID0gcmVxdWlyZSBfX0RJUl9fLicvLi4vLi4vcmVzb3VyY2VzL2RhdGEvYW1sLXJldmlld3MucGhwJzsKICAgICAgICAkcmVzdWx0ID0gJHJldmlld3NbJGNhcmRbJ3NsdWcnXV1bJ3BvbGljeSddLT5wcmVzZW50KCRjYXJkKTsKCiAgICAgICAgc2VsZjo6YXNzZXJ0U2FtZSgn0JLQvtC30LLRgNCw0YIg0LHQtdC3INC00L7QutGD0LzQtdC90YLQvtCyINCy0L7Qt9C80L7QttC10L0g0L/RgNC4INC+0L/RgNC10LTQtdC70ZHQvdC90YvRhSDRg9GB0LvQvtCy0LjRj9GFJywgJHJlc3VsdFsnbGFiZWwnXSk7CiAgICAgICAgc2VsZjo6YXNzZXJ0U2FtZSgwLCAkcmVzdWx0Wydib251cyddKTsKICAgICAgICBzZWxmOjphc3NlcnRTYW1lKCRjYXJkWyd0cnVzdF9zY29yZSddLCAkcmVzdWx0WydzY29yZSddKTsKICAgIH0KCiAgICBwdWJsaWMgZnVuY3Rpb24gdGVzdF9zbmFwc2hvdF9jb250YWluc19hbGxfZm91cl9jYXNlcygpOiB2b2lkCiAgICB7CiAgICAgICAgc2VsZjo6YXNzZXJ0U2FtZShbJ29uZW1vbWVudCcsICdjYXRjaGFuZ2UnLCAnbWV0a2EnLCAnY3J5c3RhbG1vbmV5J10sIGFycmF5X2tleXMoaXRlcmF0b3JfdG9fYXJyYXkoc2VsZjo6Y29uZmxpY3RzKCkpKSk7CiAgICB9CgogICAgcHVibGljIGZ1bmN0aW9uIHRlc3RfY2F0YWxvZ3VlX2tlZXBzX3RoZV9vdGhlcl9zZXZlbnR5X2NhcmRzX3VuY2hhbmdlZCgpOiB2b2lkCiAgICB7CiAgICAgICAgJGNhcmRzID0ganNvbl9kZWNvZGUoZmlsZV9nZXRfY29udGVudHMoX19ESVJfXy4nLy4uL0ZpeHR1cmVzL2FtbC0yMDI2MTIyNy5qc29uJyksIHRydWUsIGZsYWdzOiBKU09OX1RIUk9XX09OX0VSUk9SKTsKICAgICAgICAkcmV2aWV3cyA9IHJlcXVpcmUgX19ESVJfXy4nLy4uLy4uL3Jlc291cmNlcy9kYXRhL2FtbC1yZXZpZXdzLnBocCc7CiAgICAgICAgc2VsZjo6YXNzZXJ0Q291bnQoNzQsICRjYXJkcyk7CiAgICAgICAgJGtlcHQgPSAkcHJvbWlzZXMgPSAwOwoKICAgICAgICBmb3JlYWNoICgkY2FyZHMgYXMgJGNhcmQpIHsKICAgICAgICAgICAgJGZpeGVkID0gQW1sUmVmdW5kOjpjb3JyZWN0KCRjYXJkLCAkcmV2aWV3cyk7CiAgICAgICAgICAgIGlmICghIGlzc2V0KCRyZXZpZXdzWyRjYXJkWydzbHVnJ11dKSkgewogICAgICAgICAgICAgICAgc2VsZjo6YXNzZXJ0U2FtZSgkY2FyZCwgJGZpeGVkKTsKICAgICAgICAgICAgICAgICRrZXB0Kys7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgaWYgKHN0cl9zdGFydHNfd2l0aChtYl9zdHJ0b2xvd2VyKCRmaXhlZFsnbGFiZWwnXSksICfQstC10YDQvdGD0YIg0LHQtdC3INC00L7QutGD0LzQtdC90YLQvtCyJykpIHsKICAgICAgICAgICAgICAgIHNlbGY6OmFzc2VydFRydWUoJGZpeGVkWydreWNfcmVmdW5kX2FtbF9ub19reWMnXSk7CiAgICAgICAgICAgICAgICAkcHJvbWlzZXMrKzsKICAgICAgICAgICAgfQogICAgICAgICAgICBzZWxmOjphc3NlcnRTYW1lKCRmaXhlZCwgQW1sUmVmdW5kOjpjb3JyZWN0KCRmaXhlZCwgJHJldmlld3MpKTsKICAgICAgICB9CgogICAgICAgIHNlbGY6OmFzc2VydFNhbWUoNzAsICRrZXB0KTsKICAgICAgICBzZWxmOjphc3NlcnRTYW1lKDEzLCAkcHJvbWlzZXMpOwogICAgfQoKICAgIHB1YmxpYyBmdW5jdGlvbiB0ZXN0X29ubHlfYV9ndWFyYW50ZWVfZWFybnNfZm91cl9wb2ludHNfYW5kX2l0X2lzX25ldmVyX2NvdW50ZWRfdHdpY2UoKTogdm9pZAogICAgewogICAgICAgIGZvcmVhY2ggKFtudWxsLCBmYWxzZSwgdHJ1ZV0gYXMgJG9sZCkgewogICAgICAgICAgICAkY2FyZCA9IFsndHJ1c3Rfc2NvcmUnID0+ICRvbGQgPyA4MSA6IDc3LCAna3ljX3JlZnVuZF9hbWxfbm9fa3ljJyA9PiAkb2xkXTsKCiAgICAgICAgICAgIGZvcmVhY2ggKEFtbFJlZnVuZDo6Y2FzZXMoKSBhcyAkcG9saWN5KSB7CiAgICAgICAgICAgICAgICAkcmVzdWx0ID0gJHBvbGljeS0+cHJlc2VudCgkY2FyZCk7CiAgICAgICAgICAgICAgICAkZ3VhcmFudGVlZCA9ICRwb2xpY3kgPT09IEFtbFJlZnVuZDo6R3VhcmFudGVlZDsKICAgICAgICAgICAgICAgIHNlbGY6OmFzc2VydFNhbWUoJGd1YXJhbnRlZWQsICRyZXN1bHRbJ2xhYmVsJ10gPT09ICfQktC10YDQvdGD0YIg0LHQtdC3INC00L7QutGD0LzQtdC90YLQvtCyJyk7CiAgICAgICAgICAgICAgICBzZWxmOjphc3NlcnRTYW1lKCRndWFyYW50ZWVkID8gNCA6IDAsICRyZXN1bHRbJ2JvbnVzJ10pOwogICAgICAgICAgICAgICAgc2VsZjo6YXNzZXJ0U2FtZSgkZ3VhcmFudGVlZCA/IDgxIDogNzcsICRyZXN1bHRbJ3Njb3JlJ10pOwogICAgICAgICAgICB9CiAgICAgICAgfQogICAgfQp9Cg==">Скачать AmlRefundTest.php</a>
+                    <a download="AmlRefundTest.php" href="data:text/plain;charset=utf-8;base64,PD9waHAKCmRlY2xhcmUoc3RyaWN0X3R5cGVzPTEpOwoKbmFtZXNwYWNlIFRlc3RzXFVuaXQ7Cgp1c2UgQXBwXE5hZG9zd2FwXEFtbFJlZnVuZDsKdXNlIFBIUFVuaXRcRnJhbWV3b3JrXEF0dHJpYnV0ZXNcRGF0YVByb3ZpZGVyOwp1c2UgUEhQVW5pdFxGcmFtZXdvcmtcVGVzdENhc2U7CgpmaW5hbCBjbGFzcyBBbWxSZWZ1bmRUZXN0IGV4dGVuZHMgVGVzdENhc2UKewogICAgcHVibGljIHN0YXRpYyBmdW5jdGlvbiBjb25mbGljdHMoKTogaXRlcmFibGUKICAgIHsKICAgICAgICAkY2FyZHMgPSBqc29uX2RlY29kZShmaWxlX2dldF9jb250ZW50cyhfX0RJUl9fLicvLi4vRml4dHVyZXMvYW1sLTIwMjYxMjI3Lmpzb24nKSwgdHJ1ZSwgZmxhZ3M6IEpTT05fVEhST1dfT05fRVJST1IpOwoKICAgICAgICBmb3JlYWNoICgkY2FyZHMgYXMgJGNhcmQpIHsKICAgICAgICAgICAgaWYgKCRjYXJkWydjb2RlJ10gPT09ICdyZWZ1bmRfbm9fZG9jcycgJiYgJGNhcmRbJ2t5Y19yZWZ1bmRfYW1sX25vX2t5YyddICE9PSB0cnVlKSB7CiAgICAgICAgICAgICAgICB5aWVsZCAkY2FyZFsnc2x1ZyddID0+IFskY2FyZF07CiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9CgogICAgI1tEYXRhUHJvdmlkZXIoJ2NvbmZsaWN0cycpXQogICAgcHVibGljIGZ1bmN0aW9uIHRlc3RfY29uZGl0aW9uYWxfcmVmdW5kX25ldmVyX3Byb21pc2VzX2FfZ3VhcmFudGVlKGFycmF5ICRjYXJkKTogdm9pZAogICAgewogICAgICAgICRyZXZpZXdzID0gcmVxdWlyZSBfX0RJUl9fLicvLi4vLi4vcmVzb3VyY2VzL2RhdGEvYW1sLXJldmlld3MucGhwJzsKICAgICAgICAkcmVzdWx0ID0gJHJldmlld3NbJGNhcmRbJ3NsdWcnXV1bJ3BvbGljeSddLT5wcmVzZW50KCRjYXJkKTsKCiAgICAgICAgc2VsZjo6YXNzZXJ0U2FtZSgn0JLQvtC30LLRgNCw0YIg0LHQtdC3INC00L7QutGD0LzQtdC90YLQvtCyINCy0L7Qt9C80L7QttC10L0g0L/RgNC4INC+0L/RgNC10LTQtdC70ZHQvdC90YvRhSDRg9GB0LvQvtCy0LjRj9GFJywgJHJlc3VsdFsnbGFiZWwnXSk7CiAgICAgICAgc2VsZjo6YXNzZXJ0U2FtZSgwLCAkcmVzdWx0Wydib251cyddKTsKICAgICAgICBzZWxmOjphc3NlcnRTYW1lKCRjYXJkWyd0cnVzdF9zY29yZSddLCAkcmVzdWx0WydzY29yZSddKTsKICAgIH0KCiAgICBwdWJsaWMgZnVuY3Rpb24gdGVzdF9zbmFwc2hvdF9jb250YWluc19hbGxfZm91cl9jYXNlcygpOiB2b2lkCiAgICB7CiAgICAgICAgc2VsZjo6YXNzZXJ0U2FtZShbJ29uZW1vbWVudCcsICdjYXRjaGFuZ2UnLCAnbWV0a2EnLCAnY3J5c3RhbG1vbmV5J10sIGFycmF5X2tleXMoaXRlcmF0b3JfdG9fYXJyYXkoc2VsZjo6Y29uZmxpY3RzKCkpKSk7CiAgICB9CgogICAgcHVibGljIGZ1bmN0aW9uIHRlc3RfY2F0YWxvZ3VlX2tlZXBzX3RoZV9vdGhlcl9zZXZlbnR5X2NhcmRzX3VuY2hhbmdlZCgpOiB2b2lkCiAgICB7CiAgICAgICAgJGNhcmRzID0ganNvbl9kZWNvZGUoZmlsZV9nZXRfY29udGVudHMoX19ESVJfXy4nLy4uL0ZpeHR1cmVzL2FtbC0yMDI2MTIyNy5qc29uJyksIHRydWUsIGZsYWdzOiBKU09OX1RIUk9XX09OX0VSUk9SKTsKICAgICAgICAkcmV2aWV3cyA9IHJlcXVpcmUgX19ESVJfXy4nLy4uLy4uL3Jlc291cmNlcy9kYXRhL2FtbC1yZXZpZXdzLnBocCc7CiAgICAgICAgc2VsZjo6YXNzZXJ0Q291bnQoNzQsICRjYXJkcyk7CiAgICAgICAgJGtlcHQgPSAkcHJvbWlzZXMgPSAwOwoKICAgICAgICBmb3JlYWNoICgkY2FyZHMgYXMgJGNhcmQpIHsKICAgICAgICAgICAgJHBvbGljeSA9ICRyZXZpZXdzWyRjYXJkWydzbHVnJ11dWydwb2xpY3knXSA/PyBudWxsOwogICAgICAgICAgICAkZml4ZWQgPSAkcG9saWN5Py0+YXBwbHlUbygkY2FyZCkgPz8gJGNhcmQ7CiAgICAgICAgICAgIGlmICgkcG9saWN5ID09PSBudWxsKSB7CiAgICAgICAgICAgICAgICBzZWxmOjphc3NlcnRTYW1lKCRjYXJkLCAkZml4ZWQpOwogICAgICAgICAgICAgICAgJGtlcHQrKzsKICAgICAgICAgICAgfQogICAgICAgICAgICBpZiAoc3RyX3N0YXJ0c193aXRoKG1iX3N0cnRvbG93ZXIoJGZpeGVkWydsYWJlbCddKSwgJ9Cy0LXRgNC90YPRgiDQsdC10Lcg0LTQvtC60YPQvNC10L3RgtC+0LInKSkgewogICAgICAgICAgICAgICAgc2VsZjo6YXNzZXJ0VHJ1ZSgkZml4ZWRbJ2t5Y19yZWZ1bmRfYW1sX25vX2t5YyddKTsKICAgICAgICAgICAgICAgICRwcm9taXNlcysrOwogICAgICAgICAgICB9CiAgICAgICAgICAgIHNlbGY6OmFzc2VydFNhbWUoJGZpeGVkLCAkcG9saWN5Py0+YXBwbHlUbygkZml4ZWQpID8/ICRmaXhlZCk7CiAgICAgICAgICAgIGlmICgkY2FyZFsnc2x1ZyddID09PSAnY3liZXItbW9uZXknKSB7CiAgICAgICAgICAgICAgICAvLyBUaGUgcmV2ZXJzZSBjYXNlIGlzIGEgc2VwYXJhdGUgcHJldmlldywgb3V0c2lkZSB0aGUgZm91ci1jYXJkIG1pZ3JhdGlvbi4KICAgICAgICAgICAgICAgICRwcmV2aWV3ID0gQW1sUmVmdW5kOjpTZXJ2aWNlRGVjaWRlcy0+YXBwbHlUbygkY2FyZCk7CiAgICAgICAgICAgICAgICBzZWxmOjphc3NlcnRTYW1lKCfRgNC10YjQsNC10YIg0YHQtdGA0LLQuNGBJywgJHByZXZpZXdbJ2xhYmVsJ10pOwogICAgICAgICAgICAgICAgc2VsZjo6YXNzZXJ0U2FtZSgnc2VydmljZV9kZWNpZGVzJywgJHByZXZpZXdbJ2NvZGUnXSk7CiAgICAgICAgICAgICAgICBzZWxmOjphc3NlcnRGYWxzZSgkcHJldmlld1sna3ljX3JlZnVuZF9hbWxfbm9fa3ljJ10pOwogICAgICAgICAgICAgICAgc2VsZjo6YXNzZXJ0U2FtZSg3MSwgJHByZXZpZXdbJ3RydXN0X3Njb3JlJ10pOwogICAgICAgICAgICAgICAgc2VsZjo6YXNzZXJ0U2FtZSgkcHJldmlldywgQW1sUmVmdW5kOjpTZXJ2aWNlRGVjaWRlcy0+YXBwbHlUbygkcHJldmlldykpOwogICAgICAgICAgICB9CiAgICAgICAgfQoKICAgICAgICBzZWxmOjphc3NlcnRTYW1lKDcwLCAka2VwdCk7CiAgICAgICAgc2VsZjo6YXNzZXJ0U2FtZSgxMywgJHByb21pc2VzKTsKICAgIH0KCiAgICBwdWJsaWMgZnVuY3Rpb24gdGVzdF9vbmx5X2FfZ3VhcmFudGVlX2Vhcm5zX2ZvdXJfcG9pbnRzX2FuZF9pdF9pc19uZXZlcl9jb3VudGVkX3R3aWNlKCk6IHZvaWQKICAgIHsKICAgICAgICBmb3JlYWNoIChbbnVsbCwgZmFsc2UsIHRydWVdIGFzICRvbGQpIHsKICAgICAgICAgICAgJGNhcmQgPSBbJ3RydXN0X3Njb3JlJyA9PiAkb2xkID8gODEgOiA3NywgJ2t5Y19yZWZ1bmRfYW1sX25vX2t5YycgPT4gJG9sZF07CgogICAgICAgICAgICBmb3JlYWNoIChBbWxSZWZ1bmQ6OmNhc2VzKCkgYXMgJHBvbGljeSkgewogICAgICAgICAgICAgICAgJHJlc3VsdCA9ICRwb2xpY3ktPnByZXNlbnQoJGNhcmQpOwogICAgICAgICAgICAgICAgJGd1YXJhbnRlZWQgPSAkcG9saWN5ID09PSBBbWxSZWZ1bmQ6Okd1YXJhbnRlZWQ7CiAgICAgICAgICAgICAgICBzZWxmOjphc3NlcnRTYW1lKCRndWFyYW50ZWVkLCAkcmVzdWx0WydsYWJlbCddID09PSAn0JLQtdGA0L3Rg9GCINCx0LXQtyDQtNC+0LrRg9C80LXQvdGC0L7QsicpOwogICAgICAgICAgICAgICAgc2VsZjo6YXNzZXJ0U2FtZSgkZ3VhcmFudGVlZCA/IDQgOiAwLCAkcmVzdWx0Wydib251cyddKTsKICAgICAgICAgICAgICAgIHNlbGY6OmFzc2VydFNhbWUoJGd1YXJhbnRlZWQgPyA4MSA6IDc3LCAkcmVzdWx0WydzY29yZSddKTsKCiAgICAgICAgICAgICAgICAkZml4ZWQgPSAkcG9saWN5LT5hcHBseVRvKCRjYXJkKTsKICAgICAgICAgICAgICAgIHNlbGY6OmFzc2VydFNhbWUoJGd1YXJhbnRlZWQsICRmaXhlZFsnY29kZSddID09PSAncmVmdW5kX25vX2RvY3MnKTsKICAgICAgICAgICAgICAgIHNlbGY6OmFzc2VydFNhbWUoJGd1YXJhbnRlZWQsICRmaXhlZFsna3ljX3JlZnVuZF9hbWxfbm9fa3ljJ10gPT09IHRydWUpOwogICAgICAgICAgICAgICAgc2VsZjo6YXNzZXJ0U2FtZSgkZml4ZWQsICRwb2xpY3ktPmFwcGx5VG8oJGZpeGVkKSk7CiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9Cn0K">Скачать AmlRefundTest.php</a>
                     <pre>&lt;?php
 
 declare(strict_types=1);
@@ -2219,8 +2234,9 @@ final class AmlRefundTest extends TestCase
         $kept = $promises = 0;
 
         foreach ($cards as $card) {
-            $fixed = AmlRefund::correct($card, $reviews);
-            if (! isset($reviews[$card[&#039;slug&#039;]])) {
+            $policy = $reviews[$card[&#039;slug&#039;]][&#039;policy&#039;] ?? null;
+            $fixed = $policy?-&gt;applyTo($card) ?? $card;
+            if ($policy === null) {
                 self::assertSame($card, $fixed);
                 $kept++;
             }
@@ -2228,7 +2244,16 @@ final class AmlRefundTest extends TestCase
                 self::assertTrue($fixed[&#039;kyc_refund_aml_no_kyc&#039;]);
                 $promises++;
             }
-            self::assertSame($fixed, AmlRefund::correct($fixed, $reviews));
+            self::assertSame($fixed, $policy?-&gt;applyTo($fixed) ?? $fixed);
+            if ($card[&#039;slug&#039;] === &#039;cyber-money&#039;) {
+                // The reverse case is a separate preview, outside the four-card migration.
+                $preview = AmlRefund::ServiceDecides-&gt;applyTo($card);
+                self::assertSame(&#039;решает сервис&#039;, $preview[&#039;label&#039;]);
+                self::assertSame(&#039;service_decides&#039;, $preview[&#039;code&#039;]);
+                self::assertFalse($preview[&#039;kyc_refund_aml_no_kyc&#039;]);
+                self::assertSame(71, $preview[&#039;trust_score&#039;]);
+                self::assertSame($preview, AmlRefund::ServiceDecides-&gt;applyTo($preview));
+            }
         }
 
         self::assertSame(70, $kept);
@@ -2246,6 +2271,11 @@ final class AmlRefundTest extends TestCase
                 self::assertSame($guaranteed, $result[&#039;label&#039;] === &#039;Вернут без документов&#039;);
                 self::assertSame($guaranteed ? 4 : 0, $result[&#039;bonus&#039;]);
                 self::assertSame($guaranteed ? 81 : 77, $result[&#039;score&#039;]);
+
+                $fixed = $policy-&gt;applyTo($card);
+                self::assertSame($guaranteed, $fixed[&#039;code&#039;] === &#039;refund_no_docs&#039;);
+                self::assertSame($guaranteed, $fixed[&#039;kyc_refund_aml_no_kyc&#039;] === true);
+                self::assertSame($fixed, $policy-&gt;applyTo($fixed));
             }
         }
     }
