@@ -73,10 +73,11 @@ class SnapshotReader
      *     slug: string,
      *     metadata: array<string, mixed>,
      *     profile: array<string, mixed>,
+     *     card_label?: string|null,
      *     trust_signals: array<string, mixed>
      * }>
      */
-    public function all(): Collection
+    public function all(bool $withCardLabels = false): Collection
     {
         $manifest = $this->manifest();
 
@@ -88,7 +89,7 @@ class SnapshotReader
             );
         }
 
-        return collect($manifest['exchangers'])->map(function (mixed $entry, int $index): array {
+        return collect($manifest['exchangers'])->map(function (mixed $entry, int $index) use ($withCardLabels): array {
             if (! is_array($entry) || ! isset($entry['slug']) || ! is_string($entry['slug']) || $entry['slug'] === '') {
                 throw new SnapshotReadException(
                     $this->snapshotId,
@@ -97,7 +98,7 @@ class SnapshotReader
                 );
             }
 
-            return $this->find($entry['slug']);
+            return $this->find($entry['slug'], $withCardLabels);
         })->values();
     }
 
@@ -112,10 +113,11 @@ class SnapshotReader
      *     slug: string,
      *     metadata: array<string, mixed>,
      *     profile: array<string, mixed>,
+     *     card_label?: string|null,
      *     trust_signals: array<string, mixed>
      * }
      */
-    public function find(string $slug): array
+    public function find(string $slug, bool $withCardLabel = false): array
     {
         $cleanSlug = trim($slug);
         if ($cleanSlug === '' || str_contains($cleanSlug, '/') || str_contains($cleanSlug, '\\') || str_contains($cleanSlug, '..')) {
@@ -130,7 +132,7 @@ class SnapshotReader
         $profile = $this->readJsonFile($base.'/profile.json');
         $trustSignals = $this->readJsonFile($base.'/trust-signals.json');
 
-        return [
+        $card = [
             'id' => isset($metadata['id']) && is_int($metadata['id']) ? $metadata['id'] : (isset($profile['id']) && is_int($profile['id']) ? $profile['id'] : null),
             'name' => isset($metadata['name']) && is_string($metadata['name']) ? $metadata['name'] : (isset($profile['name']) && is_string($profile['name']) ? $profile['name'] : null),
             'slug' => isset($metadata['slug']) && is_string($metadata['slug']) ? $metadata['slug'] : $cleanSlug,
@@ -138,6 +140,17 @@ class SnapshotReader
             'profile' => $profile,
             'trust_signals' => $trustSignals,
         ];
+
+        if ($withCardLabel) {
+            // Only the saved page contains the rendered chip, including the refund period.
+            $path = $this->snapshotId.'/'.$base.'/response.html';
+            $html = $this->disk->exists($path) ? $this->disk->get($path) : null;
+            $card['card_label'] = preg_match('~<span\b[^>]*>Проверка KYC и AML:\s*([^<]+)</span>~u', $html ?? '', $match)
+                ? trim(html_entity_decode($match[1], ENT_QUOTES | ENT_HTML5, 'UTF-8'))
+                : null;
+        }
+
+        return $card;
     }
 
     /**

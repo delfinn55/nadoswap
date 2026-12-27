@@ -45,8 +45,9 @@ final class AmlRefundTest extends TestCase
         $kept = $promises = 0;
 
         foreach ($cards as $card) {
-            $fixed = AmlRefund::correct($card, $reviews);
-            if (! isset($reviews[$card['slug']])) {
+            $policy = $reviews[$card['slug']]['policy'] ?? null;
+            $fixed = $policy?->applyTo($card) ?? $card;
+            if ($policy === null) {
                 self::assertSame($card, $fixed);
                 $kept++;
             }
@@ -54,7 +55,16 @@ final class AmlRefundTest extends TestCase
                 self::assertTrue($fixed['kyc_refund_aml_no_kyc']);
                 $promises++;
             }
-            self::assertSame($fixed, AmlRefund::correct($fixed, $reviews));
+            self::assertSame($fixed, $policy?->applyTo($fixed) ?? $fixed);
+            if ($card['slug'] === 'cyber-money') {
+                // The reverse case is a separate preview, outside the four-card migration.
+                $preview = AmlRefund::ServiceDecides->applyTo($card);
+                self::assertSame('решает сервис', $preview['label']);
+                self::assertSame('service_decides', $preview['code']);
+                self::assertFalse($preview['kyc_refund_aml_no_kyc']);
+                self::assertSame(71, $preview['trust_score']);
+                self::assertSame($preview, AmlRefund::ServiceDecides->applyTo($preview));
+            }
         }
 
         self::assertSame(70, $kept);
@@ -72,6 +82,11 @@ final class AmlRefundTest extends TestCase
                 self::assertSame($guaranteed, $result['label'] === 'Вернут без документов');
                 self::assertSame($guaranteed ? 4 : 0, $result['bonus']);
                 self::assertSame($guaranteed ? 81 : 77, $result['score']);
+
+                $fixed = $policy->applyTo($card);
+                self::assertSame($guaranteed, $fixed['code'] === 'refund_no_docs');
+                self::assertSame($guaranteed, $fixed['kyc_refund_aml_no_kyc'] === true);
+                self::assertSame($fixed, $policy->applyTo($fixed));
             }
         }
     }

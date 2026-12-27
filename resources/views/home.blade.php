@@ -3,13 +3,17 @@
 @section('title', 'TrustScore и возврат после AML · NadoSwap')
 
 @php
+    $snapshotId = '20261227-195938-k2dovj';
+    $snapshotUrl = isset($navUrls['snapshots'])
+        ? $navUrls['snapshots'].$snapshotId.'/'
+        : route('snapshots.index', ['snapshot' => $snapshotId]);
     $fixture = 'tests/Fixtures/aml-20261227.json';
     $cards = collect(json_decode(file_get_contents(base_path($fixture)), true, flags: JSON_THROW_ON_ERROR))->keyBy('slug');
     $reviews = require resource_path('data/aml-reviews.php');
     $promises = $cards->where('code', 'refund_no_docs');
     $missing = $promises->reject(fn ($card) => $card['kyc_refund_aml_no_kyc'] === true);
     $cyber = $cards['cyber-money'];
-    $cyberEstimate = \App\Nadoswap\AmlRefund::Conditional->present($cyber);
+    $cyberEstimate = \App\Nadoswap\AmlRefund::ServiceDecides->applyTo($cyber);
     $sources = ['app/Nadoswap/AmlRefund.php', 'resources/data/aml-reviews.php', 'tests/Unit/AmlRefundTest.php', 'tests/Fixtures/AmlRefundBefore.inc', $fixture];
 @endphp
 
@@ -46,6 +50,13 @@
     .switch button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px #152f2c20}
     .table-wrap:not(.corrected) .after,.table-wrap.corrected .before{display:none}
     .corrected .badge{background:var(--sage);color:var(--green)}
+    .criterion{max-width:82ch;margin:0 0 22px;color:#36524b}
+    .criterion strong{color:var(--ink)}
+    .code-links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+    .code-links a{padding:9px 14px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);text-decoration:none}
+    .code-links a:hover{background:var(--sage)}
+    .code-links a:first-child{background:var(--green);color:white;border-color:var(--green)}
+    .code-links a:first-child:hover{background:var(--accent-hover)}
     .table-wrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
     table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
     th,td{text-align:left;vertical-align:top;padding:22px 20px}
@@ -157,6 +168,7 @@
             <button type="button" aria-pressed="false" aria-controls="comparison">После правки</button>
         </div>
     </div>
+    <p class="criterion"><strong>Когда начисляем +4?</strong> Только если правила гарантируют возврат без документов. Если решение остаётся за сервисом или зависит от дополнительных условий, обещать возврат клиенту нельзя.</p>
     <div class="table-wrap" id="comparison">
         <table aria-label="Расхождения в карточках и основания для исправления">
             <thead><tr><th>Обменник</th><th>Подпись</th><th>Есть +4?</th><th>Что неверно и почему</th></tr></thead>
@@ -164,7 +176,7 @@
             @foreach($missing as $slug => $card)
                 @php
                     $review = $reviews[$slug];
-                    $fixed = \App\Nadoswap\AmlRefund::correct($card, $reviews);
+                    $fixed = $review['policy']->applyTo($card);
                 @endphp
                 <tr>
                     <td><a href="https://nadoswap.com/{{ $slug }}" target="_blank" rel="noopener">{{ $review['name'] }} ↗</a><small>TrustScore <span class="before">{{ $card['trust_score'] }}</span><span class="after">{{ $fixed['trust_score'] }}</span></small></td>
@@ -184,14 +196,14 @@
         <summary>Как проверили все 74 карточки</summary>
         <div class="method">
             Сохранили <a href="https://nadoswap.com/exchangers" target="_blank" rel="noopener">8 страниц каталога</a> и 74 карточки без дублей и ошибок.
-            Снимок <code>20261227-195938-k2dovj</code> начат 27 декабря в 22:59 по Москве.
+            Снимок <a href="{{ $snapshotUrl }}">{{ $snapshotId }}</a> начат 27 декабря в 22:59 по Москве.
             Сверили текст в шапке карточки с <code>refund_info.aml_check.code</code>.
             У 17 код равен <code>refund_no_docs</code>. Из них у 13 в загруженных данных
             <code>canonical_signals.kyc_refund_aml_no_kyc</code> равен <code>true</code>.
             У CatChange и Metka он равен <code>false</code>, у OneMoment и CrystalMoney — <code>null</code>.
             Отсутствие данных само по себе не означает отказ. Поэтому для каждой из четырёх карточек открыли правила.
             <p class="note">Вес +4 взят из условия задания. Связь с полем восстановлена по открытым данным и предыдущему аудиту.
-            Внутренний код NadoSwap недоступен. В этом решении +4 даём только за явно гарантированный возврат без документов. В таблицу включили только обещания без бонуса. Снимок подтверждает пример OneMoment за 24 декабря на более позднюю дату.</p>
+            Внутренний код NadoSwap недоступен. В таблицу включили только обещания без бонуса. Снимок подтверждает пример OneMoment за 24 декабря на более позднюю дату.</p>
         </div>
     </details>
 
@@ -202,7 +214,7 @@
             <div class="score-change" aria-label="TrustScore">
                 <span>{{ $cyber['trust_score'] }}<small>На сайте</small></span>
                 <span aria-hidden="true">→</span>
-                <span>{{ $cyberEstimate['score'] }}<small>Без бонуса</small></span>
+                <span>{{ $cyberEstimate['trust_score'] }}<small>Без бонуса</small></span>
             </div>
         </div>
         <p><strong class="verdict">Ошибка в балле.</strong> Подпись «{{ $cyber['label'] }}» в
@@ -213,8 +225,8 @@
         </blockquote>
         <p>В <a href="https://cyber-money.org/rules" target="_blank" rel="noopener">общем регламенте</a> упомянут возврат на банковские реквизиты плательщика при невозможности пройти верификацию. Это не гарантирует возврат криптовалюты после AML-проверки.</p>
         <p class="note">В данных карточки <code>aml_no_docs = hold</code>, но <code>kyc_refund_aml_no_kyc = true</code>.
-            По восстановленной формуле этот признак даёт +4. Если убрать только этот бонус, получится {{ $cyberEstimate['score'] }}.
-            Это отдельный расчёт. Исправление четырёх карточек в таблице его не применяет.</p>
+            По восстановленной формуле этот признак даёт +4. Если убрать только этот бонус, получится {{ $cyberEstimate['trust_score'] }}.
+            Тот же код снимает бонус и сохраняет подпись «решает сервис». Это отдельный пример. В список четырёх правок он не входит.</p>
     </aside>
 
     <section class="fix">
@@ -227,7 +239,7 @@
         <div class="demo">
             <label for="policy" class="kicker">OneMoment · проверка исправления</label>
             <select class="report-select" id="policy">
-                @foreach(['Conditional' => 'Есть условия, как у OneMoment', 'Guaranteed' => 'Возврат гарантирован', 'DocumentsRequired' => 'Документы обязательны', 'Unknown' => 'Сведений недостаточно'] as $key => $title)
+                @foreach(['Conditional' => 'Есть условия, как у OneMoment', 'Guaranteed' => 'Возврат гарантирован', 'ServiceDecides' => 'Решение за сервисом', 'DocumentsRequired' => 'Документы обязательны', 'Unknown' => 'Сведений недостаточно'] as $key => $title)
                     @php($result = constant(\App\Nadoswap\AmlRefund::class.'::'.$key)->present($cards['onemoment']))
                     <option value="{{ $key }}" data-label="{{ $result['label'] }}" data-score="{{ $result['score'] }}" data-bonus="{{ $result['bonus'] }}">{{ $title }}</option>
                 @endforeach
@@ -245,10 +257,17 @@
 
     <section id="code" style="scroll-margin-top:90px">
         <div class="section-head"><h2>Код и проверка</h2></div>
-        <p>На реконструкции старой логики тест упал на четырёх карточках. После исправления все семь тестов прошли. Расхождений в этом направлении осталось 0 из 74. Другие 70 карточек не изменились.</p>
+        <nav class="code-links" aria-label="Код на GitHub">
+            <a href="https://github.com/delfinn55/nadoswap" target="_blank" rel="noopener">Репозиторий ↗</a>
+            <a href="https://github.com/delfinn55/nadoswap/blob/main/app/Nadoswap/AmlRefund.php" target="_blank" rel="noopener">Исправление ↗</a>
+            <a href="https://github.com/delfinn55/nadoswap/blob/main/tests/Unit/AmlRefundTest.php" target="_blank" rel="noopener">Автотест ↗</a>
+        </nav>
+        <p>На реконструкции старой логики тест упал на четырёх карточках. После исправления все семь тестов прошли. Расхождений в этом направлении осталось 0 из 74. Другие 70 карточек не изменились. В отдельной проверке CyberMoney тот же алгоритм снимает лишние 4 балла только один раз.</p>
         <details>
             <summary>Как повторить проверку до и после</summary>
-            <p>Запустите команды по отдельности в терминале из корня проекта с установленными зависимостями. Они используют один сохранённый снимок из 74 карточек (<code>tests/Fixtures/aml-20261227.json</code>) и работают без сети и базы данных.</p>
+            <p>Для запуска нужны PHP 8.4.1 или новее и Composer 2. В корне проекта установите зависимости, включая PHPUnit.</p>
+            <pre><code>composer install</code></pre>
+            <p>Запустите две команды по отдельности. Они используют один сохранённый снимок из 74 карточек (<code>tests/Fixtures/aml-20261227.json</code>) и работают без сети и базы данных.</p>
             <p><strong>1. До исправления — реконструкция по сохранённому снимку.</strong> Параметр <code>--bootstrap</code> подставляет реализацию из <code>AmlRefundBefore.inc</code>. Она берёт подпись из карточки, а бонус +4 определяет отдельно по полю <code>kyc_refund_aml_no_kyc</code>. Эта модель воспроизводит поведение, видимое в снимке. Git остаётся на текущем коммите.</p>
             <pre><code>vendor/bin/phpunit --bootstrap tests/Fixtures/AmlRefundBefore.inc --filter test_conditional_refund tests/Unit/AmlRefundTest.php</code></pre>
             <p><strong>Ожидаемый результат — 4 падения.</strong> Фильтр запускает один тест на четырёх карточках. Например, у OneMoment прежняя подпись обещает возврат без документов за 7–10 рабочих дней, а тест ожидает «Возврат без документов возможен при определённых условиях».</p>

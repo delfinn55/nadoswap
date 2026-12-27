@@ -8,48 +8,47 @@ enum AmlRefund
 {
     case Guaranteed;
     case Conditional;
+    case ServiceDecides;
     case DocumentsRequired;
     case Unknown;
 
-    /** Apply reviewed decisions only to the disputed promises in this snapshot. */
-    public static function correct(array $card, array $reviews): array
-    {
-        if ($card['code'] !== 'refund_no_docs' || $card['kyc_refund_aml_no_kyc'] === true) {
-            return $card;
-        }
+    private const BONUS = 4;
 
-        $policy = $reviews[$card['slug']]['policy'] ?? self::Unknown;
-        $result = $policy->present($card);
+    /** Apply a reviewed policy regardless of the previous label or bonus. */
+    public function applyTo(array $card): array
+    {
+        $result = $this->present($card);
         $card['label'] = $result['label'];
         $card['trust_score'] = $result['score'];
-        $card['code'] = match ($policy) {
-            self::Guaranteed => 'refund_no_docs',
-            self::Conditional => 'conditional',
-            self::DocumentsRequired => 'refund_after_docs',
-            self::Unknown => 'not_described',
-        };
-        $card['kyc_refund_aml_no_kyc'] = $policy === self::Unknown ? null : $result['bonus'] === 4;
+        $card['code'] = $result['code'];
+        $card['kyc_refund_aml_no_kyc'] = $result['guaranteed'];
 
         return $card;
     }
 
-    /** Replace only the AML component of a published score, exactly once.
+    /**
+     * Replace only the AML component of a published score, exactly once.
      *
      * @param  array{trust_score:int, kyc_refund_aml_no_kyc:?bool}  $card
-     * @return array{label:string, bonus:int, score:int}
+     * @return array{label:string, code:string, guaranteed:?bool, bonus:int, score:int}
      */
     public function present(array $card): array
     {
-        $oldBonus = $card['kyc_refund_aml_no_kyc'] === true ? 4 : 0;
-        $bonus = $this === self::Guaranteed ? 4 : 0;
+        [$label, $code, $guaranteed] = match ($this) {
+            self::Guaranteed => ['Вернут без документов', 'refund_no_docs', true],
+            self::Conditional => ['Возврат без документов возможен при определённых условиях', 'conditional', false],
+            self::ServiceDecides => ['решает сервис', 'service_decides', false],
+            self::DocumentsRequired => ['Для возврата нужны документы', 'refund_after_docs', false],
+            self::Unknown => ['Условия возврата не подтверждены', 'not_described', null],
+        };
+
+        $oldBonus = $card['kyc_refund_aml_no_kyc'] === true ? self::BONUS : 0;
+        $bonus = $guaranteed === true ? self::BONUS : 0;
 
         return [
-            'label' => match ($this) {
-                self::Guaranteed => 'Вернут без документов',
-                self::Conditional => 'Возврат без документов возможен при определённых условиях',
-                self::DocumentsRequired => 'Для возврата нужны документы',
-                self::Unknown => 'Условия возврата не подтверждены',
-            },
+            'label' => $label,
+            'code' => $code,
+            'guaranteed' => $guaranteed,
             'bonus' => $bonus,
             'score' => $card['trust_score'] - $oldBonus + $bonus,
         ];

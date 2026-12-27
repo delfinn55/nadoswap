@@ -88,7 +88,7 @@ class ExchangerSnapshotController extends Controller
             try {
                 $reader = SnapshotReader::open($selectedId, $diskName);
                 $manifest = $reader->manifest();
-                $rows = $reader->all()
+                $rows = $reader->all(withCardLabels: true)
                     ->map(fn (array $item): array => $this->mapRow($item))
                     ->sortBy([
                         fn (array $a, array $b): int => ($b['trust_score'] ?? -1) <=> ($a['trust_score'] ?? -1),
@@ -174,6 +174,7 @@ class ExchangerSnapshotController extends Controller
             'kyc_label' => $profile['kyc']['label'] ?? null,
             'kyc_tone' => $profile['kyc']['tone'] ?? null,
             'kyc_mode' => $kycInfo['mode'] ?? ($canonical['kyc_mode'] ?? null),
+            'card_label' => $item['card_label'] ?? null,
             'aml_label' => $profile['aml']['label'] ?? null,
             'aml_tone' => $profile['aml']['tone'] ?? null,
             'aml_code' => $amlCheck['code'] ?? null,

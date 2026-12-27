@@ -256,7 +256,7 @@
         width: 100%;
         border-collapse: separate;
         border-spacing: 0;
-        min-width: 1080px;
+        min-width: 1290px;
         font-size: 14px;
     }
     thead th {
@@ -281,7 +281,10 @@
     thead th:last-child {
         border-top-right-radius: 9px;
     }
-    @media (max-width: 1128px) {
+    .card-label { min-width: 168px; font-weight: 600; color: var(--heading); }
+    .snapshot-key { max-width: 94ch; color: var(--muted); font-size: 14px; margin: 20px 0 14px; }
+    thead th, tbody td { padding-inline: 8px; }
+    @media (max-width: 1439px) {
         .table-wrap {
             overflow-x: auto;
         }
@@ -462,6 +465,8 @@
             $avgScore = $rows->pluck('trust_score')->filter(fn ($v) => is_numeric($v))->avg();
             $noKycRefundCount = $rows->where('canonical_kyc_refund_aml_no_kyc', true)->count();
             $amlNoDocsRefundCount = $rows->where('aml_no_docs', 'refund')->count();
+            $promises = $rows->filter(fn ($row) => str_starts_with(mb_strtolower($row['card_label'] ?? ''), 'вернут без документов'));
+            $withBonus = $promises->whereStrict('canonical_kyc_refund_aml_no_kyc', true)->count();
             $openDisputesTotal = $rows->sum(fn ($r) => (int) ($r['open_disputes'] ?? 0));
         @endphp
         <div class="summary-bar">
@@ -517,6 +522,14 @@
                 return (string) $value;
             };
         @endphp
+        <div class="snapshot-key">
+            @if($rows->every(fn ($row) => $row['card_label'] !== null))
+                <strong>Во всём снимке «вернут без документов» — {{ $promises->count() }}.</strong>
+                С бонусом +4 — {{ $withBonus }}, без бонуса — {{ $promises->count() - $withBonus }}.
+            @endif
+            <p>В колонке «Подпись на карточке» приведён текст после «Проверка KYC и AML» из сохранённой страницы.
+                Служебные поля <code>aml_no_docs</code> и <code>aml.label</code> могут отличаться от этой подписи.</p>
+        </div>
         <div class="table-wrap">
             <table id="exchangers-table">
                 <thead>
@@ -525,10 +538,11 @@
                         <th data-type="num">ID</th>
                         <th data-type="str">Обменник</th>
                         <th data-type="num" data-sort-dir="desc">TrustScore</th>
+                        <th data-type="str">Подпись на карточке</th>
+                        <th data-type="str">kyc_refund_aml_no_kyc</th>
                         <th data-type="str">KYC</th>
                         <th data-type="str">Возврат</th>
-                        <th data-type="str">AML / aml_no_docs</th>
-                        <th data-type="str">kyc_refund_aml_no_kyc</th>
+                        <th data-type="str">Данные AML</th>
                         <th data-type="num">Отзывы</th>
                         <th data-type="num">Споры</th>
                         <th data-type="num">Изм. балла</th>
@@ -577,6 +591,13 @@
                                     <div class="meta-line">{{ $row['trust_tier'] }}</div>
                                 @endif
                             </td>
+                            <td class="card-label">{{ $row['card_label'] ?? 'Подпись недоступна' }}</td>
+                            <td data-sort="{{ $formatRaw($canonVal) }}">
+                                <span class="badge {{ $canonClass }} mono">{{ $formatRaw($canonVal) }}</span>
+                                <div class="meta-line mono">
+                                    kyc_info: {{ $formatRaw($row['kyc_info_refund_aml_no_kyc']) }}
+                                </div>
+                            </td>
                             <td data-sort="{{ (string) ($row['kyc_mode'] ?? '') }}">
                                 <div>{{ $row['kyc_label'] ?? '—' }}</div>
                                 <div class="meta-line mono">{{ $row['kyc_mode'] ?? '—' }}</div>
@@ -591,18 +612,12 @@
                                 </div>
                             </td>
                             <td data-sort="{{ (string) ($row['aml_no_docs'] ?? '') }}">
-                                <span class="badge {{ $amlNoDocsClass }} mono">{{ $row['aml_no_docs'] ?? '—' }}</span>
+                                <span class="meta-line mono">aml_no_docs</span> <span class="badge {{ $amlNoDocsClass }} mono">{{ $row['aml_no_docs'] ?? '—' }}</span>
                                 <div class="meta-line">
                                     <span class="mono">{{ $row['aml_code'] ?? '—' }}</span>
                                     @if($row['aml_label'])
-                                        · {{ $row['aml_label'] }}
+                                        <div><span class="mono">aml.label</span> · {{ $row['aml_label'] }}</div>
                                     @endif
-                                </div>
-                            </td>
-                            <td data-sort="{{ $formatRaw($canonVal) }}">
-                                <span class="badge {{ $canonClass }} mono">{{ $formatRaw($canonVal) }}</span>
-                                <div class="meta-line mono">
-                                    kyc_info: {{ $formatRaw($row['kyc_info_refund_aml_no_kyc']) }}
                                 </div>
                             </td>
                             <td class="num" data-sort="{{ $row['total_reviews'] ?? -1 }}">
