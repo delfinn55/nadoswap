@@ -1,53 +1,307 @@
 @extends('layouts.app')
 
-@section('title', 'Nadoswap Test — Главная')
+@section('title', 'TrustScore и возврат после AML · NadoSwap')
+
+@php
+    $fixture = 'tests/Fixtures/aml-20261227.json';
+    $cards = collect(json_decode(file_get_contents(base_path($fixture)), true, flags: JSON_THROW_ON_ERROR))->keyBy('slug');
+    $reviews = require resource_path('data/aml-reviews.php');
+    $promises = $cards->where('code', 'refund_no_docs');
+    $missing = $promises->reject(fn ($card) => $card['kyc_refund_aml_no_kyc'] === true);
+    $cyber = $cards['cyber-money'];
+    $cyberEstimate = \App\Nadoswap\AmlRefund::Conditional->present($cyber);
+    $sources = ['app/Nadoswap/AmlRefund.php', 'resources/data/aml-reviews.php', 'tests/Unit/AmlRefundTest.php', 'tests/Fixtures/AmlRefundBefore.inc', $fixture];
+@endphp
 
 @push('styles')
 <style>
-    .home-card {
-        max-width: 600px;
-        margin: 56px auto;
-        padding: 32px 36px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        box-shadow: 0 2px 12px rgba(46, 52, 56, 0.04);
+    :root{--ink:#152f2c;--green:#006c55;--rust:#a43e25;--line:#d9dfd9;--muted:#516662;--heading:var(--ink);--accent:var(--green);--accent-hover:#034339;--font-serif:Georgia,serif}
+    body{background:#f7f8f4;color:var(--ink);font:16px/1.53 var(--font-sans)}
+    .topbar{background:#f7f8f4f5;border-color:var(--line)}
+    .container,.topbar-inner{max-width:1220px}
+    .nav a,.brand{font-family:var(--font-sans)}
+    .brand{letter-spacing:-.045em}
+    .nav a{font-size:14px}
+    .nav a:hover{background:#e2ede7}
+    .container{padding-bottom:68px}
+    .hero{display:grid;grid-template-columns:1.8fr 1fr;gap:6%;align-items:center;padding:34px 0 44px}
+    .eyebrow,.kicker,th{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+    .eyebrow{color:var(--green);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .eyebrow:before{content:'';width:30px;height:2px;background:currentColor}
+    h1,h2,h3,p,blockquote,figure{margin:0}
+    h1{font-size:clamp(40px,4.5vw,67px);letter-spacing:-.047em;line-height:1.04;font-weight:500;margin:18px 0 20px;text-wrap:balance}
+    .lead{font-size:18px;max-width:64ch;color:#415852}
+    .chart{background:var(--ink);color:white;border-radius:20px;padding:28px 30px;box-shadow:0 12px 30px #153c2d0b}
+    .chart .kicker{color:#b9d8cf}
+    .count{font:52px/1.15 var(--font-serif);margin:12px 0 4px;letter-spacing:-.04em}
+    .count strong{color:#ffb090;font-weight:500}
+    .bars{display:flex;gap:4px;margin:21px 0 16px;height:40px}
+    .bars i{flex:1;border-radius:3px;background:#8dd4bc}
+    .bars i.bad{background:repeating-linear-gradient(135deg,#ffac88 0 5px,#f39670 5px 7px)}
+    .legend{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:#aeefda}
+    .legend b{color:#ffb090}
+    .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+    h2{font-size:clamp(27px,3vw,36px);font-weight:500;letter-spacing:-.035em}
+    .section-head a,a{font-weight:550;text-underline-offset:3px;text-decoration-thickness:1px}
+    .section-head a,.note,small{font-size:14px}
+    .note,small{display:block;color:var(--muted)}
+    .note{margin-top:12px}
+    .switch{display:inline-flex;gap:3px;background:#e3e9e4;border-radius:10px;padding:4px}
+    .switch button{color:#415852;border:0;background:none;cursor:pointer;border-radius:7px;font:600 14px var(--font-sans);padding:9px 14px}
+    .switch button[aria-pressed="true"]{background:white;color:var(--ink);box-shadow:0 1px 4px #152f2c20}
+    .table-wrap:not(.corrected) .after,.table-wrap.corrected .before{display:none}
+    .corrected .badge{background:#e3eee8;color:var(--green)}
+    .table-wrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white}
+    table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
+    th,td{text-align:left;vertical-align:top;padding:22px 20px}
+    th{background:#e8eee9;color:#47605a;padding-block:13px}
+    th:nth-child(1){width:17%}th:nth-child(2){width:20%}th:nth-child(3){width:10%}
+    td{border-top:1px solid var(--line)}
+    td:first-child a{font-weight:700;font-size:17px;letter-spacing:-.025em}
+    td small{margin-top:6px}
+    td:nth-child(2){color:#394e49}
+    .badge{display:inline-block;background:#fae7dd;color:var(--rust);border-radius:6px;font-size:14px;padding:3px 9px;font-weight:650}
+    .verdict{font-weight:700;color:var(--rust)}
+    blockquote{border-left:2px solid #92b6a8;padding-left:13px;margin-top:12px;color:#36524b}
+    blockquote a{display:block;font-size:13px;margin-top:4px}
+    details{scroll-margin-top:85px}
+    summary{cursor:pointer;font-weight:600;color:var(--green);padding:14px 0}
+    summary:hover{text-decoration:underline}
+    .method{padding:6px 0 14px;max-width:88ch}
+    #cyber-money{scroll-margin-top:85px;margin:20px 0;padding:clamp(18px,3vw,32px);border:1px solid #e2d6c1;border-radius:16px;background:#fffbf3;break-inside:avoid}
+    #cyber-money .kicker{color:var(--rust)}
+    #cyber-money .section-head{align-items:center;margin:8px 0 12px}
+    #cyber-money h2{line-height:1.15}
+    #cyber-money .score-change{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:650;font-variant-numeric:tabular-nums}
+    #cyber-money .score-change small{font-size:12px;font-weight:500}
+    #cyber-money blockquote{border-color:#c68158;margin:16px 0}
+    code{overflow-wrap:anywhere;background:#e4ebe5}
+    .fix{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:24px 0 36px;padding:32px;border-radius:16px;background:#e3eee8}
+    .fix p{margin-top:12px}
+    .demo{min-width:0;align-self:center;background:white;border-radius:12px;padding:22px}
+    .demo strong{display:block;font:24px/1.24 var(--font-serif);margin:12px 0}
+    .demo label{display:block;line-height:1.4}
+    #policy{
+        appearance:none;
+        display:block;
+        box-sizing:border-box;
+        width:100%;
+        min-height:46px;
+        margin:10px 0 18px;
+        padding:10px 40px 10px 14px;
+        border:1px solid #9db7ab;
+        border-radius:8px;
+        background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='m4 7 5 5 5-5' fill='none' stroke='%23006c55' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+        color:var(--ink);
+        font:inherit;
+        line-height:1.4;
+        text-overflow:ellipsis;
+        cursor:pointer;
     }
-    .home-card h1 {
-        margin: 0 0 10px;
-        font-size: 28px;
-        line-height: 1.25;
+    #policy:hover,#policy:focus-visible{border-color:var(--green)}
+    @media(forced-colors:active){#policy{appearance:auto;background-image:none;padding-right:10px}}
+    .demo output{display:block;color:var(--green);font-weight:650}
+    .proof{border-top:1px solid var(--line);margin-top:16px}
+    .proof details{border-bottom:1px solid var(--line)}
+    .proof summary{overflow-wrap:anywhere}
+    pre{max-height:440px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#142f2b;color:#e1f2eb;border-radius:10px;font:14px/1.6 var(--font-mono);padding:18px}
+    :focus-visible{outline:3px solid #148764;outline-offset:3px}
+    @media(max-width:970px){
+        .hero{gap:26px;grid-template-columns:1.4fr 1fr}
+        .chart{padding:22px}
+        td,th{padding:16px 10px}
+        td:first-child a{font-size:15px}
+        .fix{padding:22px;gap:18px}
     }
-    .home-card p {
-        margin: 0 0 24px;
-        color: var(--muted);
-        font-size: 16px;
+    @media(max-width:800px){
+        .topbar{position:static}
+        .topbar-inner{height:auto;padding:12px 16px;flex-wrap:wrap;gap:6px}
+        .nav{margin:0;gap:4px 14px;flex-wrap:wrap}
+        .nav a{font-size:13px;height:auto;padding:2px 0}
+        .hero,.fix{grid-template-columns:1fr}
+        .hero{padding:12px 0 32px}
+        .lead{font-size:16px}
+        .chart{padding:20px}
+        .count{font-size:40px}
+        .bars{height:26px;margin:14px 0}
+        .table-wrap{background:none;border:0;border-radius:0}
+        table,tbody,td{display:block}
+        thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+        tr{display:grid;grid-template-columns:1fr auto;gap:12px;background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
+        td{padding:0;border:0;grid-column:1/-1}
+        td:first-child{grid-column:1}
+        td:first-child a{font-size:18px}
+        td:nth-child(3){grid-area:1/2}
+        td:nth-child(3):before{content:'+4? ';font-size:13px}
+        td:nth-child(2):before{content:'Подпись · ';color:var(--muted)}
+        .fix,.demo{padding:16px}
+        .proof summary{font-size:14px}
     }
-    .home-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 10px 18px;
-        border-radius: 9px;
-        background: var(--accent);
-        color: #fffdf7;
-        font-family: var(--font-serif);
-        font-size: 15px;
-        font-weight: 700;
-        text-decoration: none;
-        transition: background-color 0.15s ease;
-    }
-    .home-link:hover {
-        background: var(--accent-hover);
-        color: #fffdf7;
-    }
+    @media print{.topbar,.proof,#policy,.demo label,summary{display:none}.container{padding:0}.hero,.fix{padding:10px 0}h1{font-size:32px}body,table{font-size:12px}td,th{padding:8px}tr{break-inside:avoid}.chart,.chart *{color:var(--ink)!important}.bars{display:none}}
 </style>
 @endpush
 
 @section('content')
-    <div class="home-card">
-        <h1>Nadoswap — локальные снимки</h1>
-        <p>Просмотр собранных данных каталога и карточек обменников без сетевых запросов.</p>
-        <a class="home-link" href="{{ $navUrls['snapshots'] ?? route('snapshots.index') }}">Открыть таблицу обменников →</a>
+    <section class="hero">
+        <div>
+            <div class="eyebrow">TrustScore · Аудит возвратов · 28 декабря 2026</div>
+            <h1>Четыре карточки обещают больше, чем правила</h1>
+            <p class="lead">Клиент видит «вернут без документов» и рассчитывает получить деньги без проверки личности. Но обменник может запросить документы или задержать возврат. <strong>Сначала нужно уточнить подписи.</strong> За условный возврат +4 не начисляем.</p>
+            <p class="note"><a href="#cyber-money">CyberMoney ↓</a>&ensp;<a href="#code">Код и автотест ↓</a>&ensp;<a href="#journal">Переписка с ИИ ↓</a></p>
+        </div>
+        <figure class="chart">
+            <figcaption class="kicker">Проверены все {{ $cards->count() }} обменника</figcaption>
+            <div class="count"><strong>{{ $missing->count() }}</strong> из {{ $promises->count() }}</div>
+            <div>обещают возврат без документов,<br>но не получают бонус за него</div>
+            <div class="bars" aria-hidden="true">
+                @foreach($promises->sortBy('kyc_refund_aml_no_kyc') as $card)
+                    <i @class(['bad' => $card['kyc_refund_aml_no_kyc'] !== true])></i>
+                @endforeach
+            </div>
+            <div class="legend"><b>{{ $missing->count() }} без бонуса</b><span>{{ $promises->count() - $missing->count() }} с бонусом +4</span></div>
+        </figure>
+    </section>
+
+    <div class="section-head">
+        <h2>Что говорят правила</h2>
+        <div class="switch" role="group" aria-label="Версия карточек">
+            <button type="button" aria-pressed="true" aria-controls="comparison">На сайте</button>
+            <button type="button" aria-pressed="false" aria-controls="comparison">После правки</button>
+        </div>
     </div>
+    <div class="table-wrap" id="comparison">
+        <table aria-label="Расхождения в карточках и основания для исправления">
+            <thead><tr><th>Обменник</th><th>Подпись</th><th>Есть +4?</th><th>Что неверно и почему</th></tr></thead>
+            <tbody>
+            @foreach($missing as $slug => $card)
+                @php
+                    $review = $reviews[$slug];
+                    $fixed = \App\Nadoswap\AmlRefund::correct($card, $reviews);
+                @endphp
+                <tr>
+                    <td><a href="https://nadoswap.com/{{ $slug }}">{{ $review['name'] }} ↗</a><small>TrustScore <span class="before">{{ $card['trust_score'] }}</span><span class="after">{{ $fixed['trust_score'] }}</span></small></td>
+                    <td><span class="before">«{{ $card['label'] }}»</span><span class="after">{{ $fixed['label'] }}</span></td>
+                    <td><span class="badge before">Нет</span><span class="badge after">{{ $fixed['kyc_refund_aml_no_kyc'] === true ? 'Да' : 'Нет' }}</span></td>
+                    <td>
+                        <span class="verdict before">Ошибка в подписи.</span> {{ $review['reason'] }}
+                        <blockquote>«{{ $review['quote'] }}»<a href="{{ $review['url'] }}">{{ $review['section'] }} ↗</a></blockquote>
+                    </td>
+                </tr>
+            @endforeach
+            </tbody>
+        </table>
+    </div>
+    <p class="note">Правила проверены 28 декабря 2026 года. У всех подписей общий префикс «Проверка KYC и AML». KYC — проверка личности, AML — проверка происхождения средств. Ссылки ведут на действующие страницы.</p>
+    <details>
+        <summary>Как проверили все 74 карточки</summary>
+        <div class="method">
+            Сохранили <a href="https://nadoswap.com/exchangers">8 страниц каталога</a> и 74 карточки без дублей и ошибок.
+            Снимок <code>20261227-195938-k2dovj</code> начат 27 декабря в 22:59 по Москве.
+            Сверили текст в шапке карточки с <code>refund_info.aml_check.code</code>.
+            У 17 код равен <code>refund_no_docs</code>. Из них у 13 в загруженных данных
+            <code>canonical_signals.kyc_refund_aml_no_kyc</code> равен <code>true</code>.
+            У CatChange и Metka он равен <code>false</code>, у OneMoment и CrystalMoney — <code>null</code>.
+            Отсутствие данных само по себе не означает отказ. Поэтому для каждой из четырёх карточек открыли правила.
+            <p class="note">Вес +4 взят из условия задания. Связь с полем восстановлена по открытым данным и предыдущему аудиту.
+            Внутренний код NadoSwap недоступен. В этом решении +4 даём только за явно гарантированный возврат без документов. В таблицу включили только обещания без бонуса. Снимок подтверждает пример OneMoment за 24 декабря на более позднюю дату.</p>
+        </div>
+    </details>
+
+    <aside id="cyber-money" aria-labelledby="cyber-title">
+        <div class="kicker">Дополнительная находка · обратный случай</div>
+        <div class="section-head">
+            <h2 id="cyber-title">CyberMoney получил +4 без гарантии возврата</h2>
+            <div class="score-change" aria-label="TrustScore">
+                <span>{{ $cyber['trust_score'] }}<small>На сайте</small></span>
+                <span aria-hidden="true">→</span>
+                <span>{{ $cyberEstimate['score'] }}<small>Без бонуса</small></span>
+            </div>
+        </div>
+        <p><strong class="verdict">Ошибка в балле.</strong> Подпись «{{ $cyber['label'] }}» в
+            <a href="https://nadoswap.com/cyber-money">карточке CyberMoney</a> соответствует правилам.
+            При среднем риске сервис может вернуть деньги без документов. При высоком риске (от 70%) он блокирует операцию до проверки личности и источника средств.</p>
+        <blockquote>«При Medium Risk, если риск не подтверждён или документы не предоставлены — возможен возврат за вычетом комиссии сети»
+            <a href="https://cyber-money.org/aml">AML-политика CyberMoney, версия 1.1, разделы 3 и 7 ↗</a>
+        </blockquote>
+        <p>В <a href="https://cyber-money.org/rules">общем регламенте</a> упомянут возврат на банковские реквизиты плательщика при невозможности пройти верификацию. Это не гарантирует возврат криптовалюты после AML-проверки.</p>
+        <p class="note">В данных карточки <code>aml_no_docs = hold</code>, но <code>kyc_refund_aml_no_kyc = true</code>.
+            По восстановленной формуле этот признак даёт +4. Если убрать только этот бонус, получится {{ $cyberEstimate['score'] }}.
+            Это отдельный расчёт. Исправление четырёх карточек в таблице его не применяет.</p>
+    </aside>
+
+    <section class="fix">
+        <div>
+            <h2>Одно решение для подписи и балла</h2>
+            <p>Сейчас подпись и бонус зависят от разных полей. В четырёх карточках частный случай превратился в общее обещание.</p>
+            <p>После проверки правил сохраняем одно условие возврата. Только гарантия даёт +4 и подпись «Вернут без документов». Если есть ограничения, показываем их рядом со ссылкой на правила.</p>
+            <p class="note">В примере меняется только вклад возврата. Остальные составляющие TrustScore остаются прежними.</p>
+        </div>
+        <div class="demo">
+            <label for="policy" class="kicker">OneMoment · проверка исправления</label>
+            <select id="policy">
+                @foreach(['Conditional' => 'Есть условия, как у OneMoment', 'Guaranteed' => 'Возврат гарантирован', 'DocumentsRequired' => 'Документы обязательны', 'Unknown' => 'Сведений недостаточно'] as $key => $title)
+                    @php($result = constant(\App\Nadoswap\AmlRefund::class.'::'.$key)->present($cards['onemoment']))
+                    <option value="{{ $key }}" data-label="{{ $result['label'] }}" data-score="{{ $result['score'] }}" data-bonus="{{ $result['bonus'] }}">{{ $title }}</option>
+                @endforeach
+            </select>
+            @php($initial = $reviews['onemoment']['policy']->present($cards['onemoment']))
+            <div aria-live="polite">
+                <strong id="label">{{ $initial['label'] }}</strong>
+                <output for="policy" id="score">TrustScore {{ $initial['score'] }} · бонус +{{ $initial['bonus'] }}</output>
+            </div>
+            <small id="context">Исключение для высокого риска приведено в первой строке таблицы.</small>
+        </div>
+    </section>
+
+    <section id="code" style="scroll-margin-top:90px">
+        <div class="section-head"><h2>Код и проверка</h2><a href="#journal">Переписка с ИИ ↓</a></div>
+        <p>На реконструкции старой логики тест упал на четырёх карточках. После исправления все семь тестов прошли. Расхождений в этом направлении осталось 0 из 74. Другие 70 карточек не изменились.</p>
+        <p class="note">Самостоятельный пример на Laravel. Для запуска из корня проекта используйте <code>vendor/bin/phpunit tests/Unit/AmlRefundTest.php</code>.</p>
+        <details>
+            <summary>Как повторить проверку до и после</summary>
+            <p>В первом запуске PHPUnit подставит прежнюю логику чтения двух полей. Во втором он загрузит исправленный класс. Обе команды проверяют один снимок без обращения к сети и базе данных.</p>
+            <pre>vendor/bin/phpunit --bootstrap tests/Fixtures/AmlRefundBefore.inc --filter test_conditional_refund tests/Unit/AmlRefundTest.php
+vendor/bin/phpunit tests/Unit/AmlRefundTest.php</pre>
+        </details>
+        <div class="proof">
+            @foreach($sources as $file)
+                <details id="source-{{ $loop->index }}"><summary>{{ $file }}</summary>
+                    <a download="{{ basename($file) }}" href="data:text/plain;charset=utf-8;base64,{{ base64_encode(file_get_contents(base_path($file))) }}">Скачать {{ basename($file) }}</a>
+                    <pre>{{ file_get_contents(base_path($file)) }}</pre>
+                </details>
+            @endforeach
+            <details id="journal">
+                <summary>Переписка с ИИ и проверка источников</summary>
+                @include('aml-journal')
+            </details>
+        </div>
+    </section>
 @endsection
+
+@push('scripts')
+<script>
+    const buttons = document.querySelectorAll('.switch button');
+    buttons.forEach((button, index) => button.addEventListener('click', () => {
+        document.getElementById('comparison').classList.toggle('corrected', index === 1);
+        buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    }));
+
+    const policy = document.getElementById('policy');
+    function updateExample() {
+        const {label, score, bonus} = policy.selectedOptions[0].dataset;
+        document.getElementById('label').textContent = label;
+        document.getElementById('score').textContent = 'TrustScore ' + score + ' · бонус +' + bonus;
+        document.getElementById('context').textContent = policy.value === 'Conditional'
+            ? 'Исключение для высокого риска приведено в первой строке таблицы.'
+            : 'Условный пример. Реальные правила OneMoment не изменились.';
+    }
+    policy.addEventListener('change', updateExample);
+    updateExample();
+    function reveal() {
+        const section = document.getElementById(location.hash.slice(1));
+        if (section instanceof HTMLDetailsElement) section.open = true;
+    }
+    window.addEventListener('hashchange', reveal);
+    reveal();
+</script>
+@endpush
