@@ -1,0 +1,17 @@
+{
+    "id": 20,
+    "name": "SapsanEx",
+    "slug": "sapsanexcc",
+    "url": "https://nadoswap.com/sapsanexcc",
+    "profile_key": "exchanger-catalog-profile-sapsanexcc-ru",
+    "signals_key": "trust-signals-20",
+    "responses": [
+        {
+            "path": "exchangers/sapsanexcc/response.html",
+            "url": "https://nadoswap.com/sapsanexcc",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T14:59:55+00:00",
+            "sha256": "fb8e2bb9fa021859a91426f60136abf1619f509967aed5ba842e67a765a089ae"
+        }
+    ]
+}

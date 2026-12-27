@@ -1,0 +1,17 @@
+{
+    "id": 8,
+    "name": "Samurai Exchange",
+    "slug": "samurai-exchange",
+    "url": "https://nadoswap.com/samurai-exchange",
+    "profile_key": "exchanger-catalog-profile-samurai-exchange-ru",
+    "signals_key": "trust-signals-8",
+    "responses": [
+        {
+            "path": "exchangers/samurai-exchange/response.html",
+            "url": "https://nadoswap.com/samurai-exchange",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T14:59:57+00:00",
+            "sha256": "b488207f117711b440990d0a3608a9e748b57ade683bf977a7e1b225ff0e572e"
+        }
+    ]
+}

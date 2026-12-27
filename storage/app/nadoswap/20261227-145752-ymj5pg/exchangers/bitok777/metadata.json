@@ -1,0 +1,17 @@
+{
+    "id": 71,
+    "name": "Bitok777",
+    "slug": "bitok777",
+    "url": "https://nadoswap.com/bitok777",
+    "profile_key": "exchanger-catalog-profile-bitok777-ru",
+    "signals_key": "trust-signals-71",
+    "responses": [
+        {
+            "path": "exchangers/bitok777/response.html",
+            "url": "https://nadoswap.com/bitok777",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T14:59:41+00:00",
+            "sha256": "15a73556e98de8e860c64a5d77b343fce07c40d6f6145006f8d1e42c0b83d320"
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "id": 74,
+    "name": "Satoshi",
+    "slug": "satoshi",
+    "url": "https://nadoswap.com/satoshi",
+    "profile_key": "exchanger-catalog-profile-satoshi-ru",
+    "signals_key": "trust-signals-74",
+    "responses": [
+        {
+            "path": "exchangers/satoshi/response.html",
+            "url": "https://nadoswap.com/satoshi",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T14:58:29+00:00",
+            "sha256": "4131c3b940923393f54e52beda9df4c745ac71a0e269f4f5cf9030e28e2436be"
+        }
+    ]
+}

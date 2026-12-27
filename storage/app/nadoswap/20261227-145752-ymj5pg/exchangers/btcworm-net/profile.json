@@ -1,0 +1,160 @@
+{
+    "id": 46,
+    "name": "BTCWorm",
+    "slug": "btcworm-net",
+    "available": false,
+    "url": "/btcworm-net",
+    "logo": null,
+    "domain_name": "btcworm.net",
+    "city": null,
+    "city_extra": 0,
+    "trust_score": 72,
+    "trust_tier": "high",
+    "checked_at": "2026-12-27T01:04:54.000000Z",
+    "has_license": false,
+    "open_disputes": 0,
+    "no_disputes": true,
+    "disputes_state": "fresh",
+    "summary": "Обменник возвращает деньги после AML-проверки. Удерживается до 5%.",
+    "refund": {
+        "score": 1,
+        "label": "Возврат описан частично",
+        "tone": "neutral"
+    },
+    "kyc": {
+        "label": "KYC при крупных суммах",
+        "tone": "neutral"
+    },
+    "aml": {
+        "label": "На усмотрение сервиса",
+        "tone": "neutral"
+    },
+    "refund_info": {
+        "aml_check": {
+            "code": "refund_no_docs",
+            "version": 1,
+            "evidence": [
+                {
+                    "text": "Отказ клиента от дополнительной верификации не является препятствием для возврата, если нет официальных документов об эскалации дела в госорганы.",
+                    "document_type": "aml_policy",
+                    "translated_from": null
+                },
+                {
+                    "text": "Срок обязательного возврата средств, заблокированных в рамках AML- расследования, составляет до 30 календарных дней.",
+                    "document_type": "aml_policy",
+                    "translated_from": null
+                }
+            ],
+            "chip_term": {
+                "max": 30,
+                "min": null,
+                "firm": true,
+                "unit": "days",
+                "evidence": "Срок обязательного возврата средств, заблокированных в рамках AML- расследования, составляет до 30 календарных дней."
+            },
+            "aml_no_docs": "refund",
+            "aml_stop_pct": 73,
+            "aml_no_refund": [],
+            "aml_with_docs": "refund",
+            "review_reasons": [],
+            "aml_no_docs_term": {
+                "max": 30,
+                "min": null,
+                "firm": true,
+                "unit": "days",
+                "evidence": "Срок обязательного возврата средств, заблокированных в рамках AML- расследования, составляет до 30 календарных дней."
+            },
+            "aml_refund_fee_cap": null,
+            "aml_refund_fee_pct": 5,
+            "aml_with_docs_term": {
+                "max": 30,
+                "min": null,
+                "firm": true,
+                "unit": "days",
+                "evidence": "Срок обязательного возврата средств, заблокированных в рамках AML- расследования, составляет до 30 календарных дней."
+            },
+            "refund_fee_max_pct": 5,
+            "aml_no_docs_evidence": "Отказ клиента от дополнительной верификации не является препятствием для возврата, если нет официальных документов об эскалации дела в госорганы.",
+            "aml_stop_high_risk_pct": 0,
+            "aml_with_docs_evidence": "Срок обязательного возврата средств, заблокированных в рамках AML- расследования, составляет до 30 календарных дней.",
+            "aml_no_docs_document_type": "aml_policy",
+            "aml_with_docs_document_type": "aml_policy"
+        },
+        "coverage_score": 1,
+        "summary": "Обменник возвращает деньги после AML-проверки. Удерживается до 5%.",
+        "has_aml": true,
+        "aml_gated": false,
+        "explicit_refusal": false,
+        "fee_max_pct": 5,
+        "scenarios": {
+            "A": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "B": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "C": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "D": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "E": {
+                "status": "firm",
+                "evidence": "Срок обязательного возврата средств, заблокированных в рамках AML- расследования, составляет до 30 календарных дней. Удержание активов на более долгий срок или их конфискация допускаются только на основании предписаний уполномоченных государственных структур. Отказ клиента от дополнительной верификации не является препятствием для возврата, если нет официальных документов об эскалации дела в госорганы.",
+                "document_type": "aml_policy",
+                "evidence_translated_from": null
+            },
+            "F": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            }
+        },
+        "aml_outcome": "manual_review",
+        "aml_outcome_evidence": "Операции, классифицированные как высокорисковые, могут быть приостановлены и переданы ответственному сотруднику по противодействию отмыванию денег для проверки вручную.",
+        "aml_outcome_trigger_evidence": "При выявлении признаков, указывающих на возможное отмывание денег, финансирование терроризма или иную незаконную деятельность, сервис незамедлительно:",
+        "aml_outcome_document_type": "kyc_policy",
+        "aml_recover_path": "described",
+        "aml_recover_path_evidence": "Срок обязательного возврата средств, заблокированных в рамках AML- расследования, составляет до 30 календарных дней. Удержание активов на более долгий срок или их конфискация допускаются только на основании предписаний уполномоченных государственных структур. Отказ клиента от дополнительной верификации не является препятствием для возврата, если нет официальных документов об эскалации дела в госорганы.",
+        "aml_recover_path_document_type": "aml_policy",
+        "translated_from": {
+            "aml_outcome_evidence": "en",
+            "aml_outcome_trigger_evidence": "en"
+        }
+    },
+    "kyc_info": {
+        "no_kyc": false,
+        "mode": "depends_on_amount",
+        "required_always": false,
+        "refund_standard_no_kyc": null,
+        "refund_aml_no_kyc": 1,
+        "freeze_on_refusal": false,
+        "regulator_on_refusal": false,
+        "refusal_evidence": "Срок обязательного возврата средств, заблокированных в рамках AML- расследования, составляет до 30 календарных дней. Удержание активов на более долгий срок или их конфискация допускаются только на основании предписаний уполномоченных государственных структур. Отказ клиента от дополнительной верификации не является препятствием для возврата, если нет официальных документов об эскалации дела в госорганы.",
+        "refusal_evidence_document_type": "aml_policy",
+        "triggers": [
+            "fraud_suspicion",
+            "aml_risk",
+            "amount_threshold",
+            "jurisdiction"
+        ],
+        "documents_requested": [
+            "passport",
+            "selfie",
+            "address",
+            "sof"
+        ],
+        "max_days": null,
+        "summary": "KYC на основе AML-риска, при подозрении на мошенничество, при превышении суммы, по юрисдикции карты — потребуется паспорт / ID, селфи с документом, источник средств (SoF) и подтверждение адреса. При AML-проверке можно отказаться от верификации и всё равно получить возврат.",
+        "translated_from": []
+    }
+}

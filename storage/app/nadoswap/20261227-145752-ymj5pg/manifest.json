@@ -1,0 +1,669 @@
+{
+    "snapshot_id": "20261227-145752-ymj5pg",
+    "mode": "catalog",
+    "requested_slug": null,
+    "started_at": "2026-12-27T14:57:52+00:00",
+    "finished_at": "2026-12-27T15:00:39+00:00",
+    "status": "complete",
+    "complete": true,
+    "catalog_pages_expected": 8,
+    "catalog_pages_fetched": 8,
+    "catalog_total_reported": 74,
+    "catalog_responses": [
+        {
+            "path": "catalog/response-page-1.html",
+            "url": "https://nadoswap.com/exchangers",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T14:57:53+00:00",
+            "sha256": "2114cbc45f138a019a778782d626d78682bf58d4f15eb941a6b35227b73e2208"
+        },
+        {
+            "path": "catalog/response-page-2.html",
+            "url": "https://nadoswap.com/exchangers?page=2",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T14:57:55+00:00",
+            "sha256": "2efdf01507f1a293e8ef06f1bb66f8d53a4fb811c0e86e803d4f353364f9f6ca"
+        },
+        {
+            "path": "catalog/response-page-3.html",
+            "url": "https://nadoswap.com/exchangers?page=3",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T14:57:58+00:00",
+            "sha256": "8806620595f43a9485921f907bee4dc3f553477498757070f99cb77c34f1245f"
+        },
+        {
+            "path": "catalog/response-page-4.html",
+            "url": "https://nadoswap.com/exchangers?page=4",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T14:58:01+00:00",
+            "sha256": "2758010208458e1a378d2daf5f52da7acdac9eac35f0d89868541e5ad7d02a86"
+        },
+        {
+            "path": "catalog/response-page-5.html",
+            "url": "https://nadoswap.com/exchangers?page=5",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T14:58:04+00:00",
+            "sha256": "c741dbd35be4422bb78f195aa29cbae7b5df68e45f22a623e7a5183bb9527add"
+        },
+        {
+            "path": "catalog/response-page-6.html",
+            "url": "https://nadoswap.com/exchangers?page=6",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T14:58:07+00:00",
+            "sha256": "58069a95df54fd2a21f658a4c54b04b759c817ffe17912203c4bdd406377bbd6"
+        },
+        {
+            "path": "catalog/response-page-7.html",
+            "url": "https://nadoswap.com/exchangers?page=7",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T14:58:08+00:00",
+            "sha256": "0cd5e7c89ace59909f6fb5151d0e626e248e1fb273885ecb7342903257daaf58"
+        },
+        {
+            "path": "catalog/response-page-8.html",
+            "url": "https://nadoswap.com/exchangers?page=8",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T14:58:10+00:00",
+            "sha256": "49dd2dddc96f9afd900e505416b4d252ed9e1b8330e6195bced7bb5d928a64c4"
+        }
+    ],
+    "catalog_duplicates": [],
+    "exchangers_total": 74,
+    "succeeded_count": 74,
+    "failed_count": 0,
+    "exchangers": [
+        {
+            "id": 89,
+            "name": "OnlyCrypto",
+            "slug": "onlycrypto",
+            "url": "https://nadoswap.com/onlycrypto",
+            "status": "ok",
+            "path": "exchangers/onlycrypto"
+        },
+        {
+            "id": 69,
+            "name": "Best-Obmen",
+            "slug": "best-obmen",
+            "url": "https://nadoswap.com/best-obmen",
+            "status": "ok",
+            "path": "exchangers/best-obmen"
+        },
+        {
+            "id": 45,
+            "name": "MrMoney",
+            "slug": "mrmoney",
+            "url": "https://nadoswap.com/mrmoney",
+            "status": "ok",
+            "path": "exchangers/mrmoney"
+        },
+        {
+            "id": 77,
+            "name": "UAchanger",
+            "slug": "uachanger",
+            "url": "https://nadoswap.com/uachanger",
+            "status": "ok",
+            "path": "exchangers/uachanger"
+        },
+        {
+            "id": 17,
+            "name": "Xchangic",
+            "slug": "xchangiccom",
+            "url": "https://nadoswap.com/xchangiccom",
+            "status": "ok",
+            "path": "exchangers/xchangiccom"
+        },
+        {
+            "id": 81,
+            "name": "OneMoment",
+            "slug": "onemoment",
+            "url": "https://nadoswap.com/onemoment",
+            "status": "ok",
+            "path": "exchangers/onemoment"
+        },
+        {
+            "id": 50,
+            "name": "CatChange",
+            "slug": "catchange",
+            "url": "https://nadoswap.com/catchange",
+            "status": "ok",
+            "path": "exchangers/catchange"
+        },
+        {
+            "id": 14,
+            "name": "LeoExchanger",
+            "slug": "leoexchangernet",
+            "url": "https://nadoswap.com/leoexchangernet",
+            "status": "ok",
+            "path": "exchangers/leoexchangernet"
+        },
+        {
+            "id": 48,
+            "name": "MoneyPort",
+            "slug": "moneyport",
+            "url": "https://nadoswap.com/moneyport",
+            "status": "ok",
+            "path": "exchangers/moneyport"
+        },
+        {
+            "id": 66,
+            "name": "Obmen Money",
+            "slug": "obmen-money",
+            "url": "https://nadoswap.com/obmen-money",
+            "status": "ok",
+            "path": "exchangers/obmen-money"
+        },
+        {
+            "id": 74,
+            "name": "Satoshi",
+            "slug": "satoshi",
+            "url": "https://nadoswap.com/satoshi",
+            "status": "ok",
+            "path": "exchangers/satoshi"
+        },
+        {
+            "id": 76,
+            "name": "CyberMoney",
+            "slug": "cyber-money",
+            "url": "https://nadoswap.com/cyber-money",
+            "status": "ok",
+            "path": "exchangers/cyber-money"
+        },
+        {
+            "id": 27,
+            "name": "PAYEX24",
+            "slug": "payex24",
+            "url": "https://nadoswap.com/payex24",
+            "status": "ok",
+            "path": "exchangers/payex24"
+        },
+        {
+            "id": 91,
+            "name": "CriptHub",
+            "slug": "cripthub",
+            "url": "https://nadoswap.com/cripthub",
+            "status": "ok",
+            "path": "exchangers/cripthub"
+        },
+        {
+            "id": 28,
+            "name": "BTC Change 24",
+            "slug": "btcchange24com",
+            "url": "https://nadoswap.com/btcchange24com",
+            "status": "ok",
+            "path": "exchangers/btcchange24com"
+        },
+        {
+            "id": 44,
+            "name": "Echange",
+            "slug": "echange",
+            "url": "https://nadoswap.com/echange",
+            "status": "ok",
+            "path": "exchangers/echange"
+        },
+        {
+            "id": 88,
+            "name": "CryptoXchange",
+            "slug": "cryptoxchange",
+            "url": "https://nadoswap.com/cryptoxchange",
+            "status": "ok",
+            "path": "exchangers/cryptoxchange"
+        },
+        {
+            "id": 92,
+            "name": "YaObmen",
+            "slug": "yaobmen",
+            "url": "https://nadoswap.com/yaobmen",
+            "status": "ok",
+            "path": "exchangers/yaobmen"
+        },
+        {
+            "id": 34,
+            "name": "1Mile",
+            "slug": "1mile",
+            "url": "https://nadoswap.com/1mile",
+            "status": "ok",
+            "path": "exchangers/1mile"
+        },
+        {
+            "id": 41,
+            "name": "X-Pay",
+            "slug": "x-pay",
+            "url": "https://nadoswap.com/x-pay",
+            "status": "ok",
+            "path": "exchangers/x-pay"
+        },
+        {
+            "id": 67,
+            "name": "BitcoinBox",
+            "slug": "bitcoinbox",
+            "url": "https://nadoswap.com/bitcoinbox",
+            "status": "ok",
+            "path": "exchangers/bitcoinbox"
+        },
+        {
+            "id": 56,
+            "name": "CoinShop24",
+            "slug": "coinshop24",
+            "url": "https://nadoswap.com/coinshop24",
+            "status": "ok",
+            "path": "exchangers/coinshop24"
+        },
+        {
+            "id": 61,
+            "name": "The Grail",
+            "slug": "the-grail",
+            "url": "https://nadoswap.com/the-grail",
+            "status": "ok",
+            "path": "exchangers/the-grail"
+        },
+        {
+            "id": 72,
+            "name": "BitcoinObmennik",
+            "slug": "bitcoinobmennik",
+            "url": "https://nadoswap.com/bitcoinobmennik",
+            "status": "ok",
+            "path": "exchangers/bitcoinobmennik"
+        },
+        {
+            "id": 29,
+            "name": "Moneta365",
+            "slug": "moneta365com",
+            "url": "https://nadoswap.com/moneta365com",
+            "status": "ok",
+            "path": "exchangers/moneta365com"
+        },
+        {
+            "id": 55,
+            "name": "Coins Black",
+            "slug": "coins-black",
+            "url": "https://nadoswap.com/coins-black",
+            "status": "ok",
+            "path": "exchangers/coins-black"
+        },
+        {
+            "id": 82,
+            "name": "CoinStart",
+            "slug": "coinstart",
+            "url": "https://nadoswap.com/coinstart",
+            "status": "ok",
+            "path": "exchangers/coinstart"
+        },
+        {
+            "id": 9,
+            "name": "Mint Change",
+            "slug": "mint-change",
+            "url": "https://nadoswap.com/mint-change",
+            "status": "ok",
+            "path": "exchangers/mint-change"
+        },
+        {
+            "id": 86,
+            "name": "Garantiya",
+            "slug": "garantiya",
+            "url": "https://nadoswap.com/garantiya",
+            "status": "ok",
+            "path": "exchangers/garantiya"
+        },
+        {
+            "id": 31,
+            "name": "111obmen",
+            "slug": "111obmen",
+            "url": "https://nadoswap.com/111obmen",
+            "status": "ok",
+            "path": "exchangers/111obmen"
+        },
+        {
+            "id": 35,
+            "name": "Tsunami",
+            "slug": "tsunami",
+            "url": "https://nadoswap.com/tsunami",
+            "status": "ok",
+            "path": "exchangers/tsunami"
+        },
+        {
+            "id": 58,
+            "name": "Metka",
+            "slug": "metka",
+            "url": "https://nadoswap.com/metka",
+            "status": "ok",
+            "path": "exchangers/metka"
+        },
+        {
+            "id": 59,
+            "name": "Moonlight Exchanger",
+            "slug": "moonlight-exchanger",
+            "url": "https://nadoswap.com/moonlight-exchanger",
+            "status": "ok",
+            "path": "exchangers/moonlight-exchanger"
+        },
+        {
+            "id": 65,
+            "name": "O-Paxum",
+            "slug": "o-paxum",
+            "url": "https://nadoswap.com/o-paxum",
+            "status": "ok",
+            "path": "exchangers/o-paxum"
+        },
+        {
+            "id": 90,
+            "name": "Lemonchik",
+            "slug": "lemonchik",
+            "url": "https://nadoswap.com/lemonchik",
+            "status": "ok",
+            "path": "exchangers/lemonchik"
+        },
+        {
+            "id": 38,
+            "name": "PureChange",
+            "slug": "purechange",
+            "url": "https://nadoswap.com/purechange",
+            "status": "ok",
+            "path": "exchangers/purechange"
+        },
+        {
+            "id": 80,
+            "name": "RunToRam",
+            "slug": "runtoram",
+            "url": "https://nadoswap.com/runtoram",
+            "status": "ok",
+            "path": "exchangers/runtoram"
+        },
+        {
+            "id": 85,
+            "name": "ТочкаОбмена",
+            "slug": "tochkaobmena",
+            "url": "https://nadoswap.com/tochkaobmena",
+            "status": "ok",
+            "path": "exchangers/tochkaobmena"
+        },
+        {
+            "id": 21,
+            "name": "Barskiy Dvor Obmen",
+            "slug": "barskiydvorobmencom",
+            "url": "https://nadoswap.com/barskiydvorobmencom",
+            "status": "ok",
+            "path": "exchangers/barskiydvorobmencom"
+        },
+        {
+            "id": 64,
+            "name": "Change Project",
+            "slug": "changeproject",
+            "url": "https://nadoswap.com/changeproject",
+            "status": "ok",
+            "path": "exchangers/changeproject"
+        },
+        {
+            "id": 71,
+            "name": "Bitok777",
+            "slug": "bitok777",
+            "url": "https://nadoswap.com/bitok777",
+            "status": "ok",
+            "path": "exchangers/bitok777"
+        },
+        {
+            "id": 26,
+            "name": "WayBit",
+            "slug": "waybit",
+            "url": "https://nadoswap.com/waybit",
+            "status": "ok",
+            "path": "exchangers/waybit"
+        },
+        {
+            "id": 75,
+            "name": "VsemObmen",
+            "slug": "vsemobmen",
+            "url": "https://nadoswap.com/vsemobmen",
+            "status": "ok",
+            "path": "exchangers/vsemobmen"
+        },
+        {
+            "id": 79,
+            "name": "YoChange",
+            "slug": "yochange",
+            "url": "https://nadoswap.com/yochange",
+            "status": "ok",
+            "path": "exchangers/yochange"
+        },
+        {
+            "id": 84,
+            "name": "ExWay",
+            "slug": "exway",
+            "url": "https://nadoswap.com/exway",
+            "status": "ok",
+            "path": "exchangers/exway"
+        },
+        {
+            "id": 87,
+            "name": "MultiKassa",
+            "slug": "multikassa",
+            "url": "https://nadoswap.com/multikassa",
+            "status": "ok",
+            "path": "exchangers/multikassa"
+        },
+        {
+            "id": 37,
+            "name": "FixedFloat",
+            "slug": "ff",
+            "url": "https://nadoswap.com/ff",
+            "status": "ok",
+            "path": "exchangers/ff"
+        },
+        {
+            "id": 20,
+            "name": "SapsanEx",
+            "slug": "sapsanexcc",
+            "url": "https://nadoswap.com/sapsanexcc",
+            "status": "ok",
+            "path": "exchangers/sapsanexcc"
+        },
+        {
+            "id": 8,
+            "name": "Samurai Exchange",
+            "slug": "samurai-exchange",
+            "url": "https://nadoswap.com/samurai-exchange",
+            "status": "ok",
+            "path": "exchangers/samurai-exchange"
+        },
+        {
+            "id": 39,
+            "name": "GetBit",
+            "slug": "getbit",
+            "url": "https://nadoswap.com/getbit",
+            "status": "ok",
+            "path": "exchangers/getbit"
+        },
+        {
+            "id": 43,
+            "name": "UltraChange",
+            "slug": "ultrachange",
+            "url": "https://nadoswap.com/ultrachange",
+            "status": "ok",
+            "path": "exchangers/ultrachange"
+        },
+        {
+            "id": 70,
+            "name": "RoyalCash",
+            "slug": "royalcash",
+            "url": "https://nadoswap.com/royalcash",
+            "status": "ok",
+            "path": "exchangers/royalcash"
+        },
+        {
+            "id": 36,
+            "name": "EE Crypto",
+            "slug": "eecrypto",
+            "url": "https://nadoswap.com/eecrypto",
+            "status": "ok",
+            "path": "exchangers/eecrypto"
+        },
+        {
+            "id": 46,
+            "name": "BTCWorm",
+            "slug": "btcworm-net",
+            "url": "https://nadoswap.com/btcworm-net",
+            "status": "ok",
+            "path": "exchangers/btcworm-net"
+        },
+        {
+            "id": 32,
+            "name": "Poteme",
+            "slug": "poteme",
+            "url": "https://nadoswap.com/poteme",
+            "status": "ok",
+            "path": "exchangers/poteme"
+        },
+        {
+            "id": 49,
+            "name": "Ex-Money",
+            "slug": "ex-money",
+            "url": "https://nadoswap.com/ex-money",
+            "status": "ok",
+            "path": "exchangers/ex-money"
+        },
+        {
+            "id": 62,
+            "name": "Monetkins",
+            "slug": "monetkins",
+            "url": "https://nadoswap.com/monetkins",
+            "status": "ok",
+            "path": "exchangers/monetkins"
+        },
+        {
+            "id": 30,
+            "name": "RU-BAS",
+            "slug": "ru-bas",
+            "url": "https://nadoswap.com/ru-bas",
+            "status": "ok",
+            "path": "exchangers/ru-bas"
+        },
+        {
+            "id": 51,
+            "name": "mChanger",
+            "slug": "mchanger",
+            "url": "https://nadoswap.com/mchanger",
+            "status": "ok",
+            "path": "exchangers/mchanger"
+        },
+        {
+            "id": 54,
+            "name": "Baksmany",
+            "slug": "baksmany",
+            "url": "https://nadoswap.com/baksmany",
+            "status": "ok",
+            "path": "exchangers/baksmany"
+        },
+        {
+            "id": 60,
+            "name": "Prosto v Cash",
+            "slug": "prostovcash",
+            "url": "https://nadoswap.com/prostovcash",
+            "status": "ok",
+            "path": "exchangers/prostovcash"
+        },
+        {
+            "id": 63,
+            "name": "Multixchange",
+            "slug": "multixchange",
+            "url": "https://nadoswap.com/multixchange",
+            "status": "ok",
+            "path": "exchangers/multixchange"
+        },
+        {
+            "id": 16,
+            "name": "UnioChange",
+            "slug": "uniochangecom",
+            "url": "https://nadoswap.com/uniochangecom",
+            "status": "ok",
+            "path": "exchangers/uniochangecom"
+        },
+        {
+            "id": 73,
+            "name": "CrystalMoney",
+            "slug": "crystalmoney",
+            "url": "https://nadoswap.com/crystalmoney",
+            "status": "ok",
+            "path": "exchangers/crystalmoney"
+        },
+        {
+            "id": 78,
+            "name": "BlaBlaMoney",
+            "slug": "blablamoney",
+            "url": "https://nadoswap.com/blablamoney",
+            "status": "ok",
+            "path": "exchangers/blablamoney"
+        },
+        {
+            "id": 57,
+            "name": "EasySwap",
+            "slug": "easyswap",
+            "url": "https://nadoswap.com/easyswap",
+            "status": "ok",
+            "path": "exchangers/easyswap"
+        },
+        {
+            "id": 68,
+            "name": "24PayBanks",
+            "slug": "24paybanks",
+            "url": "https://nadoswap.com/24paybanks",
+            "status": "ok",
+            "path": "exchangers/24paybanks"
+        },
+        {
+            "id": 83,
+            "name": "Nadex",
+            "slug": "nadex",
+            "url": "https://nadoswap.com/nadex",
+            "status": "ok",
+            "path": "exchangers/nadex"
+        },
+        {
+            "id": 12,
+            "name": "XChainger",
+            "slug": "xchaingerapp",
+            "url": "https://nadoswap.com/xchaingerapp",
+            "status": "ok",
+            "path": "exchangers/xchaingerapp"
+        },
+        {
+            "id": 25,
+            "name": "Ganesh Exchange",
+            "slug": "ganeshexchange",
+            "url": "https://nadoswap.com/ganeshexchange",
+            "status": "ok",
+            "path": "exchangers/ganeshexchange"
+        },
+        {
+            "id": 11,
+            "name": "Lemoon",
+            "slug": "lemoonpl",
+            "url": "https://nadoswap.com/lemoonpl",
+            "status": "ok",
+            "path": "exchangers/lemoonpl"
+        },
+        {
+            "id": 10,
+            "name": "Nimlab",
+            "slug": "nimlabeu",
+            "url": "https://nadoswap.com/nimlabeu",
+            "status": "ok",
+            "path": "exchangers/nimlabeu"
+        },
+        {
+            "id": 15,
+            "name": "ATM24",
+            "slug": "atm24pro",
+            "url": "https://nadoswap.com/atm24pro",
+            "status": "ok",
+            "path": "exchangers/atm24pro"
+        },
+        {
+            "id": 22,
+            "name": "AlfaBit",
+            "slug": "alfabitorg",
+            "url": "https://nadoswap.com/alfabitorg",
+            "status": "ok",
+            "path": "exchangers/alfabitorg"
+        }
+    ],
+    "errors": []
+}

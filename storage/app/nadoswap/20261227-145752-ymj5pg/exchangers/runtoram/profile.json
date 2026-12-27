@@ -1,0 +1,140 @@
+{
+    "id": 80,
+    "name": "RunToRam",
+    "slug": "runtoram",
+    "available": true,
+    "url": "/runtoram",
+    "logo": null,
+    "domain_name": "runtoram.com",
+    "city": "Москва",
+    "city_extra": 82,
+    "trust_score": 67,
+    "trust_tier": "moderate",
+    "checked_at": "2026-12-27T01:16:45.000000Z",
+    "has_license": false,
+    "open_disputes": 0,
+    "no_disputes": true,
+    "disputes_state": "fresh",
+    "summary": "Обменник возвращает деньги при техническом сбое обменника. По остальным случаям (после AML-проверки) — на усмотрение сервиса. Удерживается до 10%. Возврат только после прохождения AML.",
+    "refund": {
+        "score": 1,
+        "label": "Возврат описан частично",
+        "tone": "neutral"
+    },
+    "kyc": {
+        "label": "KYC по риску",
+        "tone": "neutral"
+    },
+    "aml": {
+        "label": "На усмотрение сервиса",
+        "tone": "neutral"
+    },
+    "refund_info": {
+        "aml_check": {
+            "code": "service_decides",
+            "version": 1,
+            "evidence": [
+                {
+                    "text": "Возврат, при условии одобрения со стороны Сервиса, будет обработан Сервисом в течение 7 (семи) календарных дней, начиная с даты, когда Пользователь был уведомлен с решением Сервиса относительно его запроса на возврат.",
+                    "document_type": "aml_policy",
+                    "translated_from": null
+                }
+            ],
+            "chip_term": null,
+            "aml_no_docs": "hold",
+            "aml_stop_pct": 1,
+            "aml_no_refund": [],
+            "aml_with_docs": "service_decides",
+            "review_reasons": [],
+            "aml_no_docs_term": null,
+            "aml_refund_fee_cap": null,
+            "aml_refund_fee_pct": 10,
+            "aml_with_docs_term": {
+                "max": 7,
+                "min": null,
+                "firm": true,
+                "unit": "days",
+                "evidence": "Возврат, при условии одобрения со стороны Сервиса, будет обработан Сервисом в течение 7 (семи) календарных дней, начиная с даты, когда Пользователь был уведомлен с решением Сервиса относительно его запроса на возврат."
+            },
+            "refund_fee_max_pct": 10,
+            "aml_no_docs_evidence": "Возврат средств осуществляется после полной проверки службой безопасности Сервиса, которая может включать подробную верификацию отправителя.",
+            "aml_stop_high_risk_pct": 0,
+            "aml_with_docs_evidence": "Возврат, при условии одобрения со стороны Сервиса, будет обработан Сервисом в течение 7 (семи) календарных дней, начиная с даты, когда Пользователь был уведомлен с решением Сервиса относительно его запроса на возврат.",
+            "aml_no_docs_document_type": "aml_policy",
+            "aml_with_docs_document_type": "aml_policy"
+        },
+        "coverage_score": 1,
+        "summary": "Обменник возвращает деньги при техническом сбое обменника. По остальным случаям (после AML-проверки) — на усмотрение сервиса. Удерживается до 10%. Возврат только после прохождения AML.",
+        "has_aml": true,
+        "aml_gated": true,
+        "explicit_refusal": false,
+        "fee_max_pct": 10,
+        "scenarios": {
+            "A": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "B": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "C": {
+                "status": "firm",
+                "evidence": "3.1.6. Вернуть полученные от Пользователя денежные средства Пользователю в случае невозможности выполнения Поручения Пользователя, за вычетом понесенных Сервисом расходов на исполнение Поручения.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "D": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "E": {
+                "status": "discretion",
+                "evidence": "Возврат, при условии одобрения со стороны Сервиса, будет обработан Сервисом в течение 7 (семи) календарных дней, начиная с даты, когда Пользователь был уведомлен с решением Сервиса относительно его запроса на возврат.",
+                "document_type": "aml_policy",
+                "evidence_translated_from": null
+            },
+            "F": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            }
+        },
+        "aml_outcome": "manual_review",
+        "aml_outcome_evidence": "Возврат, при условии одобрения со стороны Сервиса, будет обработан Сервисом в течение 7 (семи) календарных дней, начиная с даты, когда Пользователь был уведомлен с решением Сервиса относительно его запроса на возврат.",
+        "aml_outcome_trigger_evidence": "5. Условия произведения возврата средств остановленных на проверку по итогам AML анализа транзакции.",
+        "aml_outcome_document_type": "aml_policy",
+        "aml_recover_path": "described",
+        "aml_recover_path_evidence": "Возврат средств осуществляется после полной проверки службой безопасности Сервиса, которая может включать подробную верификацию отправителя. Возврат средств осуществляется за вычетом комиссии до 10% от суммы транзакции на покрытие трудозатрат на обработку заявки и организацию возврата средств. Возврат, при условии одобрения со стороны Сервиса, будет обработан Сервисом в течение 7 (семи) календарных дней, начиная с даты, когда Пользователь был уведомлен с решением Сервиса относительно его запроса на возврат. При оформлении возврата средств, после прохождения проверки(верификации), пользователь обязан подтвердить реквизиты для получения возврата средств.",
+        "aml_recover_path_document_type": "aml_policy",
+        "translated_from": []
+    },
+    "kyc_info": {
+        "no_kyc": false,
+        "mode": "optional",
+        "required_always": false,
+        "refund_standard_no_kyc": null,
+        "refund_aml_no_kyc": null,
+        "freeze_on_refusal": false,
+        "regulator_on_refusal": false,
+        "refusal_evidence": null,
+        "refusal_evidence_document_type": null,
+        "triggers": [
+            "aml_risk",
+            "fraud_suspicion",
+            "jurisdiction"
+        ],
+        "documents_requested": [
+            "passport",
+            "sof",
+            "address",
+            "video"
+        ],
+        "max_days": null,
+        "summary": "KYC запрашивается на основе AML-риска, при подозрении на мошенничество, по юрисдикции карты. Потребуются паспорт / ID, источник средств (SoF), подтверждение адреса и видео с документом.",
+        "translated_from": []
+    }
+}

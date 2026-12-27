@@ -1,0 +1,17 @@
+{
+    "id": 86,
+    "name": "Garantiya",
+    "slug": "garantiya",
+    "url": "https://nadoswap.com/garantiya",
+    "profile_key": "exchanger-catalog-profile-garantiya-ru",
+    "signals_key": "trust-signals-86",
+    "responses": [
+        {
+            "path": "exchangers/garantiya/response.html",
+            "url": "https://nadoswap.com/garantiya",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T14:59:17+00:00",
+            "sha256": "6f0c032cc904e921baea9bc49745415c8066054b8c6aca6952e3855b23ce7edf"
+        }
+    ]
+}

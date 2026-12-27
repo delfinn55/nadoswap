@@ -1,0 +1,17 @@
+{
+    "id": 88,
+    "name": "CryptoXchange",
+    "slug": "cryptoxchange",
+    "url": "https://nadoswap.com/cryptoxchange",
+    "profile_key": "exchanger-catalog-profile-cryptoxchange-ru",
+    "signals_key": "trust-signals-88",
+    "responses": [
+        {
+            "path": "exchangers/cryptoxchange/response.html",
+            "url": "https://nadoswap.com/cryptoxchange",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T14:58:45+00:00",
+            "sha256": "9d7b6fcad639e3ae637d5b22574361222ab115b16fc305ae5aeb94352185a6c2"
+        }
+    ]
+}

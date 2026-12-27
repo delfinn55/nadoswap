@@ -1,0 +1,17 @@
+{
+    "id": 45,
+    "name": "MrMoney",
+    "slug": "mrmoney",
+    "url": "https://nadoswap.com/mrmoney",
+    "profile_key": "exchanger-catalog-profile-mrmoney-ru",
+    "signals_key": "trust-signals-45",
+    "responses": [
+        {
+            "path": "exchangers/mrmoney/response.html",
+            "url": "https://nadoswap.com/mrmoney",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T14:58:15+00:00",
+            "sha256": "bc06b5c7107940d75df90602db0b6172d3c340be41f1335b87ff3d448984c376"
+        }
+    ]
+}

@@ -1,0 +1,149 @@
+{
+    "id": 41,
+    "name": "X-Pay",
+    "slug": "x-pay",
+    "available": true,
+    "url": "/x-pay",
+    "logo": null,
+    "domain_name": "x-pay.com",
+    "city": null,
+    "city_extra": 0,
+    "trust_score": 72,
+    "trust_tier": "high",
+    "checked_at": "2026-12-27T01:16:43.000000Z",
+    "has_license": false,
+    "open_disputes": 0,
+    "no_disputes": true,
+    "disputes_state": "fresh",
+    "summary": "Обменник возвращает деньги после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети) — на усмотрение сервиса. Удерживается до 5%.",
+    "refund": {
+        "score": 1,
+        "label": "Возврат описан частично",
+        "tone": "neutral"
+    },
+    "kyc": {
+        "label": "KYC по риску",
+        "tone": "neutral"
+    },
+    "aml": {
+        "label": "На усмотрение сервиса",
+        "tone": "neutral"
+    },
+    "refund_info": {
+        "aml_check": {
+            "code": "refund_no_docs",
+            "version": 1,
+            "evidence": [
+                {
+                    "text": "Если клиент отказывает X‑pay.com в предоставлении документов по запросу, сервис также вправе отказать ему в дальнейшем обслуживании. При этом возврат средств осуществляется в разумные сроки (7–10 рабочих дней после финального запроса документов или уведомления о дедлайне) за вычетом комиссии в размере до 5 % от суммы блокировки, но не более $100 в эквиваленте.",
+                    "document_type": "aml_policy",
+                    "translated_from": null
+                }
+            ],
+            "chip_term": {
+                "max": 10,
+                "min": 7,
+                "firm": true,
+                "unit": "business_days",
+                "evidence": "При этом возврат средств осуществляется в разумные сроки (7–10 рабочих дней после финального запроса документов или уведомления о дедлайне) за вычетом комиссии в размере до 5 % от суммы блокировки, но не более $100 в эквиваленте."
+            },
+            "aml_no_docs": "refund",
+            "aml_stop_pct": 40,
+            "aml_no_refund": [],
+            "aml_with_docs": "refund",
+            "review_reasons": [],
+            "aml_no_docs_term": {
+                "max": 10,
+                "min": 7,
+                "firm": true,
+                "unit": "business_days",
+                "evidence": "При этом возврат средств осуществляется в разумные сроки (7–10 рабочих дней после финального запроса документов или уведомления о дедлайне) за вычетом комиссии в размере до 5 % от суммы блокировки, но не более $100 в эквиваленте."
+            },
+            "aml_refund_fee_cap": {
+                "amount": 100,
+                "currency": "USD"
+            },
+            "aml_refund_fee_pct": 5,
+            "aml_with_docs_term": null,
+            "refund_fee_max_pct": 5,
+            "aml_no_docs_evidence": "Если клиент отказывает X‑pay.com в предоставлении документов по запросу, сервис также вправе отказать ему в дальнейшем обслуживании. При этом возврат средств осуществляется в разумные сроки (7–10 рабочих дней после финального запроса документов или уведомления о дедлайне) за вычетом комиссии в размере до 5 % от суммы блокировки, но не более $100 в эквиваленте.",
+            "aml_stop_high_risk_pct": 0,
+            "aml_with_docs_evidence": "После успешного прохождения полной верификации обмен может быть приостановлен, а средства возвращены на адрес отправителя с удержанием комиссии в размере до 5 % от суммы блокировки, но не более $100 в эквиваленте.",
+            "aml_no_docs_document_type": "aml_policy",
+            "aml_with_docs_document_type": "aml_policy"
+        },
+        "coverage_score": 1,
+        "summary": "Обменник возвращает деньги после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети) — на усмотрение сервиса. Удерживается до 5%.",
+        "has_aml": true,
+        "aml_gated": false,
+        "explicit_refusal": false,
+        "fee_max_pct": 5,
+        "scenarios": {
+            "A": {
+                "status": "discretion",
+                "evidence": "Возможность восстановления или возврата ошибочно отправленных цифровых активов определяется техническими возможностями используемой инфраструктуры и рассматривается Сервисом индивидуально в каждом конкретном случае.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "B": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "C": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "D": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "E": {
+                "status": "firm",
+                "evidence": "При этом возврат средств осуществляется в разумные сроки (7–10 рабочих дней после финального запроса документов или уведомления о дедлайне) за вычетом комиссии в размере до 5 % от суммы блокировки, но не более $100 в эквиваленте.",
+                "document_type": "aml_policy",
+                "evidence_translated_from": null
+            },
+            "F": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            }
+        },
+        "aml_outcome": "manual_review",
+        "aml_outcome_evidence": "После успешного прохождения полной верификации обмен может быть приостановлен, а средства возвращены на адрес отправителя с удержанием комиссии в размере до 5 % от суммы блокировки, но не более $100 в эквиваленте.",
+        "aml_outcome_trigger_evidence": "Транзакции с уровнем риска 40% и выше или связанные со следующими категориями могут быть приостановлены до завершения верификации: Child exploitationDark MarketDark ServiceEnforcement actionExchange fraudulentFraud shopGamblingHigh risk jurisdictionIllegal ServiceIllicit actor organizationMalwareMixerOnline pharmacyRansomSanctionsScamSpecial measuresStolen CoinsTerrorism financing",
+        "aml_outcome_document_type": "aml_policy",
+        "aml_recover_path": "described",
+        "aml_recover_path_evidence": "После успешного прохождения полной верификации обмен может быть приостановлен, а средства возвращены на адрес отправителя с удержанием комиссии в размере до 5 % от суммы блокировки, но не более $100 в эквиваленте. Для добросовестных клиентов, чьи средства после прохождения KYC/SoF не подтверждены как связанные с отмыванием средств, комиссия за обмен или возврат ограничивается исключительно комиссией сети.",
+        "aml_recover_path_document_type": "aml_policy",
+        "translated_from": []
+    },
+    "kyc_info": {
+        "no_kyc": false,
+        "mode": "optional",
+        "required_always": false,
+        "refund_standard_no_kyc": null,
+        "refund_aml_no_kyc": 1,
+        "freeze_on_refusal": false,
+        "regulator_on_refusal": false,
+        "refusal_evidence": "Если клиент отказывает X‑pay.com в предоставлении документов по запросу, сервис также вправе отказать ему в дальнейшем обслуживании. При этом возврат средств осуществляется в разумные сроки (7–10 рабочих дней после финального запроса документов или уведомления о дедлайне) за вычетом комиссии в размере до 5 % от суммы блокировки, но не более $100 в эквиваленте.",
+        "refusal_evidence_document_type": "aml_policy",
+        "triggers": [
+            "aml_risk",
+            "fraud_suspicion",
+            "jurisdiction"
+        ],
+        "documents_requested": [
+            "passport",
+            "selfie",
+            "sof",
+            "video"
+        ],
+        "max_days": 30,
+        "summary": "KYC на основе AML-риска, при подозрении на мошенничество, по юрисдикции карты — потребуется паспорт / ID, селфи с документом, источник средств (SoF) и видео с документом. Срок проверки до 30 дней. При AML-проверке можно отказаться от верификации и всё равно получить возврат.",
+        "translated_from": []
+    }
+}

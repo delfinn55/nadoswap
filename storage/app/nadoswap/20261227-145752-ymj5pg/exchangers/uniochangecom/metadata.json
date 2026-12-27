@@ -1,0 +1,17 @@
+{
+    "id": 16,
+    "name": "UnioChange",
+    "slug": "uniochangecom",
+    "url": "https://nadoswap.com/uniochangecom",
+    "profile_key": "exchanger-catalog-profile-uniochangecom-ru",
+    "signals_key": "trust-signals-16",
+    "responses": [
+        {
+            "path": "exchangers/uniochangecom/response.html",
+            "url": "https://nadoswap.com/uniochangecom",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T15:00:21+00:00",
+            "sha256": "30fa3c08a7594808273d4fe0e41f6a7965cfbecf067a617ffd1576d051f4ce08"
+        }
+    ]
+}

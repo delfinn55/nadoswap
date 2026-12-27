@@ -1,0 +1,17 @@
+{
+    "id": 69,
+    "name": "Best-Obmen",
+    "slug": "best-obmen",
+    "url": "https://nadoswap.com/best-obmen",
+    "profile_key": "exchanger-catalog-profile-best-obmen-ru",
+    "signals_key": "trust-signals-69",
+    "responses": [
+        {
+            "path": "exchangers/best-obmen/response.html",
+            "url": "https://nadoswap.com/best-obmen",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T14:58:13+00:00",
+            "sha256": "b61a9ae258727bc62c40e8fb092bdedff08c6270d587e89702af3432245f9fae"
+        }
+    ]
+}

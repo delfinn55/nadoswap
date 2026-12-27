@@ -1,0 +1,153 @@
+{
+    "id": 71,
+    "name": "Bitok777",
+    "slug": "bitok777",
+    "available": true,
+    "url": "/bitok777",
+    "logo": null,
+    "domain_name": "bitok777.net",
+    "city": "Дубай",
+    "city_extra": 336,
+    "trust_score": 65,
+    "trust_tier": "moderate",
+    "checked_at": "2026-12-27T01:04:55.000000Z",
+    "has_license": false,
+    "open_disputes": 0,
+    "no_disputes": true,
+    "disputes_state": "fresh",
+    "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети. По остальным случаям (при задержке платежа и после AML-проверки) — на усмотрение сервиса. Удерживается до 5%. Возврат только после прохождения AML.",
+    "refund": {
+        "score": 1,
+        "label": "Возврат описан частично",
+        "tone": "neutral"
+    },
+    "kyc": {
+        "label": "Возврат только после KYC",
+        "tone": "danger"
+    },
+    "aml": {
+        "label": "На усмотрение сервиса",
+        "tone": "neutral"
+    },
+    "refund_info": {
+        "aml_check": {
+            "code": "refund_after_docs",
+            "version": 1,
+            "evidence": [
+                {
+                    "text": "Если по результатам проверки обмен не может быть выполнен, сервис осуществляет возврат средств в полном объёме с удержанием только комиссии сети.",
+                    "document_type": "aml_policy",
+                    "translated_from": null
+                },
+                {
+                    "text": "При невозможности продолжения выполнения заявки на обмен по результатам AML-проверки рассмотрение статуса занимает до 24 часов, а обработка возврата средств — до 3 рабочих дней.",
+                    "document_type": "aml_policy",
+                    "translated_from": null
+                }
+            ],
+            "chip_term": {
+                "max": 3,
+                "min": null,
+                "firm": true,
+                "unit": "business_days",
+                "evidence": "При невозможности продолжения выполнения заявки на обмен по результатам AML-проверки рассмотрение статуса занимает до 24 часов, а обработка возврата средств — до 3 рабочих дней."
+            },
+            "aml_no_docs": "hold",
+            "aml_stop_pct": 50,
+            "aml_no_refund": [],
+            "aml_with_docs": "refund",
+            "review_reasons": [
+                "refund_scenario_e_mismatch"
+            ],
+            "aml_no_docs_term": null,
+            "aml_refund_fee_cap": null,
+            "aml_refund_fee_pct": 0,
+            "aml_with_docs_term": {
+                "max": 3,
+                "min": null,
+                "firm": true,
+                "unit": "business_days",
+                "evidence": "При невозможности продолжения выполнения заявки на обмен по результатам AML-проверки рассмотрение статуса занимает до 24 часов, а обработка возврата средств — до 3 рабочих дней."
+            },
+            "refund_fee_max_pct": 5,
+            "aml_no_docs_evidence": "Адреса причастные к отмыванию денег будут заблокированы, а владельцы для разблокировки должны пройти KYC (know your customer)",
+            "aml_stop_high_risk_pct": 10,
+            "aml_with_docs_evidence": "Если по результатам проверки обмен не может быть выполнен, сервис осуществляет возврат средств в полном объёме с удержанием только комиссии сети.",
+            "aml_no_docs_document_type": "terms_of_service",
+            "aml_with_docs_document_type": "aml_policy"
+        },
+        "coverage_score": 1,
+        "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети. По остальным случаям (при задержке платежа и после AML-проверки) — на усмотрение сервиса. Удерживается до 5%. Возврат только после прохождения AML.",
+        "has_aml": true,
+        "aml_gated": true,
+        "explicit_refusal": false,
+        "fee_max_pct": 5,
+        "scenarios": {
+            "A": {
+                "status": "firm",
+                "evidence": "Возврат платежей, отправленных в неподдерживаемой валюте или сети, может занимать до 7 рабочих дней.",
+                "document_type": "aml_policy",
+                "evidence_translated_from": null
+            },
+            "B": {
+                "status": "discretion",
+                "evidence": "Гарантированное выполнение заявки 72 часа ( 3 банковских дня ), в противном случае происходит возврат депозита за согласием сторон",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "C": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "D": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "E": {
+                "status": "discretion",
+                "evidence": "В таком случае может быть применён один из следующих вариантов: Средства возвращаются отправителю в течение 24 часов в полном объёме с удержанием комиссии сети, без применения каких-либо дополнительных комиссий. В отдельных случаях возврат средств может быть осуществлён отправителю в срок до 30 рабочих дней. Передача информации и эскалация дела в компетентные органы при наличии соответствующих правовых оснований.",
+                "document_type": "aml_policy",
+                "evidence_translated_from": null
+            },
+            "F": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            }
+        },
+        "aml_outcome": "manual_review",
+        "aml_outcome_evidence": "Если по результатам проверки обмен не может быть выполнен, сервис осуществляет возврат средств в полном объёме с удержанием только комиссии сети.",
+        "aml_outcome_trigger_evidence": "При превышении порогового уровня выполнение обмена временно блокируется в целях AML-контроля до завершения проверки.",
+        "aml_outcome_document_type": "aml_policy",
+        "aml_recover_path": "described",
+        "aml_recover_path_evidence": "Адреса причастные к отмыванию денег будут заблокированы, а владельцы для разблокировки должны пройти KYC (know your customer)",
+        "aml_recover_path_document_type": "terms_of_service",
+        "translated_from": []
+    },
+    "kyc_info": {
+        "no_kyc": false,
+        "mode": "optional",
+        "required_always": false,
+        "refund_standard_no_kyc": 0,
+        "refund_aml_no_kyc": 0,
+        "freeze_on_refusal": true,
+        "regulator_on_refusal": true,
+        "refusal_evidence": "Адреса причастные к отмыванию денег будут заблокированы, а владельцы для разблокировки должны пройти KYC (know your customer)",
+        "refusal_evidence_document_type": "terms_of_service",
+        "triggers": [
+            "aml_risk",
+            "fraud_suspicion"
+        ],
+        "documents_requested": [
+            "passport",
+            "selfie",
+            "sof",
+            "video"
+        ],
+        "max_days": null,
+        "summary": "KYC на основе AML-риска и при подозрении на мошенничество — потребуется паспорт / ID, селфи с документом, источник средств (SoF) и видео с документом. При отказе — передача регулятору.",
+        "translated_from": []
+    }
+}

@@ -1,0 +1,137 @@
+{
+    "id": 25,
+    "name": "Ganesh Exchange",
+    "slug": "ganeshexchange",
+    "available": false,
+    "url": "/ganeshexchange",
+    "logo": null,
+    "domain_name": "ganesh.exchange",
+    "city": null,
+    "city_extra": 0,
+    "trust_score": 58,
+    "trust_tier": "moderate",
+    "checked_at": "2026-12-27T01:16:42.000000Z",
+    "has_license": false,
+    "open_disputes": 1,
+    "no_disputes": false,
+    "disputes_state": "fresh",
+    "summary": "Обменник может вернуть деньги после AML-проверки, но решает сам в каждом случае. Возврат только после прохождения AML.",
+    "refund": {
+        "score": 0,
+        "label": "Возврат на усмотрение сервиса",
+        "tone": "neutral"
+    },
+    "kyc": {
+        "label": "KYC по риску",
+        "tone": "neutral"
+    },
+    "aml": {
+        "label": "На усмотрение сервиса",
+        "tone": "neutral"
+    },
+    "refund_info": {
+        "aml_check": {
+            "code": "service_decides",
+            "version": 1,
+            "evidence": [
+                {
+                    "text": "Если пользователь отказывается проходить процедуру KYC или не может подтвердить происхождение средств, сервис может осуществить возврат средств.",
+                    "document_type": "aml_policy",
+                    "translated_from": null
+                }
+            ],
+            "chip_term": null,
+            "aml_no_docs": "hold",
+            "aml_stop_pct": 50,
+            "aml_no_refund": [],
+            "aml_with_docs": "service_decides",
+            "review_reasons": [],
+            "aml_no_docs_term": null,
+            "aml_refund_fee_cap": null,
+            "aml_refund_fee_pct": 0,
+            "aml_with_docs_term": {
+                "max": 24,
+                "min": null,
+                "firm": true,
+                "unit": "hours",
+                "evidence": "Срок возврата средств составляет до 24 часов после принятия решения."
+            },
+            "refund_fee_max_pct": null,
+            "aml_no_docs_evidence": "5.2. Возврат осуществляется на исходный криптовалютный адрес после завершения проверки.",
+            "aml_stop_high_risk_pct": 0,
+            "aml_with_docs_evidence": "Если пользователь отказывается проходить процедуру KYC или не может подтвердить происхождение средств, сервис может осуществить возврат средств.",
+            "aml_no_docs_document_type": "terms_of_service",
+            "aml_with_docs_document_type": "aml_policy"
+        },
+        "coverage_score": 0,
+        "summary": "Обменник может вернуть деньги после AML-проверки, но решает сам в каждом случае. Возврат только после прохождения AML.",
+        "has_aml": true,
+        "aml_gated": true,
+        "explicit_refusal": false,
+        "fee_max_pct": 0,
+        "scenarios": {
+            "A": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "B": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "C": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "D": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "E": {
+                "status": "discretion",
+                "evidence": "5.1. В случае невозможности завершения обмена по результатам AML-проверки сервис может осуществить возврат средств отправителю. 5.2. Возврат осуществляется на исходный криптовалютный адрес после завершения проверки.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "F": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            }
+        },
+        "aml_outcome": "manual_review",
+        "aml_outcome_evidence": "Если пользователь отказывается проходить процедуру KYC или не может подтвердить происхождение средств, сервис может осуществить возврат средств.",
+        "aml_outcome_trigger_evidence": null,
+        "aml_outcome_document_type": "aml_policy",
+        "aml_recover_path": "described",
+        "aml_recover_path_evidence": "Возврат осуществляется на исходный криптовалютный адрес после завершения проверки. 5.3. Срок возврата средств обычно составляет до 24 часов после принятия решения.",
+        "aml_recover_path_document_type": "terms_of_service",
+        "translated_from": []
+    },
+    "kyc_info": {
+        "no_kyc": false,
+        "mode": "optional",
+        "required_always": false,
+        "refund_standard_no_kyc": null,
+        "refund_aml_no_kyc": null,
+        "freeze_on_refusal": false,
+        "regulator_on_refusal": false,
+        "refusal_evidence": null,
+        "refusal_evidence_document_type": null,
+        "triggers": [
+            "aml_risk",
+            "fraud_suspicion"
+        ],
+        "documents_requested": [
+            "passport",
+            "selfie",
+            "sof"
+        ],
+        "max_days": 3,
+        "summary": "KYC на основе AML-риска или при подозрении на мошенничество — потребуется паспорт / ID, селфи с документом и источник средств (SoF). Срок проверки до 3 дней.",
+        "translated_from": []
+    }
+}

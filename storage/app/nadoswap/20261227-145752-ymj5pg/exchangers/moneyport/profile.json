@@ -1,0 +1,158 @@
+{
+    "id": 48,
+    "name": "MoneyPort",
+    "slug": "moneyport",
+    "available": true,
+    "url": "/moneyport",
+    "logo": null,
+    "domain_name": "moneyport.world",
+    "city": null,
+    "city_extra": 0,
+    "trust_score": 75,
+    "trust_tier": "high",
+    "checked_at": "2026-12-27T01:16:43.000000Z",
+    "has_license": false,
+    "open_disputes": 0,
+    "no_disputes": true,
+    "disputes_state": "fresh",
+    "summary": "Обменник возвращает деньги при отмене до начала обработки и после AML-проверки. Удерживается до 5%.",
+    "refund": {
+        "score": 2,
+        "label": "Возврат описан частично",
+        "tone": "neutral"
+    },
+    "kyc": {
+        "label": "KYC по риску",
+        "tone": "neutral"
+    },
+    "aml": {
+        "label": "На усмотрение сервиса",
+        "tone": "neutral"
+    },
+    "refund_info": {
+        "aml_check": {
+            "code": "refund_no_docs",
+            "version": 1,
+            "evidence": [
+                {
+                    "text": "При отказе от верификации или неудачной проверке: Если причастность к криминальной деятельности не доказана, но клиент отказывается от KYC или не может подтвердить источник средств, осуществляется возврат за вычетом комиссии 5% от суммы, но не более $100 в эквиваленте.",
+                    "document_type": "aml_policy",
+                    "translated_from": null
+                },
+                {
+                    "text": "Срок возврата: Возврат средств осуществляется в течение 7 (семи) календарных дней после принятия окончательного решения и предоставления корректных реквизитов.",
+                    "document_type": "aml_policy",
+                    "translated_from": null
+                }
+            ],
+            "chip_term": {
+                "max": 7,
+                "min": null,
+                "firm": true,
+                "unit": "days",
+                "evidence": "Срок возврата: Возврат средств осуществляется в течение 7 (семи) календарных дней после принятия окончательного решения и предоставления корректных реквизитов."
+            },
+            "aml_no_docs": "refund",
+            "aml_stop_pct": 35,
+            "aml_no_refund": [],
+            "aml_with_docs": "refund",
+            "review_reasons": [],
+            "aml_no_docs_term": {
+                "max": 7,
+                "min": null,
+                "firm": true,
+                "unit": "days",
+                "evidence": "Срок возврата: Возврат средств осуществляется в течение 7 (семи) календарных дней после принятия окончательного решения и предоставления корректных реквизитов."
+            },
+            "aml_refund_fee_cap": {
+                "amount": 100,
+                "currency": "USD"
+            },
+            "aml_refund_fee_pct": 5,
+            "aml_with_docs_term": {
+                "max": 7,
+                "min": null,
+                "firm": true,
+                "unit": "days",
+                "evidence": "Срок возврата: Возврат средств осуществляется в течение 7 (семи) календарных дней после принятия окончательного решения и предоставления корректных реквизитов."
+            },
+            "refund_fee_max_pct": 5,
+            "aml_no_docs_evidence": "При отказе от верификации или неудачной проверке: Если причастность к криминальной деятельности не доказана, но клиент отказывается от KYC или не может подтвердить источник средств, осуществляется возврат за вычетом комиссии 5% от суммы, но не более $100 в эквиваленте.",
+            "aml_stop_high_risk_pct": 0,
+            "aml_with_docs_evidence": "При успешном прохождении верификации: Если клиент успешно подтвердил личность и источник средств (KYC/SoF), возврат или завершение обмена осуществляется с удержанием только фактической комиссии сети за перевод.",
+            "aml_no_docs_document_type": "aml_policy",
+            "aml_with_docs_document_type": "aml_policy"
+        },
+        "coverage_score": 2,
+        "summary": "Обменник возвращает деньги при отмене до начала обработки и после AML-проверки. Удерживается до 5%.",
+        "has_aml": true,
+        "aml_gated": false,
+        "explicit_refusal": false,
+        "fee_max_pct": 5,
+        "scenarios": {
+            "A": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "B": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "C": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "D": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "E": {
+                "status": "firm",
+                "evidence": "При отказе от верификации или неудачной проверке: Если причастность к криминальной деятельности не доказана, но клиент отказывается от KYC или не может подтвердить источник средств, осуществляется возврат за вычетом комиссии 5% от суммы, но не более $100 в эквиваленте.",
+                "document_type": "aml_policy",
+                "evidence_translated_from": null
+            },
+            "F": {
+                "status": "firm",
+                "evidence": "Пользователь имеет право отказаться от совершения операции по Заявке до оплаты Операции.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            }
+        },
+        "aml_outcome": "manual_review",
+        "aml_outcome_evidence": "Если клиент успешно подтвердил личность и источник средств (KYC/SoF), возврат или завершение обмена осуществляется с удержанием только фактической комиссии сети за перевод.",
+        "aml_outcome_trigger_evidence": "Если транзакция определена как высокорискованная, пользователь обязан пройти процедуру верификации.",
+        "aml_outcome_document_type": "aml_policy",
+        "aml_recover_path": "described",
+        "aml_recover_path_evidence": "Если клиент успешно подтвердил личность и источник средств (KYC/SoF), возврат или завершение обмена осуществляется с удержанием только фактической комиссии сети за перевод.",
+        "aml_recover_path_document_type": "aml_policy",
+        "translated_from": []
+    },
+    "kyc_info": {
+        "no_kyc": false,
+        "mode": "optional",
+        "required_always": false,
+        "refund_standard_no_kyc": null,
+        "refund_aml_no_kyc": 1,
+        "freeze_on_refusal": false,
+        "regulator_on_refusal": false,
+        "refusal_evidence": "При отказе от верификации или неудачной проверке: Если причастность к криминальной деятельности не доказана, но клиент отказывается от KYC или не может подтвердить источник средств, осуществляется возврат за вычетом комиссии 5% от суммы, но не более $100 в эквиваленте.",
+        "refusal_evidence_document_type": "aml_policy",
+        "triggers": [
+            "aml_risk"
+        ],
+        "documents_requested": [
+            "passport",
+            "selfie",
+            "sof",
+            "video"
+        ],
+        "max_days": null,
+        "summary": "KYC на основе AML-риска — потребуется паспорт / ID, селфи с документом, источник средств (SoF) и видео с документом. При AML-проверке можно отказаться от верификации и всё равно получить возврат.",
+        "translated_from": []
+    }
+}

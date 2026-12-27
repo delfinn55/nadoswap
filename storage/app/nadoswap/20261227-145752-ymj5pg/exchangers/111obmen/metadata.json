@@ -1,0 +1,17 @@
+{
+    "id": 31,
+    "name": "111obmen",
+    "slug": "111obmen",
+    "url": "https://nadoswap.com/111obmen",
+    "profile_key": "exchanger-catalog-profile-111obmen-ru",
+    "signals_key": "trust-signals-31",
+    "responses": [
+        {
+            "path": "exchangers/111obmen/response.html",
+            "url": "https://nadoswap.com/111obmen",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T14:59:19+00:00",
+            "sha256": "31a4e9ea9467feb4b66f4fbf39b2aa505e5401b73bffb3ee90728bf1c090373d"
+        }
+    ]
+}

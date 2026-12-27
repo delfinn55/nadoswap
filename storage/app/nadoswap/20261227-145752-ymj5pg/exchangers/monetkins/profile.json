@@ -1,0 +1,143 @@
+{
+    "id": 62,
+    "name": "Monetkins",
+    "slug": "monetkins",
+    "available": false,
+    "url": "/monetkins",
+    "logo": null,
+    "domain_name": "monetkins.com",
+    "city": null,
+    "city_extra": 0,
+    "trust_score": 70,
+    "trust_tier": "high",
+    "checked_at": "2026-12-27T01:04:56.000000Z",
+    "has_license": false,
+    "open_disputes": 0,
+    "no_disputes": true,
+    "disputes_state": "fresh",
+    "summary": "Обменник возвращает деньги при задержке платежа и после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети) — на усмотрение сервиса. Удерживается до 10%. Возврат только после прохождения AML.",
+    "refund": {
+        "score": 2,
+        "label": "Возврат описан частично",
+        "tone": "neutral"
+    },
+    "kyc": {
+        "label": "Заморозка средств при отказе от KYC",
+        "tone": "warning"
+    },
+    "aml": {
+        "label": "На усмотрение сервиса",
+        "tone": "neutral"
+    },
+    "refund_info": {
+        "aml_check": {
+            "code": "no_refund",
+            "version": 1,
+            "evidence": [
+                {
+                    "text": "* Исключение: Возврат невозможен, если активы признаны незаконными или подлежат изъятию органами власти.",
+                    "document_type": "aml_policy",
+                    "translated_from": null
+                }
+            ],
+            "chip_term": null,
+            "aml_no_docs": "hold",
+            "aml_stop_pct": 72,
+            "aml_no_refund": [
+                {
+                    "term": null,
+                    "reason": "check_result",
+                    "evidence": "* Исключение: Возврат невозможен, если активы признаны незаконными или подлежат изъятию органами власти.",
+                    "document_type": "aml_policy"
+                }
+            ],
+            "aml_with_docs": "refund",
+            "review_reasons": [],
+            "aml_no_docs_term": null,
+            "aml_refund_fee_cap": null,
+            "aml_refund_fee_pct": 10,
+            "aml_with_docs_term": null,
+            "refund_fee_max_pct": 10,
+            "aml_no_docs_evidence": "3.3.9. Если нужно, заблокировать транзакции и не возвращать виртуальные деньги Пользователю, пока он не идентифицирует свою личность.",
+            "aml_stop_high_risk_pct": 0,
+            "aml_with_docs_evidence": "Если связи будут установлены, то после прохождения верификации Пользователем, средства будут возвращены на реквизиты отправителя, но за вычетом комиссии в размере 10%.",
+            "aml_no_docs_document_type": "terms_of_service",
+            "aml_with_docs_document_type": "terms_of_service"
+        },
+        "coverage_score": 2,
+        "summary": "Обменник возвращает деньги при задержке платежа и после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети) — на усмотрение сервиса. Удерживается до 10%. Возврат только после прохождения AML.",
+        "has_aml": true,
+        "aml_gated": true,
+        "explicit_refusal": false,
+        "fee_max_pct": 10,
+        "scenarios": {
+            "A": {
+                "status": "discretion",
+                "evidence": "В случае поступления от Пользователя денег, сумма которых будет отличаться от указанной в заявке, то Онлайн-сервис Monetkin может приостановить транзакцию либо выполнить с перерасчетом согласно поступившим по факту средствам. В случае блокировки, только после обращения Пользователя на основании пункта 3.2.5, произвести выплату фактически полученных денег, опираясь на курс, действовавший на начало операции.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "B": {
+                "status": "firm",
+                "evidence": "В случае зачисления денег по заявке по истечении времени (для криптовалюты 30 минут), заказ будет обработан по курсу на момент поступления средств от Пользователя.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "C": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "D": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "E": {
+                "status": "firm",
+                "evidence": "Если связи будут установлены, то после прохождения верификации Пользователем, средства будут возвращены на реквизиты отправителя, но за вычетом комиссии в размере 10%.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "F": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            }
+        },
+        "aml_outcome": "manual_review",
+        "aml_outcome_evidence": "Возврат невозможен, если активы признаны незаконными или подлежат изъятию органами власти.",
+        "aml_outcome_trigger_evidence": "При признаках отмывания или финансирования терроризма, Monetkins действует по алгоритму:",
+        "aml_outcome_document_type": "aml_policy",
+        "aml_recover_path": "described",
+        "aml_recover_path_evidence": "Если связи будут установлены, то после прохождения верификации Пользователем, средства будут возвращены на реквизиты отправителя, но за вычетом комиссии в размере 10%.",
+        "aml_recover_path_document_type": "terms_of_service",
+        "translated_from": []
+    },
+    "kyc_info": {
+        "no_kyc": false,
+        "mode": "optional",
+        "required_always": false,
+        "refund_standard_no_kyc": null,
+        "refund_aml_no_kyc": 0,
+        "freeze_on_refusal": true,
+        "regulator_on_refusal": false,
+        "refusal_evidence": "3.3.9. Если нужно, заблокировать транзакции и не возвращать виртуальные деньги Пользователю, пока он не идентифицирует свою личность.",
+        "refusal_evidence_document_type": "terms_of_service",
+        "triggers": [
+            "aml_risk",
+            "fraud_suspicion",
+            "amount_threshold",
+            "jurisdiction"
+        ],
+        "documents_requested": [
+            "passport",
+            "selfie",
+            "sof",
+            "address"
+        ],
+        "max_days": null,
+        "summary": "KYC запрашивается на основе AML-риска, при подозрении на мошенничество, при превышении суммы и по юрисдикции карты. Потребуется: паспорт / ID, селфи с документом, источник средств (SoF) и подтверждение адреса.",
+        "translated_from": []
+    }
+}
