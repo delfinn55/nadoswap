@@ -1,0 +1,17 @@
+{
+    "id": 79,
+    "name": "YoChange",
+    "slug": "yochange",
+    "url": "https://nadoswap.com/yochange",
+    "profile_key": "exchanger-catalog-profile-yochange-ru",
+    "signals_key": "trust-signals-79",
+    "responses": [
+        {
+            "path": "exchangers/yochange/response.html",
+            "url": "https://nadoswap.com/yochange",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:59:03+00:00",
+            "sha256": "f416cd284c3536865f931f7e292a7770b7c03cc809304d4432232ed7eff28aca"
+        }
+    ]
+}

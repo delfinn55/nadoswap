@@ -1,0 +1,17 @@
+{
+    "id": 12,
+    "name": "XChainger",
+    "slug": "xchaingerapp",
+    "url": "https://nadoswap.com/xchaingerapp",
+    "profile_key": "exchanger-catalog-profile-xchaingerapp-ru",
+    "signals_key": "trust-signals-12",
+    "responses": [
+        {
+            "path": "exchangers/xchaingerapp/response.html",
+            "url": "https://nadoswap.com/xchaingerapp",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:59:46+00:00",
+            "sha256": "3effbe416f00cd8c2e97bed8a44430dd5865e1d50a788535b09a40821e666cc9"
+        }
+    ]
+}

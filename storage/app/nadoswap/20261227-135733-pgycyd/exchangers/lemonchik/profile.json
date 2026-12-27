@@ -1,0 +1,134 @@
+{
+    "id": 90,
+    "name": "Lemonchik",
+    "slug": "lemonchik",
+    "available": true,
+    "url": "/lemonchik",
+    "logo": null,
+    "domain_name": "lemonchik.cash",
+    "city": "Москва",
+    "city_extra": 2,
+    "trust_score": 68,
+    "trust_tier": "moderate",
+    "checked_at": "2026-12-27T01:16:46.000000Z",
+    "has_license": false,
+    "open_disputes": 0,
+    "no_disputes": true,
+    "disputes_state": "fresh",
+    "summary": "Обменник возвращает деньги после AML-проверки. По остальным случаям (при задержке платежа и изменении курса) — на усмотрение сервиса. Удерживается до 2%. Возврат только после прохождения AML.",
+    "refund": {
+        "score": 1,
+        "label": "Возврат описан частично",
+        "tone": "neutral"
+    },
+    "kyc": {
+        "label": "Заморозка средств при отказе от KYC",
+        "tone": "warning"
+    },
+    "aml": {
+        "label": "На усмотрение сервиса",
+        "tone": "neutral"
+    },
+    "refund_info": {
+        "aml_check": {
+            "code": "service_decides",
+            "version": 1,
+            "evidence": [
+                {
+                    "text": "Возврат средств высокорискованной транзакции возможен в случае удержания обменным сервисом 2% от суммы по заявке, а также комиссии за перевод средств клиенту (но не более 100$).",
+                    "document_type": "aml_policy",
+                    "translated_from": null
+                }
+            ],
+            "chip_term": null,
+            "aml_no_docs": "hold",
+            "aml_stop_pct": 70,
+            "aml_no_refund": [],
+            "aml_with_docs": "service_decides",
+            "review_reasons": [
+                "refund_scenario_e_mismatch"
+            ],
+            "aml_no_docs_term": null,
+            "aml_refund_fee_cap": {
+                "amount": 100,
+                "currency": "USD"
+            },
+            "aml_refund_fee_pct": 2,
+            "aml_with_docs_term": null,
+            "refund_fee_max_pct": 2,
+            "aml_no_docs_evidence": "Если криптовалюта идентифицирована как высокорисковая, возврат или же проведение обмена возможно только после прохождения верификации клиентом.",
+            "aml_stop_high_risk_pct": 1,
+            "aml_with_docs_evidence": "Возврат средств высокорискованной транзакции возможен в случае удержания обменным сервисом 2% от суммы по заявке, а также комиссии за перевод средств клиенту (но не более 100$).",
+            "aml_no_docs_document_type": "aml_policy",
+            "aml_with_docs_document_type": "aml_policy"
+        },
+        "coverage_score": 1,
+        "summary": "Обменник возвращает деньги после AML-проверки. По остальным случаям (при задержке платежа и изменении курса) — на усмотрение сервиса. Удерживается до 2%. Возврат только после прохождения AML.",
+        "has_aml": true,
+        "aml_gated": true,
+        "explicit_refusal": false,
+        "fee_max_pct": 2,
+        "scenarios": {
+            "A": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "B": {
+                "status": "discretion",
+                "evidence": "5.9. Если в период подтверждения перевода Платежной системой возникла задержка подтверждения транзакции, Сервисом производится перерасчет Заявки по курсу на момент поступления криптовалюты на счет либо производится возврат с учетом комиссии платежной системы в эквиваленте USDT на момент фиксации курса по Заявке.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "C": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "D": {
+                "status": "discretion",
+                "evidence": "5.8. В случае, когда в процессе обработки Заявки курс изменяется, Сервисом производится перерасчет заявки по курсу на момент поступления криптовалюты на счет либо производится возврат Средств с учетом комиссии Платежной системы в эквиваленте USDT на момент фиксации курса по Заявке.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "E": {
+                "status": "firm",
+                "evidence": "Если Ваша транзакция была заблокирована, значит ее уровень риска был выше приемливого биржей. Для скорейшего возврата средств, согласно Правилам нашего сайта, Вам будет необходимо пройти верификацию личности.",
+                "document_type": "faq",
+                "evidence_translated_from": null
+            },
+            "F": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            }
+        },
+        "aml_outcome": "manual_review",
+        "aml_outcome_evidence": "Возврат средств высокорискованной транзакции возможен в случае удержания обменным сервисом 2% от суммы по заявке, а также комиссии за перевод средств клиенту (но не более 100$).",
+        "aml_outcome_trigger_evidence": "В случае, если подробный анализ выявляет параметры высокого риска более или 70%, либо один или более рисков из нижеперечисленных: Darkmarket 10%, Dark Service 10%, Scam 10%, Stolen 10%, Mixer 10%, Exchange Fraudulent 10%, Illegal Service 7%, Ransom 1%, Gambling 20%, Sanctions 10%, Enforcement Action 10%, High-Risk P2P Exchange 30% , транзакция считается высокорисковой.",
+        "aml_outcome_document_type": "aml_policy",
+        "aml_recover_path": "described",
+        "aml_recover_path_evidence": "Если криптовалюта идентифицирована как высокорисковая, возврат или же проведение обмена возможно только после прохождения верификации клиентом.",
+        "aml_recover_path_document_type": "aml_policy",
+        "translated_from": []
+    },
+    "kyc_info": {
+        "no_kyc": false,
+        "mode": "optional",
+        "required_always": false,
+        "refund_standard_no_kyc": null,
+        "refund_aml_no_kyc": 0,
+        "freeze_on_refusal": true,
+        "regulator_on_refusal": false,
+        "refusal_evidence": "5.18. Сервис имеет право отказать в предоставлении услуг Пользователю в случае непредоставления Пользователем полных и достаточных данных, необходимых для его идентификации, и заблокировать Средства, полученные от Пользователя до момента сообщения им таких данных.",
+        "refusal_evidence_document_type": "terms_of_service",
+        "triggers": [
+            "aml_risk",
+            "card_payment"
+        ],
+        "documents_requested": null,
+        "max_days": null,
+        "summary": "KYC требуется на основе AML-риска и при оплате картой. При отказе от KYC средства замораживаются.",
+        "translated_from": []
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "id": 92,
+    "name": "YaObmen",
+    "slug": "yaobmen",
+    "url": "https://nadoswap.com/yaobmen",
+    "profile_key": "exchanger-catalog-profile-yaobmen-ru",
+    "signals_key": "trust-signals-92",
+    "responses": [
+        {
+            "path": "exchangers/yaobmen/response.html",
+            "url": "https://nadoswap.com/yaobmen",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:58:17+00:00",
+            "sha256": "3a54fe4317a16ff8a01882e0fe704f9e20bb528228aa9c9a8fb09ee5776e96b7"
+        }
+    ]
+}

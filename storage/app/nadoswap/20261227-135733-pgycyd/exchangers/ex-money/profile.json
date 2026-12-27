@@ -1,0 +1,136 @@
+{
+    "id": 49,
+    "name": "Ex-Money",
+    "slug": "ex-money",
+    "available": false,
+    "url": "/ex-money",
+    "logo": null,
+    "domain_name": "ex-money.net",
+    "city": null,
+    "city_extra": 0,
+    "trust_score": 70,
+    "trust_tier": "high",
+    "checked_at": "2026-12-27T01:04:54.000000Z",
+    "has_license": false,
+    "open_disputes": 0,
+    "no_disputes": true,
+    "disputes_state": "fresh",
+    "summary": "Обменник возвращает деньги при задержке платежа и после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети) — на усмотрение сервиса. Удерживается до 10%. Возврат только после прохождения AML.",
+    "refund": {
+        "score": 2,
+        "label": "Возврат описан частично",
+        "tone": "neutral"
+    },
+    "kyc": {
+        "label": "Заморозка средств при отказе от KYC",
+        "tone": "warning"
+    },
+    "aml": {
+        "label": "На усмотрение сервиса",
+        "tone": "neutral"
+    },
+    "refund_info": {
+        "aml_check": {
+            "code": "refund_after_docs",
+            "version": 1,
+            "evidence": [
+                {
+                    "text": "В случае, когда связи будут выявлены, то после прохождения верификации Пользователем, средства будут возвращены на реквизиты отправителя (за вычетом комиссии в размере 10%).",
+                    "document_type": "terms_of_service",
+                    "translated_from": null
+                }
+            ],
+            "chip_term": null,
+            "aml_no_docs": "hold",
+            "aml_stop_pct": 72,
+            "aml_no_refund": [],
+            "aml_with_docs": "refund",
+            "review_reasons": [],
+            "aml_no_docs_term": null,
+            "aml_refund_fee_cap": null,
+            "aml_refund_fee_pct": 10,
+            "aml_with_docs_term": null,
+            "refund_fee_max_pct": 10,
+            "aml_no_docs_evidence": "В случае необходимости, заморозить операцию обмена и средства поступившие по ней в сервисе до момента полной идентификации пользователя, затребовав прохождение таковой.",
+            "aml_stop_high_risk_pct": 0,
+            "aml_with_docs_evidence": "В случае, когда связи будут выявлены, то после прохождения верификации Пользователем, средства будут возвращены на реквизиты отправителя (за вычетом комиссии в размере 10%).",
+            "aml_no_docs_document_type": "terms_of_service",
+            "aml_with_docs_document_type": "terms_of_service"
+        },
+        "coverage_score": 2,
+        "summary": "Обменник возвращает деньги при задержке платежа и после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети) — на усмотрение сервиса. Удерживается до 10%. Возврат только после прохождения AML.",
+        "has_aml": true,
+        "aml_gated": true,
+        "explicit_refusal": false,
+        "fee_max_pct": 10,
+        "scenarios": {
+            "A": {
+                "status": "discretion",
+                "evidence": "Если сумма полученная от Пользователя отличается от заявленной, то Ресурс в праве остановить проведение операции до обращения пользователя для корректировки и последующей выплаты фактической суммы транзакции. В некоторых случаях, заявка может быть перерасчитана сразу по факту полученных средств и курсу на момент создания заявки.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "B": {
+                "status": "firm",
+                "evidence": "При поступлении средств после указанного выше времени, заявка обрабатывается по курсу актуальному на момент получения средств.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "C": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "D": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "E": {
+                "status": "firm",
+                "evidence": "В случае, когда связи будут выявлены, то после прохождения верификации Пользователем, средства будут возвращены на реквизиты отправителя (за вычетом комиссии в размере 10%).",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "F": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            }
+        },
+        "aml_outcome": "manual_review",
+        "aml_outcome_evidence": "Возврат не осуществляется, если активы официально признаны связанными с незаконной деятельностью и подлежат изъятию по требованию уполномоченных органов;",
+        "aml_outcome_trigger_evidence": "При выявлении признаков возможного отмывания денег, финансирования терроризма или иной незаконной деятельности платформа предпринимает следующие шаги:",
+        "aml_outcome_document_type": "aml_policy",
+        "aml_recover_path": "described",
+        "aml_recover_path_evidence": "В случае, когда связи будут выявлены, то после прохождения верификации Пользователем, средства будут возвращены на реквизиты отправителя (за вычетом комиссии в размере 10%).",
+        "aml_recover_path_document_type": "terms_of_service",
+        "translated_from": []
+    },
+    "kyc_info": {
+        "no_kyc": false,
+        "mode": "depends_on_amount",
+        "required_always": false,
+        "refund_standard_no_kyc": null,
+        "refund_aml_no_kyc": null,
+        "freeze_on_refusal": true,
+        "regulator_on_refusal": false,
+        "refusal_evidence": "В случае необходимости, заморозить операцию обмена и средства поступившие по ней в сервисе до момента полной идентификации пользователя, затребовав прохождение таковой.",
+        "refusal_evidence_document_type": "terms_of_service",
+        "triggers": [
+            "aml_risk",
+            "fraud_suspicion",
+            "amount_threshold",
+            "jurisdiction"
+        ],
+        "documents_requested": [
+            "passport",
+            "selfie",
+            "sof",
+            "address"
+        ],
+        "max_days": null,
+        "summary": "KYC запрашивается на основе AML-риска, при подозрении на мошенничество, при превышении суммы, по юрисдикции карты. Потребуется: паспорт / ID, селфи с документом, источник средств (SoF) и подтверждение адреса.",
+        "translated_from": []
+    }
+}

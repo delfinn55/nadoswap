@@ -1,0 +1,17 @@
+{
+    "id": 32,
+    "name": "Poteme",
+    "slug": "poteme",
+    "url": "https://nadoswap.com/poteme",
+    "profile_key": "exchanger-catalog-profile-poteme-ru",
+    "signals_key": "trust-signals-32",
+    "responses": [
+        {
+            "path": "exchangers/poteme/response.html",
+            "url": "https://nadoswap.com/poteme",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:59:22+00:00",
+            "sha256": "71674017b86bd154c96716cef90e757ec4ef2435382d04c8856fbfc76c287f8a"
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "id": 76,
+    "name": "CyberMoney",
+    "slug": "cyber-money",
+    "url": "https://nadoswap.com/cyber-money",
+    "profile_key": "exchanger-catalog-profile-cyber-money-ru",
+    "signals_key": "trust-signals-76",
+    "responses": [
+        {
+            "path": "exchangers/cyber-money/response.html",
+            "url": "https://nadoswap.com/cyber-money",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:58:05+00:00",
+            "sha256": "ee0ddcdc91dd82463506e79a00a358782bd36ca26393b34001476181e73f8cc6"
+        }
+    ]
+}

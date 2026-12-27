@@ -1,0 +1,17 @@
+{
+    "id": 44,
+    "name": "Echange",
+    "slug": "echange",
+    "url": "https://nadoswap.com/echange",
+    "profile_key": "exchanger-catalog-profile-echange-ru",
+    "signals_key": "trust-signals-44",
+    "responses": [
+        {
+            "path": "exchangers/echange/response.html",
+            "url": "https://nadoswap.com/echange",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:58:13+00:00",
+            "sha256": "b044ac3a5191c850fca9fae168b0d83a627073ad343b4a1bc458ee9cb76393b1"
+        }
+    ]
+}

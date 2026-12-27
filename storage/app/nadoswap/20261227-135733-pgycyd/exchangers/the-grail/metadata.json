@@ -1,0 +1,17 @@
+{
+    "id": 61,
+    "name": "The Grail",
+    "slug": "the-grail",
+    "url": "https://nadoswap.com/the-grail",
+    "profile_key": "exchanger-catalog-profile-the-grail-ru",
+    "signals_key": "trust-signals-61",
+    "responses": [
+        {
+            "path": "exchangers/the-grail/response.html",
+            "url": "https://nadoswap.com/the-grail",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:58:25+00:00",
+            "sha256": "2ded03914554552584657a3b9162955a3a090c7a2c53829b574b462f104eba3b"
+        }
+    ]
+}

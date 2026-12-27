@@ -1,0 +1,17 @@
+{
+    "id": 57,
+    "name": "EasySwap",
+    "slug": "easyswap",
+    "url": "https://nadoswap.com/easyswap",
+    "profile_key": "exchanger-catalog-profile-easyswap-ru",
+    "signals_key": "trust-signals-57",
+    "responses": [
+        {
+            "path": "exchangers/easyswap/response.html",
+            "url": "https://nadoswap.com/easyswap",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:59:41+00:00",
+            "sha256": "6b092237ac78c0ff431fa541cc248de8a7b1c60c5b3c48e9d5bfd483a61ffa28"
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "id": 46,
+    "name": "BTCWorm",
+    "slug": "btcworm-net",
+    "url": "https://nadoswap.com/btcworm-net",
+    "profile_key": "exchanger-catalog-profile-btcworm-net-ru",
+    "signals_key": "trust-signals-46",
+    "responses": [
+        {
+            "path": "exchangers/btcworm-net/response.html",
+            "url": "https://nadoswap.com/btcworm-net",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:59:20+00:00",
+            "sha256": "07254fcaebaac875c69718fe81b2c15d45581adb875ba1e6fafc7b4e67d634ed"
+        }
+    ]
+}

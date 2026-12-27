@@ -1,0 +1,17 @@
+{
+    "id": 28,
+    "name": "BTC Change 24",
+    "slug": "btcchange24com",
+    "url": "https://nadoswap.com/btcchange24com",
+    "profile_key": "exchanger-catalog-profile-btcchange24com-ru",
+    "signals_key": "trust-signals-28",
+    "responses": [
+        {
+            "path": "exchangers/btcchange24com/response.html",
+            "url": "https://nadoswap.com/btcchange24com",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:58:12+00:00",
+            "sha256": "a826769cb986602d9bbdd19392d441938a330e0fd085722fbdd80ece85421147"
+        }
+    ]
+}

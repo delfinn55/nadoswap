@@ -1,0 +1,17 @@
+{
+    "id": 36,
+    "name": "EE Crypto",
+    "slug": "eecrypto",
+    "url": "https://nadoswap.com/eecrypto",
+    "profile_key": "exchanger-catalog-profile-eecrypto-ru",
+    "signals_key": "trust-signals-36",
+    "responses": [
+        {
+            "path": "exchangers/eecrypto/response.html",
+            "url": "https://nadoswap.com/eecrypto",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:59:19+00:00",
+            "sha256": "f20c937db52fce5769c7dabe49322b72b0585991e1562ded91c0f214c4466a16"
+        }
+    ]
+}

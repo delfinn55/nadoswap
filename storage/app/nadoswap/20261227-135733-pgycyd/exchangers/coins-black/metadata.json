@@ -1,0 +1,17 @@
+{
+    "id": 55,
+    "name": "Coins Black",
+    "slug": "coins-black",
+    "url": "https://nadoswap.com/coins-black",
+    "profile_key": "exchanger-catalog-profile-coins-black-ru",
+    "signals_key": "trust-signals-55",
+    "responses": [
+        {
+            "path": "exchangers/coins-black/response.html",
+            "url": "https://nadoswap.com/coins-black",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:58:32+00:00",
+            "sha256": "727f300b0a7129f930259fc6ade352f158e167ed3dbffb6bf7dde3669febe759"
+        }
+    ]
+}

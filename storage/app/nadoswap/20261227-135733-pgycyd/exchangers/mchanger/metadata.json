@@ -1,0 +1,17 @@
+{
+    "id": 51,
+    "name": "mChanger",
+    "slug": "mchanger",
+    "url": "https://nadoswap.com/mchanger",
+    "profile_key": "exchanger-catalog-profile-mchanger-ru",
+    "signals_key": "trust-signals-51",
+    "responses": [
+        {
+            "path": "exchangers/mchanger/response.html",
+            "url": "https://nadoswap.com/mchanger",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:59:29+00:00",
+            "sha256": "05d7001b0fe0a74c8a9c4c346088802c7fbde3268237b1a256ebb1c50380cdc8"
+        }
+    ]
+}

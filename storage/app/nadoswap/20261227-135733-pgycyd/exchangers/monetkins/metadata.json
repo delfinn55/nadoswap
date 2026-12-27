@@ -1,0 +1,17 @@
+{
+    "id": 62,
+    "name": "Monetkins",
+    "slug": "monetkins",
+    "url": "https://nadoswap.com/monetkins",
+    "profile_key": "exchanger-catalog-profile-monetkins-ru",
+    "signals_key": "trust-signals-62",
+    "responses": [
+        {
+            "path": "exchangers/monetkins/response.html",
+            "url": "https://nadoswap.com/monetkins",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:59:25+00:00",
+            "sha256": "9bc54ce2bddd36dc3e0169cabbf9aab79f65df2a453bee770c70e8f799db9188"
+        }
+    ]
+}

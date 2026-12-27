@@ -1,0 +1,17 @@
+{
+    "id": 91,
+    "name": "CriptHub",
+    "slug": "cripthub",
+    "url": "https://nadoswap.com/cripthub",
+    "profile_key": "exchanger-catalog-profile-cripthub-ru",
+    "signals_key": "trust-signals-91",
+    "responses": [
+        {
+            "path": "exchangers/cripthub/response.html",
+            "url": "https://nadoswap.com/cripthub",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:58:09+00:00",
+            "sha256": "3b7e5e10c50bf2c0f3eec48a59f359511e8a31e5aa58094d51ef23b54eda6a75"
+        }
+    ]
+}

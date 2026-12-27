@@ -1,0 +1,17 @@
+{
+    "id": 50,
+    "name": "CatChange",
+    "slug": "catchange",
+    "url": "https://nadoswap.com/catchange",
+    "profile_key": "exchanger-catalog-profile-catchange-ru",
+    "signals_key": "trust-signals-50",
+    "responses": [
+        {
+            "path": "exchangers/catchange/response.html",
+            "url": "https://nadoswap.com/catchange",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:57:57+00:00",
+            "sha256": "b14402b605fb0e53610965909f97108ba189cf88ae763303843ff6a7607ab645"
+        }
+    ]
+}

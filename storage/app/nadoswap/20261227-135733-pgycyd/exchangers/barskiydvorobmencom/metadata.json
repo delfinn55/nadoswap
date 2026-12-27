@@ -1,0 +1,17 @@
+{
+    "id": 21,
+    "name": "Barskiy Dvor Obmen",
+    "slug": "barskiydvorobmencom",
+    "url": "https://nadoswap.com/barskiydvorobmencom",
+    "profile_key": "exchanger-catalog-profile-barskiydvorobmencom-ru",
+    "signals_key": "trust-signals-21",
+    "responses": [
+        {
+            "path": "exchangers/barskiydvorobmencom/response.html",
+            "url": "https://nadoswap.com/barskiydvorobmencom",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:58:54+00:00",
+            "sha256": "5bd1b27a9c17565485b56ad03ec727f3f5d51d1aafb74360134bc0cd69efe5cc"
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "id": 65,
+    "name": "O-Paxum",
+    "slug": "o-paxum",
+    "url": "https://nadoswap.com/o-paxum",
+    "profile_key": "exchanger-catalog-profile-o-paxum-ru",
+    "signals_key": "trust-signals-65",
+    "responses": [
+        {
+            "path": "exchangers/o-paxum/response.html",
+            "url": "https://nadoswap.com/o-paxum",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:58:45+00:00",
+            "sha256": "eb55b00ca37ea3c3c91b48e314c0f1e5738652ed0fdb4623fdbd6d107058c8f7"
+        }
+    ]
+}

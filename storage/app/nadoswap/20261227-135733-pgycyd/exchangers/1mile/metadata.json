@@ -1,0 +1,17 @@
+{
+    "id": 34,
+    "name": "1Mile",
+    "slug": "1mile",
+    "url": "https://nadoswap.com/1mile",
+    "profile_key": "exchanger-catalog-profile-1mile-ru",
+    "signals_key": "trust-signals-34",
+    "responses": [
+        {
+            "path": "exchangers/1mile/response.html",
+            "url": "https://nadoswap.com/1mile",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:58:19+00:00",
+            "sha256": "961aa1caf1fa4566423947f85c8217c316e9a393a7db8e791428d59bcb2dd7a2"
+        }
+    ]
+}

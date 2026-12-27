@@ -1,0 +1,17 @@
+{
+    "id": 82,
+    "name": "CoinStart",
+    "slug": "coinstart",
+    "url": "https://nadoswap.com/coinstart",
+    "profile_key": "exchanger-catalog-profile-coinstart-ru",
+    "signals_key": "trust-signals-82",
+    "responses": [
+        {
+            "path": "exchangers/coinstart/response.html",
+            "url": "https://nadoswap.com/coinstart",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:58:33+00:00",
+            "sha256": "bdcfe7caebb5a5fd2a983209ee1003e0c909345e40abff2bb77922c03dedfc01"
+        }
+    ]
+}

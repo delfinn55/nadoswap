@@ -1,0 +1,17 @@
+{
+    "id": 56,
+    "name": "CoinShop24",
+    "slug": "coinshop24",
+    "url": "https://nadoswap.com/coinshop24",
+    "profile_key": "exchanger-catalog-profile-coinshop24-ru",
+    "signals_key": "trust-signals-56",
+    "responses": [
+        {
+            "path": "exchangers/coinshop24/response.html",
+            "url": "https://nadoswap.com/coinshop24",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T13:58:24+00:00",
+            "sha256": "4f022c7623ab74067b512bb9ad2a95aad739c05614e1deb326ba0fef2adf038f"
+        }
+    ]
+}
