@@ -1,0 +1,17 @@
+{
+    "id": 83,
+    "name": "Nadex",
+    "slug": "nadex",
+    "url": "https://nadoswap.com/nadex",
+    "profile_key": "exchanger-catalog-profile-nadex-ru",
+    "signals_key": "trust-signals-83",
+    "responses": [
+        {
+            "path": "exchangers/nadex/response.html",
+            "url": "https://nadoswap.com/nadex",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T19:28:21+00:00",
+            "sha256": "fb38d4b95177d493667b81def78e6971f4c8764094b01ced65f907756b7179f0"
+        }
+    ]
+}

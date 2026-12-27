@@ -1,0 +1,3418 @@
+{
+    "fetched_at": "2026-12-27T19:26:09+00:00",
+    "pages_expected": 8,
+    "pages_fetched": 8,
+    "total_items_in_pages": 74,
+    "unique_exchangers_count": 74,
+    "duplicates": [],
+    "meta": {
+        "current_page": 1,
+        "per_page": 10,
+        "total": 74,
+        "last_page": 8,
+        "city": null,
+        "stats": {
+            "total": 74,
+            "no_kyc": 63,
+            "refund_on_block": 71,
+            "updated_at": "2026-12-27 01:16:46"
+        },
+        "html_meta": null,
+        "faq": [
+            {
+                "key": "monitoring",
+                "question": "Сколько обменников криптовалют в мониторинге и как считается TrustScore?",
+                "answer": "74 обменника криптовалют в мониторинге Nadoswap. TrustScore — оценка надёжности, которую каждый обменник криптовалют получает от 0 до 100 по четырём группам сигналов: возвраты, KYC/AML, отзывы и качество сервиса."
+            },
+            {
+                "key": "kyc",
+                "question": "Какие обменники работают без верификации?",
+                "answer": "У 63 из 74 обязательной верификации нет: <a href=\"/onlycrypto\">OnlyCrypto</a>, <a href=\"/best-obmen\">Best-Obmen</a>, <a href=\"/mrmoney\">MrMoney</a>. Все они собраны в фильтре <a href=\"/exchangers?kyc=no_kyc\">«Без обязательного KYC»</a>."
+            },
+            {
+                "key": "cash",
+                "question": "Где обменять криптовалюту на наличные?",
+                "answer": "Наличные — в 472 городах: <a href=\"/exchangers/moskva\">Москва</a>, <a href=\"/exchangers/dubay\">Дубай</a>, <a href=\"/exchangers/praga\">Прага</a>, <a href=\"/exchangers/antalya\">Анталья</a>, <a href=\"/exchangers/berlin\">Берлин</a>. Данные обновлены 27.12.2026 01:16 UTC."
+            }
+        ],
+        "filter_counts": {
+            "trust_min": {
+                "35": 73,
+                "70": 35
+            },
+            "kyc": {
+                "no_kyc": 63,
+                "conditional": 5,
+                "required": 6
+            },
+            "refund": {
+                "full": 25,
+                "partial": 37,
+                "none": 12
+            },
+            "city": {
+                "0": 46,
+                "2": 3,
+                "3": 1,
+                "4": 9,
+                "5": 4,
+                "6": 8,
+                "7": 1,
+                "8": 5,
+                "9": 12,
+                "10": 7,
+                "12": 1,
+                "13": 2,
+                "14": 9,
+                "15": 9,
+                "16": 10,
+                "17": 10,
+                "18": 1,
+                "19": 5,
+                "21": 12,
+                "22": 8,
+                "23": 6,
+                "25": 9,
+                "26": 2,
+                "27": 9,
+                "28": 7,
+                "29": 5,
+                "30": 7,
+                "31": 9,
+                "32": 5,
+                "33": 9,
+                "34": 10,
+                "35": 8,
+                "36": 4,
+                "38": 7,
+                "39": 2,
+                "40": 3,
+                "41": 7,
+                "42": 5,
+                "43": 5,
+                "44": 8,
+                "45": 4,
+                "46": 1,
+                "48": 6,
+                "51": 5,
+                "52": 4,
+                "54": 6,
+                "55": 1,
+                "56": 7,
+                "57": 13,
+                "58": 9,
+                "59": 12,
+                "60": 3,
+                "61": 4,
+                "62": 3,
+                "63": 3,
+                "64": 7,
+                "65": 5,
+                "67": 4,
+                "68": 11,
+                "69": 3,
+                "70": 2,
+                "72": 4,
+                "73": 3,
+                "74": 7,
+                "75": 3,
+                "76": 4,
+                "77": 4,
+                "78": 3,
+                "79": 6,
+                "81": 3,
+                "82": 3,
+                "83": 7,
+                "85": 8,
+                "86": 6,
+                "87": 3,
+                "88": 3,
+                "89": 3,
+                "90": 1,
+                "91": 5,
+                "92": 5,
+                "93": 7,
+                "94": 2,
+                "95": 9,
+                "96": 9,
+                "97": 8,
+                "99": 3,
+                "100": 6,
+                "101": 5,
+                "102": 10,
+                "103": 7,
+                "104": 5,
+                "105": 3,
+                "106": 1,
+                "107": 2,
+                "109": 7,
+                "110": 7,
+                "111": 9,
+                "112": 1,
+                "114": 8,
+                "115": 15,
+                "116": 2,
+                "117": 1,
+                "118": 9,
+                "119": 4,
+                "120": 6,
+                "121": 2,
+                "122": 8,
+                "123": 4,
+                "124": 3,
+                "125": 9,
+                "127": 2,
+                "128": 8,
+                "129": 5,
+                "130": 3,
+                "131": 1,
+                "132": 3,
+                "133": 4,
+                "134": 5,
+                "135": 11,
+                "136": 8,
+                "137": 5,
+                "138": 3,
+                "139": 4,
+                "140": 1,
+                "141": 4,
+                "142": 8,
+                "143": 13,
+                "144": 2,
+                "145": 7,
+                "146": 9,
+                "147": 3,
+                "148": 1,
+                "149": 9,
+                "150": 6,
+                "151": 2,
+                "152": 4,
+                "153": 9,
+                "154": 11,
+                "155": 3,
+                "157": 3,
+                "158": 3,
+                "159": 6,
+                "160": 1,
+                "162": 7,
+                "164": 8,
+                "165": 10,
+                "166": 6,
+                "167": 12,
+                "168": 1,
+                "170": 4,
+                "171": 3,
+                "172": 2,
+                "173": 1,
+                "174": 7,
+                "175": 1,
+                "176": 7,
+                "177": 11,
+                "178": 2,
+                "180": 6,
+                "181": 3,
+                "182": 6,
+                "183": 1,
+                "184": 2,
+                "186": 2,
+                "187": 2,
+                "188": 3,
+                "189": 10,
+                "190": 7,
+                "192": 5,
+                "193": 4,
+                "195": 4,
+                "196": 8,
+                "197": 9,
+                "198": 3,
+                "199": 3,
+                "200": 3,
+                "201": 3,
+                "202": 7,
+                "203": 3,
+                "205": 2,
+                "213": 12,
+                "214": 9,
+                "215": 8,
+                "216": 4,
+                "217": 4,
+                "218": 4,
+                "219": 4,
+                "221": 5,
+                "222": 4,
+                "223": 3,
+                "224": 4,
+                "226": 4,
+                "228": 8,
+                "229": 4,
+                "230": 6,
+                "231": 8,
+                "232": 5,
+                "233": 2,
+                "234": 4,
+                "235": 4,
+                "236": 4,
+                "237": 4,
+                "238": 7,
+                "239": 6,
+                "240": 6,
+                "241": 3,
+                "242": 2,
+                "244": 4,
+                "245": 6,
+                "246": 7,
+                "247": 1,
+                "248": 2,
+                "249": 5,
+                "250": 4,
+                "251": 5,
+                "252": 4,
+                "253": 3,
+                "254": 3,
+                "255": 5,
+                "256": 2,
+                "257": 6,
+                "258": 6,
+                "259": 5,
+                "260": 2,
+                "261": 3,
+                "262": 4,
+                "263": 5,
+                "264": 9,
+                "265": 5,
+                "266": 4,
+                "267": 8,
+                "268": 8,
+                "269": 6,
+                "270": 5,
+                "271": 6,
+                "272": 8,
+                "273": 6,
+                "274": 7,
+                "275": 3,
+                "276": 3,
+                "277": 3,
+                "278": 6,
+                "279": 6,
+                "280": 4,
+                "281": 8,
+                "282": 3,
+                "283": 5,
+                "284": 4,
+                "285": 3,
+                "286": 6,
+                "287": 4,
+                "288": 6,
+                "289": 6,
+                "290": 6,
+                "291": 6,
+                "292": 3,
+                "293": 6,
+                "294": 5,
+                "295": 5,
+                "296": 6,
+                "297": 6,
+                "298": 7,
+                "299": 6,
+                "300": 6,
+                "301": 3,
+                "302": 3,
+                "303": 7,
+                "304": 2,
+                "305": 2,
+                "306": 2,
+                "307": 3,
+                "308": 3,
+                "309": 4,
+                "310": 4,
+                "312": 1,
+                "313": 7,
+                "314": 4,
+                "315": 6,
+                "316": 3,
+                "317": 2,
+                "320": 3,
+                "321": 3,
+                "322": 3,
+                "328": 3,
+                "329": 3,
+                "330": 6,
+                "331": 3,
+                "333": 5,
+                "334": 2,
+                "335": 2,
+                "336": 4,
+                "338": 3,
+                "339": 3,
+                "340": 3,
+                "341": 3,
+                "342": 4,
+                "343": 4,
+                "344": 3,
+                "345": 3,
+                "346": 1,
+                "347": 1,
+                "348": 7,
+                "349": 5,
+                "350": 9,
+                "351": 6,
+                "352": 6,
+                "353": 6,
+                "354": 3,
+                "355": 6,
+                "356": 4,
+                "357": 1,
+                "359": 1,
+                "360": 4,
+                "361": 5,
+                "362": 6,
+                "363": 2,
+                "364": 6,
+                "365": 6,
+                "366": 6,
+                "367": 4,
+                "368": 9,
+                "369": 8,
+                "370": 4,
+                "371": 3,
+                "372": 8,
+                "373": 6,
+                "374": 7,
+                "375": 4,
+                "376": 2,
+                "378": 4,
+                "379": 5,
+                "380": 5,
+                "381": 8,
+                "382": 6,
+                "383": 6,
+                "384": 5,
+                "385": 4,
+                "386": 3,
+                "387": 2,
+                "388": 2,
+                "389": 2,
+                "390": 2,
+                "391": 3,
+                "392": 1,
+                "393": 3,
+                "395": 3,
+                "396": 3,
+                "397": 4,
+                "398": 2,
+                "399": 4,
+                "400": 3,
+                "401": 2,
+                "402": 2,
+                "403": 2,
+                "404": 2,
+                "405": 2,
+                "406": 3,
+                "407": 3,
+                "408": 7,
+                "412": 3,
+                "414": 2,
+                "416": 3,
+                "417": 3,
+                "418": 2,
+                "421": 3,
+                "422": 2,
+                "423": 1,
+                "424": 1,
+                "426": 3,
+                "440": 3,
+                "441": 2,
+                "446": 3,
+                "448": 4,
+                "451": 3,
+                "452": 3,
+                "453": 2,
+                "454": 3,
+                "455": 3,
+                "456": 2,
+                "462": 3,
+                "463": 2,
+                "464": 2,
+                "465": 2,
+                "466": 2,
+                "467": 2,
+                "468": 2,
+                "469": 2,
+                "470": 2,
+                "471": 2,
+                "472": 2,
+                "473": 2,
+                "474": 2,
+                "475": 2,
+                "476": 2,
+                "477": 2,
+                "478": 2,
+                "479": 2,
+                "480": 2,
+                "481": 2,
+                "482": 2,
+                "483": 2,
+                "485": 2,
+                "486": 3,
+                "487": 4,
+                "488": 4,
+                "489": 4,
+                "490": 4,
+                "491": 4,
+                "492": 4,
+                "493": 4,
+                "496": 4,
+                "497": 4,
+                "498": 4,
+                "499": 2,
+                "500": 2,
+                "501": 3,
+                "502": 3,
+                "503": 3,
+                "504": 3,
+                "505": 3,
+                "506": 3,
+                "507": 4,
+                "508": 3,
+                "509": 2,
+                "510": 2,
+                "512": 3,
+                "513": 2,
+                "515": 3,
+                "516": 3,
+                "517": 3,
+                "520": 2,
+                "522": 2,
+                "523": 2,
+                "524": 2,
+                "525": 2,
+                "526": 2,
+                "527": 2,
+                "529": 1,
+                "532": 1,
+                "533": 1,
+                "543": 2,
+                "545": 1,
+                "546": 1,
+                "547": 2,
+                "548": 1,
+                "549": 1,
+                "550": 1,
+                "551": 1,
+                "552": 1,
+                "553": 1,
+                "554": 1,
+                "555": 1,
+                "556": 1,
+                "557": 1,
+                "558": 1,
+                "559": 1,
+                "560": 1,
+                "561": 1,
+                "562": 1,
+                "563": 1,
+                "564": 1,
+                "565": 1,
+                "566": 1,
+                "567": 1,
+                "568": 1,
+                "569": 1,
+                "570": 1,
+                "571": 1,
+                "572": 1,
+                "573": 1,
+                "574": 5,
+                "575": 2,
+                "576": 1
+            }
+        }
+    },
+    "exchangers": [
+        {
+            "id": 89,
+            "slug": "onlycrypto",
+            "name": "OnlyCrypto",
+            "url": "https://nadoswap.com/onlycrypto",
+            "page": 1,
+            "item": {
+                "id": 89,
+                "name": "OnlyCrypto",
+                "slug": "onlycrypto",
+                "available": true,
+                "url": "/onlycrypto",
+                "logo": null,
+                "domain_name": "onlycrypto.cc",
+                "city": "Москва",
+                "city_extra": 1,
+                "trust_score": 81,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:46.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, задержке платежа, техническом сбое обменника, отмене до начала обработки и после AML-проверки. Удерживается до 5%.",
+                "refund": {
+                    "score": 5,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "KYC по риску",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 69,
+            "slug": "best-obmen",
+            "name": "Best-Obmen",
+            "url": "https://nadoswap.com/best-obmen",
+            "page": 1,
+            "item": {
+                "id": 69,
+                "name": "Best-Obmen",
+                "slug": "best-obmen",
+                "available": true,
+                "url": "/best-obmen",
+                "logo": null,
+                "domain_name": "best-obmen.io",
+                "city": "Дубай",
+                "city_extra": 111,
+                "trust_score": 79,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:04:56.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, техническом сбое обменника, отмене до начала обработки и после AML-проверки. Удерживается до 5%.",
+                "refund": {
+                    "score": 4,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 45,
+            "slug": "mrmoney",
+            "name": "MrMoney",
+            "url": "https://nadoswap.com/mrmoney",
+            "page": 1,
+            "item": {
+                "id": 45,
+                "name": "MrMoney",
+                "slug": "mrmoney",
+                "available": true,
+                "url": "/mrmoney",
+                "logo": null,
+                "domain_name": "mrmoney.cc",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 78,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:43.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, задержке платежа, техническом сбое обменника и после AML-проверки. По остальным случаям (при изменении курса) — на усмотрение сервиса. Удерживается до 5%.",
+                "refund": {
+                    "score": 4,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "KYC по риску",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 77,
+            "slug": "uachanger",
+            "name": "UAchanger",
+            "url": "https://nadoswap.com/uachanger",
+            "page": 1,
+            "item": {
+                "id": 77,
+                "name": "UAchanger",
+                "slug": "uachanger",
+                "available": true,
+                "url": "/uachanger",
+                "logo": "https://nadoswap.com/storage/logos/exchanger-77-uachanger.png",
+                "domain_name": "uachanger.com",
+                "city": "Стамбул",
+                "city_extra": 75,
+                "trust_score": 78,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:45.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при техническом сбое обменника, отмене до начала обработки и после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети и задержке платежа) — на усмотрение сервиса. Удерживается до 5%.",
+                "refund": {
+                    "score": 3,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "KYC по риску",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 17,
+            "slug": "xchangiccom",
+            "name": "Xchangic",
+            "url": "https://nadoswap.com/xchangiccom",
+            "page": 1,
+            "item": {
+                "id": 17,
+                "name": "Xchangic",
+                "slug": "xchangiccom",
+                "available": true,
+                "url": "/xchangiccom",
+                "logo": null,
+                "domain_name": "xchangic.com",
+                "city": "Дубай",
+                "city_extra": 3,
+                "trust_score": 77,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:42.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, задержке платежа, техническом сбое обменника, отмене до начала обработки и после AML-проверки. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 5,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 81,
+            "slug": "onemoment",
+            "name": "OneMoment",
+            "url": "https://nadoswap.com/onemoment",
+            "page": 1,
+            "item": {
+                "id": 81,
+                "name": "OneMoment",
+                "slug": "onemoment",
+                "available": true,
+                "url": "/onemoment",
+                "logo": null,
+                "domain_name": "onemoment.cc",
+                "city": "Москва",
+                "city_extra": 9,
+                "trust_score": 77,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:45.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, задержке платежа, техническом сбое обменника, отмене до начала обработки и после AML-проверки. Удерживается до 5%.",
+                "refund": {
+                    "score": 5,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "KYC по риску",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 50,
+            "slug": "catchange",
+            "name": "CatChange",
+            "url": "https://nadoswap.com/catchange",
+            "page": 1,
+            "item": {
+                "id": 50,
+                "name": "CatChange",
+                "slug": "catchange",
+                "available": true,
+                "url": "/catchange",
+                "logo": null,
+                "domain_name": "catchange.org",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 76,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:43.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при задержке платежа, техническом сбое обменника, отмене до начала обработки и после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети) — на усмотрение сервиса. Удерживается до 90%.",
+                "refund": {
+                    "score": 4,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 14,
+            "slug": "leoexchangernet",
+            "name": "LeoExchanger",
+            "url": "https://nadoswap.com/leoexchangernet",
+            "page": 1,
+            "item": {
+                "id": 14,
+                "name": "LeoExchanger",
+                "slug": "leoexchangernet",
+                "available": true,
+                "url": "/leoexchangernet",
+                "logo": null,
+                "domain_name": "leoexchanger.net",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 75,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:04:51.000000Z",
+                "has_license": false,
+                "open_disputes": 1,
+                "no_disputes": false,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, задержке платежа, техническом сбое обменника, отмене до начала обработки и после AML-проверки. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 5,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 48,
+            "slug": "moneyport",
+            "name": "MoneyPort",
+            "url": "https://nadoswap.com/moneyport",
+            "page": 1,
+            "item": {
+                "id": 48,
+                "name": "MoneyPort",
+                "slug": "moneyport",
+                "available": true,
+                "url": "/moneyport",
+                "logo": null,
+                "domain_name": "moneyport.world",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 75,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:43.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при отмене до начала обработки и после AML-проверки. Удерживается до 5%.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "KYC по риску",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 66,
+            "slug": "obmen-money",
+            "name": "Obmen Money",
+            "url": "https://nadoswap.com/obmen-money",
+            "page": 1,
+            "item": {
+                "id": 66,
+                "name": "Obmen Money",
+                "slug": "obmen-money",
+                "available": true,
+                "url": "/obmen-money",
+                "logo": null,
+                "domain_name": "obmen.money",
+                "city": "Дубай",
+                "city_extra": 56,
+                "trust_score": 75,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:04:54.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при отмене до начала обработки и после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети и техническом сбое обменника) — на усмотрение сервиса. Удерживается до 5%.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "KYC по риску",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 74,
+            "slug": "satoshi",
+            "name": "Satoshi",
+            "url": "https://nadoswap.com/satoshi",
+            "page": 2,
+            "item": {
+                "id": 74,
+                "name": "Satoshi",
+                "slug": "satoshi",
+                "available": true,
+                "url": "/satoshi",
+                "logo": null,
+                "domain_name": "satoshi.cx",
+                "city": "Дубай",
+                "city_extra": 346,
+                "trust_score": 75,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:45.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при отмене до начала обработки и после AML-проверки. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "KYC по риску",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 76,
+            "slug": "cyber-money",
+            "name": "CyberMoney",
+            "url": "https://nadoswap.com/cyber-money",
+            "page": 2,
+            "item": {
+                "id": 76,
+                "name": "CyberMoney",
+                "slug": "cyber-money",
+                "available": true,
+                "url": "/cyber-money",
+                "logo": null,
+                "domain_name": "cyber-money.org",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 75,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:45.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при отмене до начала обработки и после AML-проверки.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 27,
+            "slug": "payex24",
+            "name": "PAYEX24",
+            "url": "https://nadoswap.com/payex24",
+            "page": 2,
+            "item": {
+                "id": 27,
+                "name": "PAYEX24",
+                "slug": "payex24",
+                "available": true,
+                "url": "/payex24",
+                "logo": null,
+                "domain_name": "payex24.com",
+                "city": "Дубай",
+                "city_extra": 158,
+                "trust_score": 74,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:42.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, задержке платежа, техническом сбое обменника и после AML-проверки. По остальным случаям (при отмене до начала обработки) — на усмотрение сервиса. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 4,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 91,
+            "slug": "cripthub",
+            "name": "CriptHub",
+            "url": "https://nadoswap.com/cripthub",
+            "page": 2,
+            "item": {
+                "id": 91,
+                "name": "CriptHub",
+                "slug": "cripthub",
+                "available": true,
+                "url": "/cripthub",
+                "logo": null,
+                "domain_name": "cripthub.ru",
+                "city": "Москва",
+                "city_extra": 2,
+                "trust_score": 74,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:46.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, задержке платежа, техническом сбое обменника и после AML-проверки. Удерживается до 5%.",
+                "refund": {
+                    "score": 4,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "KYC по риску",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 28,
+            "slug": "btcchange24com",
+            "name": "BTC Change 24",
+            "url": "https://nadoswap.com/btcchange24com",
+            "page": 2,
+            "item": {
+                "id": 28,
+                "name": "BTC Change 24",
+                "slug": "btcchange24com",
+                "available": true,
+                "url": "/btcchange24com",
+                "logo": null,
+                "domain_name": "btcchange24.com",
+                "city": "Москва",
+                "city_extra": 115,
+                "trust_score": 73,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:42.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, задержке платежа, техническом сбое обменника и отмене до начала обработки. По остальным случаям (после AML-проверки) — на усмотрение сервиса. Удерживается до 1%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 4,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 44,
+            "slug": "echange",
+            "name": "Echange",
+            "url": "https://nadoswap.com/echange",
+            "page": 2,
+            "item": {
+                "id": 44,
+                "name": "Echange",
+                "slug": "echange",
+                "available": true,
+                "url": "/echange",
+                "logo": null,
+                "domain_name": "echange.su",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 73,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:04:53.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, задержке платежа, техническом сбое обменника и отмене до начала обработки. По остальным случаям (после AML-проверки) — на усмотрение сервиса. Удерживается до 5%.",
+                "refund": {
+                    "score": 4,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "KYC по риску",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 88,
+            "slug": "cryptoxchange",
+            "name": "CryptoXchange",
+            "url": "https://nadoswap.com/cryptoxchange",
+            "page": 2,
+            "item": {
+                "id": 88,
+                "name": "CryptoXchange",
+                "slug": "cryptoxchange",
+                "available": true,
+                "url": "/cryptoxchange",
+                "logo": null,
+                "domain_name": "cryptoxchange.cc",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 73,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:04:56.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при задержке платежа и отмене до начала обработки. По остальным случаям (при неверной сумме/валюте/сети, техническом сбое обменника и после AML-проверки) — на усмотрение сервиса. Удерживается до 5%.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "KYC по риску",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 92,
+            "slug": "yaobmen",
+            "name": "YaObmen",
+            "url": "https://nadoswap.com/yaobmen",
+            "page": 2,
+            "item": {
+                "id": 92,
+                "name": "YaObmen",
+                "slug": "yaobmen",
+                "available": true,
+                "url": "/yaobmen",
+                "logo": null,
+                "domain_name": "yaobmen.cash",
+                "city": "Москва",
+                "city_extra": 98,
+                "trust_score": 73,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:04:57.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, задержке платежа, техническом сбое обменника и отмене до начала обработки. По остальным случаям (после AML-проверки) — на усмотрение сервиса. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 4,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 34,
+            "slug": "1mile",
+            "name": "1Mile",
+            "url": "https://nadoswap.com/1mile",
+            "page": 2,
+            "item": {
+                "id": 34,
+                "name": "1Mile",
+                "slug": "1mile",
+                "available": true,
+                "url": "/1mile",
+                "logo": null,
+                "domain_name": "1mile.co",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 72,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:43.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при задержке платежа, техническом сбое обменника и отмене до начала обработки. По остальным случаям (при неверной сумме/валюте/сети и после AML-проверки) — на усмотрение сервиса. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 3,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 41,
+            "slug": "x-pay",
+            "name": "X-Pay",
+            "url": "https://nadoswap.com/x-pay",
+            "page": 2,
+            "item": {
+                "id": 41,
+                "name": "X-Pay",
+                "slug": "x-pay",
+                "available": true,
+                "url": "/x-pay",
+                "logo": null,
+                "domain_name": "x-pay.com",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 72,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:43.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети) — на усмотрение сервиса. Удерживается до 5%.",
+                "refund": {
+                    "score": 1,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "KYC по риску",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 67,
+            "slug": "bitcoinbox",
+            "name": "BitcoinBox",
+            "url": "https://nadoswap.com/bitcoinbox",
+            "page": 3,
+            "item": {
+                "id": 67,
+                "name": "BitcoinBox",
+                "slug": "bitcoinbox",
+                "available": true,
+                "url": "/bitcoinbox",
+                "logo": null,
+                "domain_name": "bitcoinbox.io",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 72,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:44.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, техническом сбое обменника и после AML-проверки. По остальным случаям (при задержке платежа) — на усмотрение сервиса. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 3,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 56,
+            "slug": "coinshop24",
+            "name": "CoinShop24",
+            "url": "https://nadoswap.com/coinshop24",
+            "page": 3,
+            "item": {
+                "id": 56,
+                "name": "CoinShop24",
+                "slug": "coinshop24",
+                "available": true,
+                "url": "/coinshop24",
+                "logo": null,
+                "domain_name": "coinshop24.org",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 71,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:44.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при отмене до начала обработки и после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети, задержке платежа, техническом сбое обменника и изменении курса) — на усмотрение сервиса. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 61,
+            "slug": "the-grail",
+            "name": "The Grail",
+            "url": "https://nadoswap.com/the-grail",
+            "page": 3,
+            "item": {
+                "id": 61,
+                "name": "The Grail",
+                "slug": "the-grail",
+                "available": true,
+                "url": "/the-grail",
+                "logo": null,
+                "domain_name": "thegrail.exchange",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 71,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:44.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при техническом сбое обменника и после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети и изменении курса) — на усмотрение сервиса. Удерживается до 10%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 72,
+            "slug": "bitcoinobmennik",
+            "name": "BitcoinObmennik",
+            "url": "https://nadoswap.com/bitcoinobmennik",
+            "page": 3,
+            "item": {
+                "id": 72,
+                "name": "BitcoinObmennik",
+                "slug": "bitcoinobmennik",
+                "available": true,
+                "url": "/bitcoinobmennik",
+                "logo": "https://nadoswap.com/storage/logos/exchanger-72-bitcoinobmennik.png",
+                "domain_name": "bitcoinobmennik.com",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 71,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:45.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при отмене до начала обработки и после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети, задержке платежа и техническом сбое обменника) — на усмотрение сервиса. Удерживается до 1%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 29,
+            "slug": "moneta365com",
+            "name": "Moneta365",
+            "url": "https://nadoswap.com/moneta365com",
+            "page": 3,
+            "item": {
+                "id": 29,
+                "name": "Moneta365",
+                "slug": "moneta365com",
+                "available": true,
+                "url": "/moneta365com",
+                "logo": null,
+                "domain_name": "moneta365.com",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 70,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:42.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при техническом сбое обменника и отмене до начала обработки. По остальным случаям (при неверной сумме/валюте/сети и после AML-проверки) — на усмотрение сервиса. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 55,
+            "slug": "coins-black",
+            "name": "Coins Black",
+            "url": "https://nadoswap.com/coins-black",
+            "page": 3,
+            "item": {
+                "id": 55,
+                "name": "Coins Black",
+                "slug": "coins-black",
+                "available": true,
+                "url": "/coins-black",
+                "logo": null,
+                "domain_name": "coins.black",
+                "city": "Москва",
+                "city_extra": 127,
+                "trust_score": 70,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:44.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, задержке платежа и техническом сбое обменника. По остальным случаям (после AML-проверки) — на усмотрение сервиса. Удерживается до 30%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 3,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 82,
+            "slug": "coinstart",
+            "name": "CoinStart",
+            "url": "https://nadoswap.com/coinstart",
+            "page": 3,
+            "item": {
+                "id": 82,
+                "name": "CoinStart",
+                "slug": "coinstart",
+                "available": true,
+                "url": "/coinstart",
+                "logo": null,
+                "domain_name": "coinstart.cc",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 70,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:46.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при техническом сбое обменника и отмене до начала обработки. По остальным случаям (при неверной сумме/валюте/сети, задержке платежа и после AML-проверки) — на усмотрение сервиса. Удерживается до 5%.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 9,
+            "slug": "mint-change",
+            "name": "Mint Change",
+            "url": "https://nadoswap.com/mint-change",
+            "page": 3,
+            "item": {
+                "id": 9,
+                "name": "Mint Change",
+                "slug": "mint-change",
+                "available": true,
+                "url": "/mint-change",
+                "logo": null,
+                "domain_name": "mint-change.ru",
+                "city": "Москва",
+                "city_extra": 0,
+                "trust_score": 69,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:04:51.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при задержке платежа и отмене до начала обработки. По остальным случаям (при неверной сумме/валюте/сети и после AML-проверки) — на усмотрение сервиса. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "KYC по риску",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 86,
+            "slug": "garantiya",
+            "name": "Garantiya",
+            "url": "https://nadoswap.com/garantiya",
+            "page": 3,
+            "item": {
+                "id": 86,
+                "name": "Garantiya",
+                "slug": "garantiya",
+                "available": true,
+                "url": "/garantiya",
+                "logo": null,
+                "domain_name": "garantiya.cc",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 69,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:04:56.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети и после AML-проверки. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 31,
+            "slug": "111obmen",
+            "name": "111obmen",
+            "url": "https://nadoswap.com/111obmen",
+            "page": 3,
+            "item": {
+                "id": 31,
+                "name": "111obmen",
+                "slug": "111obmen",
+                "available": true,
+                "url": "/111obmen",
+                "logo": "https://nadoswap.com/storage/logos/exchanger-31-111obmen.png",
+                "domain_name": "111obmen.com",
+                "city": "Аликанте",
+                "city_extra": 18,
+                "trust_score": 68,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:42.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при задержке платежа, техническом сбое обменника и отмене до начала обработки. По остальным случаям (при неверной сумме/валюте/сети и после AML-проверки) — на усмотрение сервиса. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 3,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "KYC обязателен",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 35,
+            "slug": "tsunami",
+            "name": "Tsunami",
+            "url": "https://nadoswap.com/tsunami",
+            "page": 4,
+            "item": {
+                "id": 35,
+                "name": "Tsunami",
+                "slug": "tsunami",
+                "available": true,
+                "url": "/tsunami",
+                "logo": null,
+                "domain_name": "tsunami.cash",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 68,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:43.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети, задержке платежа, техническом сбое обменника, изменении курса и отмене до начала обработки) — на усмотрение сервиса. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 1,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 58,
+            "slug": "metka",
+            "name": "Metka",
+            "url": "https://nadoswap.com/metka",
+            "page": 4,
+            "item": {
+                "id": 58,
+                "name": "Metka",
+                "slug": "metka",
+                "available": true,
+                "url": "/metka",
+                "logo": null,
+                "domain_name": "metka.cc",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 68,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:44.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги после AML-проверки. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 1,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 59,
+            "slug": "moonlight-exchanger",
+            "name": "Moonlight Exchanger",
+            "url": "https://nadoswap.com/moonlight-exchanger",
+            "page": 4,
+            "item": {
+                "id": 59,
+                "name": "Moonlight Exchanger",
+                "slug": "moonlight-exchanger",
+                "available": true,
+                "url": "/moonlight-exchanger",
+                "logo": null,
+                "domain_name": "moonlightexchanger.com",
+                "city": "Москва",
+                "city_extra": 10,
+                "trust_score": 68,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:44.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги после AML-проверки. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 1,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 90,
+            "slug": "lemonchik",
+            "name": "Lemonchik",
+            "url": "https://nadoswap.com/lemonchik",
+            "page": 4,
+            "item": {
+                "id": 90,
+                "name": "Lemonchik",
+                "slug": "lemonchik",
+                "available": true,
+                "url": "/lemonchik",
+                "logo": null,
+                "domain_name": "lemonchik.cash",
+                "city": "Москва",
+                "city_extra": 2,
+                "trust_score": 68,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:46.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги после AML-проверки. По остальным случаям (при задержке платежа и изменении курса) — на усмотрение сервиса. Удерживается до 2%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 1,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 38,
+            "slug": "purechange",
+            "name": "PureChange",
+            "url": "https://nadoswap.com/purechange",
+            "page": 4,
+            "item": {
+                "id": 38,
+                "name": "PureChange",
+                "slug": "purechange",
+                "available": true,
+                "url": "/purechange",
+                "logo": null,
+                "domain_name": "purechange.net",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 67,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:43.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при отмене до начала обработки. По остальным случаям (при неверной сумме/валюте/сети, задержке платежа и после AML-проверки) — на усмотрение сервиса. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 1,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 80,
+            "slug": "runtoram",
+            "name": "RunToRam",
+            "url": "https://nadoswap.com/runtoram",
+            "page": 4,
+            "item": {
+                "id": 80,
+                "name": "RunToRam",
+                "slug": "runtoram",
+                "available": true,
+                "url": "/runtoram",
+                "logo": null,
+                "domain_name": "runtoram.com",
+                "city": "Москва",
+                "city_extra": 82,
+                "trust_score": 67,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:45.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при техническом сбое обменника. По остальным случаям (после AML-проверки) — на усмотрение сервиса. Удерживается до 10%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 1,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "KYC по риску",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 85,
+            "slug": "tochkaobmena",
+            "name": "ТочкаОбмена",
+            "url": "https://nadoswap.com/tochkaobmena",
+            "page": 4,
+            "item": {
+                "id": 85,
+                "name": "ТочкаОбмена",
+                "slug": "tochkaobmena",
+                "available": true,
+                "url": "/tochkaobmena",
+                "logo": null,
+                "domain_name": "best.tochkaobmena.pro",
+                "city": "Аликанте",
+                "city_extra": 1,
+                "trust_score": 67,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:46.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при отмене до начала обработки. По остальным случаям (после AML-проверки) — на усмотрение сервиса. Удерживается до 5%.",
+                "refund": {
+                    "score": 1,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 64,
+            "slug": "changeproject",
+            "name": "Change Project",
+            "url": "https://nadoswap.com/changeproject",
+            "page": 4,
+            "item": {
+                "id": 64,
+                "name": "Change Project",
+                "slug": "changeproject",
+                "available": true,
+                "url": "/changeproject",
+                "logo": null,
+                "domain_name": "changeproject.best",
+                "city": "Москва",
+                "city_extra": 46,
+                "trust_score": 65,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:44.000000Z",
+                "has_license": false,
+                "open_disputes": 1,
+                "no_disputes": false,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, задержке платежа и после AML-проверки. По остальным случаям (при изменении курса) — на усмотрение сервиса. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 3,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "Возврат только после KYC",
+                    "tone": "danger"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 71,
+            "slug": "bitok777",
+            "name": "Bitok777",
+            "url": "https://nadoswap.com/bitok777",
+            "page": 4,
+            "item": {
+                "id": 71,
+                "name": "Bitok777",
+                "slug": "bitok777",
+                "available": true,
+                "url": "/bitok777",
+                "logo": null,
+                "domain_name": "bitok777.net",
+                "city": "Дубай",
+                "city_extra": 336,
+                "trust_score": 65,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:04:55.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети. По остальным случаям (при задержке платежа и после AML-проверки) — на усмотрение сервиса. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 1,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Возврат только после KYC",
+                    "tone": "danger"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 26,
+            "slug": "waybit",
+            "name": "WayBit",
+            "url": "https://nadoswap.com/waybit",
+            "page": 4,
+            "item": {
+                "id": 26,
+                "name": "WayBit",
+                "slug": "waybit",
+                "available": true,
+                "url": "/waybit",
+                "logo": null,
+                "domain_name": "waybit.pl",
+                "city": "Москва",
+                "city_extra": 68,
+                "trust_score": 64,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:42.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник может вернуть деньги после AML-проверки, но решает сам в каждом случае. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 0,
+                    "label": "Возврат на усмотрение сервиса",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 75,
+            "slug": "vsemobmen",
+            "name": "VsemObmen",
+            "url": "https://nadoswap.com/vsemobmen",
+            "page": 5,
+            "item": {
+                "id": 75,
+                "name": "VsemObmen",
+                "slug": "vsemobmen",
+                "available": true,
+                "url": "/vsemobmen",
+                "logo": null,
+                "domain_name": "vsemobmen.online",
+                "city": "Москва",
+                "city_extra": 68,
+                "trust_score": 64,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:45.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник может вернуть деньги при неверной сумме/валюте/сети, отмене до начала обработки и после AML-проверки, но решает сам в каждом случае. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 0,
+                    "label": "Возврат на усмотрение сервиса",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 79,
+            "slug": "yochange",
+            "name": "YoChange",
+            "url": "https://nadoswap.com/yochange",
+            "page": 5,
+            "item": {
+                "id": 79,
+                "name": "YoChange",
+                "slug": "yochange",
+                "available": true,
+                "url": "/yochange",
+                "logo": null,
+                "domain_name": "yochange.com",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 64,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:04:55.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник может вернуть деньги при неверной сумме/валюте/сети, задержке платежа, техническом сбое обменника, изменении курса и после AML-проверки, но решает сам в каждом случае. Удерживается до 5%.",
+                "refund": {
+                    "score": 0,
+                    "label": "Возврат на усмотрение сервиса",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 84,
+            "slug": "exway",
+            "name": "ExWay",
+            "url": "https://nadoswap.com/exway",
+            "page": 5,
+            "item": {
+                "id": 84,
+                "name": "ExWay",
+                "slug": "exway",
+                "available": true,
+                "url": "/exway",
+                "logo": null,
+                "domain_name": "exway.io",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 64,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:46.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник может вернуть деньги при неверной сумме/валюте/сети, задержке платежа, техническом сбое обменника, изменении курса и после AML-проверки, но решает сам в каждом случае. Удерживается до 10%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 0,
+                    "label": "Возврат на усмотрение сервиса",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 87,
+            "slug": "multikassa",
+            "name": "MultiKassa",
+            "url": "https://nadoswap.com/multikassa",
+            "page": 5,
+            "item": {
+                "id": 87,
+                "name": "MultiKassa",
+                "slug": "multikassa",
+                "available": true,
+                "url": "/multikassa",
+                "logo": null,
+                "domain_name": "multikassa.com",
+                "city": "Москва",
+                "city_extra": 222,
+                "trust_score": 64,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:46.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник может вернуть деньги после AML-проверки, но решает сам в каждом случае. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 0,
+                    "label": "Возврат на усмотрение сервиса",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "KYC по риску",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 37,
+            "slug": "ff",
+            "name": "FixedFloat",
+            "url": "https://nadoswap.com/ff",
+            "page": 5,
+            "item": {
+                "id": 37,
+                "name": "FixedFloat",
+                "slug": "ff",
+                "available": true,
+                "url": "/ff",
+                "logo": null,
+                "domain_name": "ff.io",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 63,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:43.000000Z",
+                "has_license": false,
+                "open_disputes": 1,
+                "no_disputes": false,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети и после AML-проверки. По остальным случаям (при задержке платежа, техническом сбое обменника и изменении курса) — на усмотрение сервиса. Удерживается до 10%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 20,
+            "slug": "sapsanexcc",
+            "name": "SapsanEx",
+            "url": "https://nadoswap.com/sapsanexcc",
+            "page": 5,
+            "item": {
+                "id": 20,
+                "name": "SapsanEx",
+                "slug": "sapsanexcc",
+                "available": true,
+                "url": "/sapsanexcc",
+                "logo": null,
+                "domain_name": "sapsanex.cc",
+                "city": "Москва",
+                "city_extra": 10,
+                "trust_score": 43,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:42.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при задержке платежа и отмене до начала обработки. По остальным случаям (при техническом сбое обменника и после AML-проверки) — на усмотрение сервиса. Удерживается до 15%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "Могут заморозить средства",
+                    "tone": "danger"
+                }
+            }
+        },
+        {
+            "id": 8,
+            "slug": "samurai-exchange",
+            "name": "Samurai Exchange",
+            "url": "https://nadoswap.com/samurai-exchange",
+            "page": 5,
+            "item": {
+                "id": 8,
+                "name": "Samurai Exchange",
+                "slug": "samurai-exchange",
+                "available": true,
+                "url": "/samurai-exchange",
+                "logo": null,
+                "domain_name": "samuraiexchange.com",
+                "city": "Винница",
+                "city_extra": 3,
+                "trust_score": 42,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:41.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "untracked",
+                "summary": "Обменник возвращает деньги после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети и отмене до начала обработки) — на усмотрение сервиса.",
+                "refund": {
+                    "score": 1,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "Могут заморозить средства",
+                    "tone": "danger"
+                }
+            }
+        },
+        {
+            "id": 39,
+            "slug": "getbit",
+            "name": "GetBit",
+            "url": "https://nadoswap.com/getbit",
+            "page": 5,
+            "item": {
+                "id": 39,
+                "name": "GetBit",
+                "slug": "getbit",
+                "available": false,
+                "url": "/getbit",
+                "logo": null,
+                "domain_name": "getbit.exchange",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 73,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:04:52.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при задержке платежа, отмене до начала обработки и после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети) — на усмотрение сервиса. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 3,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "KYC по риску",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 43,
+            "slug": "ultrachange",
+            "name": "UltraChange",
+            "url": "https://nadoswap.com/ultrachange",
+            "page": 5,
+            "item": {
+                "id": 43,
+                "name": "UltraChange",
+                "slug": "ultrachange",
+                "available": false,
+                "url": "/ultrachange",
+                "logo": null,
+                "domain_name": "ultrachange.biz",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 73,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:43.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, задержке платежа, техническом сбое обменника и отмене до начала обработки. По остальным случаям (после AML-проверки) — на усмотрение сервиса. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 4,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "KYC по риску",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 70,
+            "slug": "royalcash",
+            "name": "RoyalCash",
+            "url": "https://nadoswap.com/royalcash",
+            "page": 5,
+            "item": {
+                "id": 70,
+                "name": "RoyalCash",
+                "slug": "royalcash",
+                "available": false,
+                "url": "/royalcash",
+                "logo": "https://nadoswap.com/storage/logos/exchanger-70-royalcash.png",
+                "domain_name": "royalcash.info",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 73,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:04:54.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети и после AML-проверки. По остальным случаям (при задержке платежа) — на усмотрение сервиса. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 36,
+            "slug": "eecrypto",
+            "name": "EE Crypto",
+            "url": "https://nadoswap.com/eecrypto",
+            "page": 6,
+            "item": {
+                "id": 36,
+                "name": "EE Crypto",
+                "slug": "eecrypto",
+                "available": false,
+                "url": "/eecrypto",
+                "logo": null,
+                "domain_name": "www.ee-crypto.com",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 72,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:16:43.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "untracked",
+                "summary": "Обменник возвращает деньги при задержке платежа, техническом сбое обменника и отмене до начала обработки. По остальным случаям (при неверной сумме/валюте/сети и после AML-проверки) — на усмотрение сервиса. Удерживается до 10%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 3,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 46,
+            "slug": "btcworm-net",
+            "name": "BTCWorm",
+            "url": "https://nadoswap.com/btcworm-net",
+            "page": 6,
+            "item": {
+                "id": 46,
+                "name": "BTCWorm",
+                "slug": "btcworm-net",
+                "available": false,
+                "url": "/btcworm-net",
+                "logo": null,
+                "domain_name": "btcworm.net",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 72,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:04:54.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги после AML-проверки. Удерживается до 5%.",
+                "refund": {
+                    "score": 1,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "KYC при крупных суммах",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 32,
+            "slug": "poteme",
+            "name": "Poteme",
+            "url": "https://nadoswap.com/poteme",
+            "page": 6,
+            "item": {
+                "id": 32,
+                "name": "Poteme",
+                "slug": "poteme",
+                "available": false,
+                "url": "/poteme",
+                "logo": null,
+                "domain_name": "poteme.com",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 70,
+                "trust_tier": "high",
+                "checked_at": "2026-12-26T23:45:06.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, задержке платежа и техническом сбое обменника. По остальным случаям (при изменении курса и после AML-проверки) — на усмотрение сервиса. Удерживается до 10%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 3,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 49,
+            "slug": "ex-money",
+            "name": "Ex-Money",
+            "url": "https://nadoswap.com/ex-money",
+            "page": 6,
+            "item": {
+                "id": 49,
+                "name": "Ex-Money",
+                "slug": "ex-money",
+                "available": false,
+                "url": "/ex-money",
+                "logo": null,
+                "domain_name": "ex-money.net",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 70,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:04:54.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при задержке платежа и после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети) — на усмотрение сервиса. Удерживается до 10%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 62,
+            "slug": "monetkins",
+            "name": "Monetkins",
+            "url": "https://nadoswap.com/monetkins",
+            "page": 6,
+            "item": {
+                "id": 62,
+                "name": "Monetkins",
+                "slug": "monetkins",
+                "available": false,
+                "url": "/monetkins",
+                "logo": null,
+                "domain_name": "monetkins.com",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 70,
+                "trust_tier": "high",
+                "checked_at": "2026-12-27T01:04:56.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при задержке платежа и после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети) — на усмотрение сервиса. Удерживается до 10%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 30,
+            "slug": "ru-bas",
+            "name": "RU-BAS",
+            "url": "https://nadoswap.com/ru-bas",
+            "page": 6,
+            "item": {
+                "id": 30,
+                "name": "RU-BAS",
+                "slug": "ru-bas",
+                "available": false,
+                "url": "/ru-bas",
+                "logo": null,
+                "domain_name": "ru-bas.ru",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 69,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:04:52.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при задержке платежа, техническом сбое обменника и после AML-проверки. Удерживается до 5%.",
+                "refund": {
+                    "score": 3,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "KYC обязателен",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 51,
+            "slug": "mchanger",
+            "name": "mChanger",
+            "url": "https://nadoswap.com/mchanger",
+            "page": 6,
+            "item": {
+                "id": 51,
+                "name": "mChanger",
+                "slug": "mchanger",
+                "available": false,
+                "url": "/mchanger",
+                "logo": null,
+                "domain_name": "mchanger.cc",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 69,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:43.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети и после AML-проверки. По остальным случаям (при задержке платежа) — на усмотрение сервиса. Удерживается до 10%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 54,
+            "slug": "baksmany",
+            "name": "Baksmany",
+            "url": "https://nadoswap.com/baksmany",
+            "page": 6,
+            "item": {
+                "id": 54,
+                "name": "Baksmany",
+                "slug": "baksmany",
+                "available": false,
+                "url": "/baksmany",
+                "logo": null,
+                "domain_name": "baksmany.net",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 69,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:43.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети и после AML-проверки. По остальным случаям (при задержке платежа) — на усмотрение сервиса. Удерживается до 10%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 60,
+            "slug": "prostovcash",
+            "name": "Prosto v Cash",
+            "url": "https://nadoswap.com/prostovcash",
+            "page": 6,
+            "item": {
+                "id": 60,
+                "name": "Prosto v Cash",
+                "slug": "prostovcash",
+                "available": false,
+                "url": "/prostovcash",
+                "logo": "https://nadoswap.com/storage/logos/exchanger-60-prostovcash.png",
+                "domain_name": "prostovcash.com",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 69,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:44.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети и после AML-проверки. По остальным случаям (при задержке платежа) — на усмотрение сервиса. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 63,
+            "slug": "multixchange",
+            "name": "Multixchange",
+            "url": "https://nadoswap.com/multixchange",
+            "page": 6,
+            "item": {
+                "id": 63,
+                "name": "Multixchange",
+                "slug": "multixchange",
+                "available": false,
+                "url": "/multixchange",
+                "logo": null,
+                "domain_name": "multixchange.net",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 69,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:44.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети и после AML-проверки. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 2,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "KYC обязателен",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 16,
+            "slug": "uniochangecom",
+            "name": "UnioChange",
+            "url": "https://nadoswap.com/uniochangecom",
+            "page": 7,
+            "item": {
+                "id": 16,
+                "name": "UnioChange",
+                "slug": "uniochangecom",
+                "available": false,
+                "url": "/uniochangecom",
+                "logo": "https://nadoswap.com/storage/logos/exchanger-16-uniochangecom.png",
+                "domain_name": "uniochange.com",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 68,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:42.000000Z",
+                "has_license": false,
+                "open_disputes": 1,
+                "no_disputes": false,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, задержке платежа, техническом сбое обменника и после AML-проверки. По остальным случаям (при отмене до начала обработки) — на усмотрение сервиса. Удерживается до 20%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 4,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 65,
+            "slug": "o-paxum",
+            "name": "O-Paxum",
+            "url": "https://nadoswap.com/o-paxum",
+            "page": 7,
+            "item": {
+                "id": 65,
+                "name": "O-Paxum",
+                "slug": "o-paxum",
+                "available": false,
+                "url": "/o-paxum",
+                "logo": null,
+                "domain_name": "o-paxum.net",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 68,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:44.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги после AML-проверки. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 1,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "KYC по риску",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 73,
+            "slug": "crystalmoney",
+            "name": "CrystalMoney",
+            "url": "https://nadoswap.com/crystalmoney",
+            "page": 7,
+            "item": {
+                "id": 73,
+                "name": "CrystalMoney",
+                "slug": "crystalmoney",
+                "available": false,
+                "url": "/crystalmoney",
+                "logo": null,
+                "domain_name": "crystalmoney.org",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 68,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:45.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги после AML-проверки. Удерживается до 5%.",
+                "refund": {
+                    "score": 1,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "KYC обязателен",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 78,
+            "slug": "blablamoney",
+            "name": "BlaBlaMoney",
+            "url": "https://nadoswap.com/blablamoney",
+            "page": 7,
+            "item": {
+                "id": 78,
+                "name": "BlaBlaMoney",
+                "slug": "blablamoney",
+                "available": false,
+                "url": "/blablamoney",
+                "logo": null,
+                "domain_name": "blablamoney.net",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 68,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:04:55.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги после AML-проверки. По остальным случаям (при техническом сбое обменника) — на усмотрение сервиса. Удерживается до 12%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 1,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 57,
+            "slug": "easyswap",
+            "name": "EasySwap",
+            "url": "https://nadoswap.com/easyswap",
+            "page": 7,
+            "item": {
+                "id": 57,
+                "name": "EasySwap",
+                "slug": "easyswap",
+                "available": false,
+                "url": "/easyswap",
+                "logo": "https://nadoswap.com/storage/logos/exchanger-57-easyswap.png",
+                "domain_name": "easyswap.me",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 67,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:44.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети, задержке платежа и после AML-проверки. Удерживается до 10%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 3,
+                    "label": "Возврат описан",
+                    "tone": "positive"
+                },
+                "kyc": {
+                    "label": "KYC обязателен",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 21,
+            "slug": "barskiydvorobmencom",
+            "name": "Barskiy Dvor Obmen",
+            "url": "https://nadoswap.com/barskiydvorobmencom",
+            "page": 7,
+            "item": {
+                "id": 21,
+                "name": "Barskiy Dvor Obmen",
+                "slug": "barskiydvorobmencom",
+                "available": false,
+                "url": "/barskiydvorobmencom",
+                "logo": null,
+                "domain_name": "barskiydvorobmen.com",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 65,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:42.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги при неверной сумме/валюте/сети. По остальным случаям (после AML-проверки) — на усмотрение сервиса.",
+                "refund": {
+                    "score": 1,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 68,
+            "slug": "24paybanks",
+            "name": "24PayBanks",
+            "url": "https://nadoswap.com/24paybanks",
+            "page": 7,
+            "item": {
+                "id": 68,
+                "name": "24PayBanks",
+                "slug": "24paybanks",
+                "available": false,
+                "url": "/24paybanks",
+                "logo": "https://nadoswap.com/storage/logos/exchanger-68-24paybanks.png",
+                "domain_name": "24paybanks.me",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 64,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:45.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник возвращает деньги после AML-проверки. По остальным случаям (при неверной сумме/валюте/сети) — на усмотрение сервиса. Удерживается до 5%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 1,
+                    "label": "Возврат описан частично",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "KYC обязателен",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 83,
+            "slug": "nadex",
+            "name": "Nadex",
+            "url": "https://nadoswap.com/nadex",
+            "page": 7,
+            "item": {
+                "id": 83,
+                "name": "Nadex",
+                "slug": "nadex",
+                "available": false,
+                "url": "/nadex",
+                "logo": null,
+                "domain_name": "nadex.io",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 64,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:46.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник может вернуть деньги при неверной сумме/валюте/сети, задержке платежа, техническом сбое обменника, изменении курса и после AML-проверки, но решает сам в каждом случае. Удерживается до 10%. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 0,
+                    "label": "Возврат на усмотрение сервиса",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Заморозка средств при отказе от KYC",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 12,
+            "slug": "xchaingerapp",
+            "name": "XChainger",
+            "url": "https://nadoswap.com/xchaingerapp",
+            "page": 7,
+            "item": {
+                "id": 12,
+                "name": "XChainger",
+                "slug": "xchaingerapp",
+                "available": false,
+                "url": "/xchaingerapp",
+                "logo": null,
+                "domain_name": "xchainger.app",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 60,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:41.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Процедура возврата в документах не описана.",
+                "refund": {
+                    "score": 0,
+                    "label": "Возврат не описан",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "KYC обязателен",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 25,
+            "slug": "ganeshexchange",
+            "name": "Ganesh Exchange",
+            "url": "https://nadoswap.com/ganeshexchange",
+            "page": 7,
+            "item": {
+                "id": 25,
+                "name": "Ganesh Exchange",
+                "slug": "ganeshexchange",
+                "available": false,
+                "url": "/ganeshexchange",
+                "logo": null,
+                "domain_name": "ganesh.exchange",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 58,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:42.000000Z",
+                "has_license": false,
+                "open_disputes": 1,
+                "no_disputes": false,
+                "disputes_state": "fresh",
+                "summary": "Обменник может вернуть деньги после AML-проверки, но решает сам в каждом случае. Возврат только после прохождения AML.",
+                "refund": {
+                    "score": 0,
+                    "label": "Возврат на усмотрение сервиса",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "KYC по риску",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 11,
+            "slug": "lemoonpl",
+            "name": "Lemoon",
+            "url": "https://nadoswap.com/lemoonpl",
+            "page": 8,
+            "item": {
+                "id": 11,
+                "name": "Lemoon",
+                "slug": "lemoonpl",
+                "available": false,
+                "url": "/lemoonpl",
+                "logo": null,
+                "domain_name": "lemoon.pl",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 56,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:04:51.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Процедура возврата в документах не описана.",
+                "refund": {
+                    "score": 0,
+                    "label": "Возврат не описан",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "KYC при крупных суммах",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "На усмотрение сервиса",
+                    "tone": "neutral"
+                }
+            }
+        },
+        {
+            "id": 10,
+            "slug": "nimlabeu",
+            "name": "Nimlab",
+            "url": "https://nadoswap.com/nimlabeu",
+            "page": 8,
+            "item": {
+                "id": 10,
+                "name": "Nimlab",
+                "slug": "nimlabeu",
+                "available": false,
+                "url": "/nimlabeu",
+                "logo": null,
+                "domain_name": "nimlab.eu",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 38,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:41.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник может вернуть деньги после AML-проверки, но решает сам в каждом случае.",
+                "refund": {
+                    "score": 0,
+                    "label": "Возврат на усмотрение сервиса",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "KYC по риску",
+                    "tone": "neutral"
+                },
+                "aml": {
+                    "label": "Могут заморозить средства",
+                    "tone": "danger"
+                }
+            }
+        },
+        {
+            "id": 15,
+            "slug": "atm24pro",
+            "name": "ATM24",
+            "url": "https://nadoswap.com/atm24pro",
+            "page": 8,
+            "item": {
+                "id": 15,
+                "name": "ATM24",
+                "slug": "atm24pro",
+                "available": false,
+                "url": "/atm24pro",
+                "logo": null,
+                "domain_name": "atm24.pro",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 38,
+                "trust_tier": "moderate",
+                "checked_at": "2026-12-27T01:16:41.000000Z",
+                "has_license": false,
+                "open_disputes": 0,
+                "no_disputes": true,
+                "disputes_state": "fresh",
+                "summary": "Обменник может вернуть деньги при изменении курса и после AML-проверки, но решает сам в каждом случае.",
+                "refund": {
+                    "score": 0,
+                    "label": "Возврат на усмотрение сервиса",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "Без обязательного KYC",
+                    "tone": "positive"
+                },
+                "aml": {
+                    "label": "Могут заморозить средства",
+                    "tone": "danger"
+                }
+            }
+        },
+        {
+            "id": 22,
+            "slug": "alfabitorg",
+            "name": "AlfaBit",
+            "url": "https://nadoswap.com/alfabitorg",
+            "page": 8,
+            "item": {
+                "id": 22,
+                "name": "AlfaBit",
+                "slug": "alfabitorg",
+                "available": false,
+                "url": "/alfabitorg",
+                "logo": null,
+                "domain_name": "alfabit.org",
+                "city": null,
+                "city_extra": 0,
+                "trust_score": 32,
+                "trust_tier": "risk",
+                "checked_at": "2026-12-27T01:16:42.000000Z",
+                "has_license": true,
+                "open_disputes": 1,
+                "no_disputes": false,
+                "disputes_state": "fresh",
+                "summary": "Обменник может вернуть деньги при техническом сбое обменника, но решает сам в каждом случае.",
+                "refund": {
+                    "score": 0,
+                    "label": "Возврат на усмотрение сервиса",
+                    "tone": "neutral"
+                },
+                "kyc": {
+                    "label": "KYC обязателен",
+                    "tone": "warning"
+                },
+                "aml": {
+                    "label": "Могут заморозить средства",
+                    "tone": "danger"
+                }
+            }
+        }
+    ]
+}

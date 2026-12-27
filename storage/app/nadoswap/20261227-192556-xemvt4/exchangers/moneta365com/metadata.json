@@ -1,0 +1,17 @@
+{
+    "id": 29,
+    "name": "Moneta365",
+    "slug": "moneta365com",
+    "url": "https://nadoswap.com/moneta365com",
+    "profile_key": "exchanger-catalog-profile-moneta365com-ru",
+    "signals_key": "trust-signals-29",
+    "responses": [
+        {
+            "path": "exchangers/moneta365com/response.html",
+            "url": "https://nadoswap.com/moneta365com",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T19:26:59+00:00",
+            "sha256": "1fd1760ccea2d0d3657a7cba9c8660a2c6ccfcd59c7cd9c67fc465f8f0a45568"
+        }
+    ]
+}

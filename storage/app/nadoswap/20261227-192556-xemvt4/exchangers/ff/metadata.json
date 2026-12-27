@@ -1,0 +1,17 @@
+{
+    "id": 37,
+    "name": "FixedFloat",
+    "slug": "ff",
+    "url": "https://nadoswap.com/ff",
+    "profile_key": "exchanger-catalog-profile-ff-ru",
+    "signals_key": "trust-signals-37",
+    "responses": [
+        {
+            "path": "exchangers/ff/response.html",
+            "url": "https://nadoswap.com/ff",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T19:27:39+00:00",
+            "sha256": "e0baf31c07011b784e9f39a1856f023ca1c2a7f821b18b3075278173b3758ce7"
+        }
+    ]
+}

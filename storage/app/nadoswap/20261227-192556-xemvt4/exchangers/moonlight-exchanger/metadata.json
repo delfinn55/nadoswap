@@ -1,0 +1,17 @@
+{
+    "id": 59,
+    "name": "Moonlight Exchanger",
+    "slug": "moonlight-exchanger",
+    "url": "https://nadoswap.com/moonlight-exchanger",
+    "profile_key": "exchanger-catalog-profile-moonlight-exchanger-ru",
+    "signals_key": "trust-signals-59",
+    "responses": [
+        {
+            "path": "exchangers/moonlight-exchanger/response.html",
+            "url": "https://nadoswap.com/moonlight-exchanger",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T19:27:13+00:00",
+            "sha256": "5fbd54bb59e992483fe88f1a08dfe364a7e2a1048b50ac125736589223e3ac8b"
+        }
+    ]
+}

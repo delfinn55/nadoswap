@@ -1,0 +1,17 @@
+{
+    "id": 49,
+    "name": "Ex-Money",
+    "slug": "ex-money",
+    "url": "https://nadoswap.com/ex-money",
+    "profile_key": "exchanger-catalog-profile-ex-money-ru",
+    "signals_key": "trust-signals-49",
+    "responses": [
+        {
+            "path": "exchangers/ex-money/response.html",
+            "url": "https://nadoswap.com/ex-money",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T19:27:56+00:00",
+            "sha256": "41d4490d5955d5118c783d2a7cd922947ed73a8f8e8543a724f6fc725c9fa3b2"
+        }
+    ]
+}

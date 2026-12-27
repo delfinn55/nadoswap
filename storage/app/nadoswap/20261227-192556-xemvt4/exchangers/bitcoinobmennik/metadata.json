@@ -1,0 +1,17 @@
+{
+    "id": 72,
+    "name": "BitcoinObmennik",
+    "slug": "bitcoinobmennik",
+    "url": "https://nadoswap.com/bitcoinobmennik",
+    "profile_key": "exchanger-catalog-profile-bitcoinobmennik-ru",
+    "signals_key": "trust-signals-72",
+    "responses": [
+        {
+            "path": "exchangers/bitcoinobmennik/response.html",
+            "url": "https://nadoswap.com/bitcoinobmennik",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T19:26:57+00:00",
+            "sha256": "3b813cbfdb3f433fd6483e1d850a32039f09088dd02c8a17161122cfc7363043"
+        }
+    ]
+}

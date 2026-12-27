@@ -1,0 +1,17 @@
+{
+    "id": 70,
+    "name": "RoyalCash",
+    "slug": "royalcash",
+    "url": "https://nadoswap.com/royalcash",
+    "profile_key": "exchanger-catalog-profile-royalcash-ru",
+    "signals_key": "trust-signals-70",
+    "responses": [
+        {
+            "path": "exchangers/royalcash/response.html",
+            "url": "https://nadoswap.com/royalcash",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T19:27:49+00:00",
+            "sha256": "c7d8df6de9d6024a82432a403992743372773120031524e4befeaaeefe162e1b"
+        }
+    ]
+}

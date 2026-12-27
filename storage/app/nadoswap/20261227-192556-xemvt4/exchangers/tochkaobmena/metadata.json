@@ -1,0 +1,17 @@
+{
+    "id": 85,
+    "name": "ТочкаОбмена",
+    "slug": "tochkaobmena",
+    "url": "https://nadoswap.com/tochkaobmena",
+    "profile_key": "exchanger-catalog-profile-tochkaobmena-ru",
+    "signals_key": "trust-signals-85",
+    "responses": [
+        {
+            "path": "exchangers/tochkaobmena/response.html",
+            "url": "https://nadoswap.com/tochkaobmena",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T19:27:22+00:00",
+            "sha256": "89d2aadd24735cea3892a11334d7652b54149c5c5b4fecb1de93d51f65ab4119"
+        }
+    ]
+}

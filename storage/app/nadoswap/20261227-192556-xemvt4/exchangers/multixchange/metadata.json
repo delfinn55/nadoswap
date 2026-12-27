@@ -1,0 +1,17 @@
+{
+    "id": 63,
+    "name": "Multixchange",
+    "slug": "multixchange",
+    "url": "https://nadoswap.com/multixchange",
+    "profile_key": "exchanger-catalog-profile-multixchange-ru",
+    "signals_key": "trust-signals-63",
+    "responses": [
+        {
+            "path": "exchangers/multixchange/response.html",
+            "url": "https://nadoswap.com/multixchange",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T19:28:07+00:00",
+            "sha256": "fe8aad83ecb126b5fc0d4727e81294b0198565f3d11701f59ce02d370e354918"
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "id": 22,
+    "name": "AlfaBit",
+    "slug": "alfabitorg",
+    "url": "https://nadoswap.com/alfabitorg",
+    "profile_key": "exchanger-catalog-profile-alfabitorg-ru",
+    "signals_key": "trust-signals-22",
+    "responses": [
+        {
+            "path": "exchangers/alfabitorg/response.html",
+            "url": "https://nadoswap.com/alfabitorg",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T19:28:32+00:00",
+            "sha256": "1d79b67de41dbb79d2cc378b4c1a8aaaf1936c75970da5ae5ef8ad6e66ec3733"
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "id": 64,
+    "name": "Change Project",
+    "slug": "changeproject",
+    "url": "https://nadoswap.com/changeproject",
+    "profile_key": "exchanger-catalog-profile-changeproject-ru",
+    "signals_key": "trust-signals-64",
+    "responses": [
+        {
+            "path": "exchangers/changeproject/response.html",
+            "url": "https://nadoswap.com/changeproject",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T19:27:24+00:00",
+            "sha256": "2ca41c9146f44e871e04be43fcc8cc2507e75e3ba783b0ec97bb42b622687f51"
+        }
+    ]
+}

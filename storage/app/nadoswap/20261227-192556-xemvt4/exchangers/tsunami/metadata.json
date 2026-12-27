@@ -1,0 +1,17 @@
+{
+    "id": 35,
+    "name": "Tsunami",
+    "slug": "tsunami",
+    "url": "https://nadoswap.com/tsunami",
+    "profile_key": "exchanger-catalog-profile-tsunami-ru",
+    "signals_key": "trust-signals-35",
+    "responses": [
+        {
+            "path": "exchangers/tsunami/response.html",
+            "url": "https://nadoswap.com/tsunami",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T19:27:09+00:00",
+            "sha256": "4c261daf99128b149e0c9e9a3eb515b61f7dd15e65fe182bc5b9bc246accebe1"
+        }
+    ]
+}

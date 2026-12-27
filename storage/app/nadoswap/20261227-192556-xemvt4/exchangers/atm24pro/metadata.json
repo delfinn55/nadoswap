@@ -1,0 +1,17 @@
+{
+    "id": 15,
+    "name": "ATM24",
+    "slug": "atm24pro",
+    "url": "https://nadoswap.com/atm24pro",
+    "profile_key": "exchanger-catalog-profile-atm24pro-ru",
+    "signals_key": "trust-signals-15",
+    "responses": [
+        {
+            "path": "exchangers/atm24pro/response.html",
+            "url": "https://nadoswap.com/atm24pro",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T19:28:30+00:00",
+            "sha256": "7133370a761bf9e01d42c0b256e41128ebf29163a352b6c2cfd088867ad6ad14"
+        }
+    ]
+}

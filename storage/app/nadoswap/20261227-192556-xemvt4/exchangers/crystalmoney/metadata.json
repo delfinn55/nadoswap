@@ -1,0 +1,17 @@
+{
+    "id": 73,
+    "name": "CrystalMoney",
+    "slug": "crystalmoney",
+    "url": "https://nadoswap.com/crystalmoney",
+    "profile_key": "exchanger-catalog-profile-crystalmoney-ru",
+    "signals_key": "trust-signals-73",
+    "responses": [
+        {
+            "path": "exchangers/crystalmoney/response.html",
+            "url": "https://nadoswap.com/crystalmoney",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T19:28:12+00:00",
+            "sha256": "107ecb7f3c5de4d5122b9120b8a90da3a4bce6373e952afb314428e17785a123"
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "id": 10,
+    "name": "Nimlab",
+    "slug": "nimlabeu",
+    "url": "https://nadoswap.com/nimlabeu",
+    "profile_key": "exchanger-catalog-profile-nimlabeu-ru",
+    "signals_key": "trust-signals-10",
+    "responses": [
+        {
+            "path": "exchangers/nimlabeu/response.html",
+            "url": "https://nadoswap.com/nimlabeu",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T19:28:29+00:00",
+            "sha256": "8bf825bc24c496546b4846e24d7fb81f10c6347a4a8a1d969a315340f6304951"
+        }
+    ]
+}

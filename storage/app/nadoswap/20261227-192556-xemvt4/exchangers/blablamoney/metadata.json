@@ -1,0 +1,17 @@
+{
+    "id": 78,
+    "name": "BlaBlaMoney",
+    "slug": "blablamoney",
+    "url": "https://nadoswap.com/blablamoney",
+    "profile_key": "exchanger-catalog-profile-blablamoney-ru",
+    "signals_key": "trust-signals-78",
+    "responses": [
+        {
+            "path": "exchangers/blablamoney/response.html",
+            "url": "https://nadoswap.com/blablamoney",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T19:28:14+00:00",
+            "sha256": "c279241ff83934bed55eef4d659a7f88ee6a897371b7c10d993b5ad132b4ca29"
+        }
+    ]
+}

@@ -1,0 +1,138 @@
+{
+    "id": 76,
+    "name": "CyberMoney",
+    "slug": "cyber-money",
+    "available": true,
+    "url": "/cyber-money",
+    "logo": null,
+    "domain_name": "cyber-money.org",
+    "city": null,
+    "city_extra": 0,
+    "trust_score": 75,
+    "trust_tier": "high",
+    "checked_at": "2026-12-27T01:16:45.000000Z",
+    "has_license": false,
+    "open_disputes": 0,
+    "no_disputes": true,
+    "disputes_state": "fresh",
+    "summary": "Обменник возвращает деньги при отмене до начала обработки и после AML-проверки.",
+    "refund": {
+        "score": 2,
+        "label": "Возврат описан частично",
+        "tone": "neutral"
+    },
+    "kyc": {
+        "label": "Заморозка средств при отказе от KYC",
+        "tone": "warning"
+    },
+    "aml": {
+        "label": "На усмотрение сервиса",
+        "tone": "neutral"
+    },
+    "refund_info": {
+        "aml_check": {
+            "code": "service_decides",
+            "version": 1,
+            "evidence": [
+                {
+                    "text": "- При Medium Risk, если риск не подтверждён или документы не предоставлены — возможен возврат за вычетом комиссии сети;",
+                    "document_type": "aml_policy",
+                    "translated_from": null
+                }
+            ],
+            "chip_term": null,
+            "aml_no_docs": "hold",
+            "aml_stop_pct": 50,
+            "aml_no_refund": [],
+            "aml_with_docs": "service_decides",
+            "review_reasons": [
+                "refund_scenario_e_mismatch"
+            ],
+            "aml_no_docs_term": null,
+            "aml_refund_fee_cap": null,
+            "aml_refund_fee_pct": 0,
+            "aml_with_docs_term": null,
+            "refund_fee_max_pct": null,
+            "aml_no_docs_evidence": "- High Risk: ≥70% — операция блокируется до прохождения процедур KYC/SoF.",
+            "aml_stop_high_risk_pct": 0,
+            "aml_with_docs_evidence": "- При Medium Risk, если риск не подтверждён или документы не предоставлены — возможен возврат за вычетом комиссии сети;",
+            "aml_no_docs_document_type": "aml_policy",
+            "aml_with_docs_document_type": "aml_policy"
+        },
+        "coverage_score": 2,
+        "summary": "Обменник возвращает деньги при отмене до начала обработки и после AML-проверки.",
+        "has_aml": true,
+        "aml_gated": false,
+        "explicit_refusal": false,
+        "fee_max_pct": null,
+        "scenarios": {
+            "A": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "B": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "C": {
+                "status": "not_covered",
+                "evidence": "мы вернем 100% нашей комиссии, но не более 3% от суммы заявки и не более эквивалента в 500$.",
+                "document_type": "manual_override",
+                "evidence_translated_from": null
+            },
+            "D": {
+                "status": "not_covered",
+                "evidence": null,
+                "document_type": null
+            },
+            "E": {
+                "status": "firm",
+                "evidence": "В случае невозможности пройти верификацию, мы производим возврат на реквизит плательщика (ФИО и банк), за вычетом полной комиссии по данному направлению.",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            },
+            "F": {
+                "status": "firm",
+                "evidence": "2.9. Если Пользователь оплатил заявку, но в силу обстоятельств желает отказаться от обмена, до выполнения заявки, то возврат средств происходит за вычетом 10 USD от суммы оплаты, комиссии внутри сети платежной системы и разницы курса (если курс изменился более чем на 1%).",
+                "document_type": "terms_of_service",
+                "evidence_translated_from": null
+            }
+        },
+        "aml_outcome": "manual_review",
+        "aml_outcome_evidence": "Cyber.Money вправе отказать в возврате, если возврат приводит к нарушению санкционных ограничений или требований законодательства.",
+        "aml_outcome_trigger_evidence": "Основания для проверки: - Risk-Score ≥ 50%; - Признаки подозрительной активности (структурирование, обход ограничений, несоответствие поведения); - Запрос регуляторов или партнёров, либо необходимость защиты клиента и сервиса.",
+        "aml_outcome_document_type": "aml_policy",
+        "aml_recover_path": "described",
+        "aml_recover_path_evidence": "В случае невозможности пройти верификацию, мы производим возврат на реквизит плательщика (ФИО и банк), за вычетом полной комиссии по данному направлению.",
+        "aml_recover_path_document_type": "terms_of_service",
+        "translated_from": []
+    },
+    "kyc_info": {
+        "no_kyc": false,
+        "mode": "optional",
+        "required_always": false,
+        "refund_standard_no_kyc": null,
+        "refund_aml_no_kyc": 1,
+        "freeze_on_refusal": true,
+        "regulator_on_refusal": false,
+        "refusal_evidence": "В случае невозможности пройти верификацию, мы производим возврат на реквизит плательщика (ФИО и банк), за вычетом полной комиссии по данному направлению.",
+        "refusal_evidence_document_type": "terms_of_service",
+        "triggers": [
+            "fraud_suspicion",
+            "aml_risk",
+            "jurisdiction"
+        ],
+        "documents_requested": [
+            "passport",
+            "selfie",
+            "video",
+            "card_photo",
+            "sof"
+        ],
+        "max_days": null,
+        "summary": "KYC на основе AML-риска, при подозрении на мошенничество, по юрисдикции карты — потребуется паспорт / ID, селфи с документом и источник средств (SoF). При отказе от KYC средства замораживаются.",
+        "translated_from": []
+    }
+}

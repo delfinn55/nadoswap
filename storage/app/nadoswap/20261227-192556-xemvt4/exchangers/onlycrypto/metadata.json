@@ -1,0 +1,17 @@
+{
+    "id": 89,
+    "name": "OnlyCrypto",
+    "slug": "onlycrypto",
+    "url": "https://nadoswap.com/onlycrypto",
+    "profile_key": "exchanger-catalog-profile-onlycrypto-ru",
+    "signals_key": "trust-signals-89",
+    "responses": [
+        {
+            "path": "exchangers/onlycrypto/response.html",
+            "url": "https://nadoswap.com/onlycrypto",
+            "http_status": 200,
+            "fetched_at": "2026-12-27T19:26:10+00:00",
+            "sha256": "a2aa9c5fbc26cdf544a407cf74bf1a20e7f85944de682d60d78255f2cd81aca0"
+        }
+    ]
+}
