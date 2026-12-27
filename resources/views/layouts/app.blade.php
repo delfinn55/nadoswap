@@ -90,9 +90,8 @@
 <body>
 <header class="topbar">
     <div class="topbar-inner">
-        <a href="{{ route('home') }}" class="brand">Nadoswap</a>
+        <a href="{{ route('home') }}" class="brand">Nadoswap Test</a>
         <nav class="nav" aria-label="Основная навигация">
-            <a href="{{ route('home') }}" @class(['active' => request()->routeIs('home')])>Главная</a>
             <a href="{{ route('snapshots.index') }}" @class(['active' => request()->routeIs('snapshots.*')])>Снимки</a>
         </nav>
     </div>
