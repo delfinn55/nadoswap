@@ -205,7 +205,11 @@
                 padding: 10px 16px 8px;
                 gap: 4px 16px;
             }
+            .brand {
+                margin-inline: auto;
+            }
             .nav {
+                flex-basis: 100%;
                 flex-wrap: wrap;
                 gap: 4px;
                 margin-left: -7px;
