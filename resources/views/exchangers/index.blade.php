@@ -33,7 +33,7 @@
         gap: 8px;
     }
     .control-label {
-        font-family: var(--font-serif);
+        font-family: var(--font-sans);
         font-size: 14px;
         font-weight: 600;
         color: var(--muted);
@@ -307,7 +307,7 @@
         white-space: nowrap;
     }
     .name-main {
-        font-family: var(--font-serif);
+        font-family: var(--font-sans);
         font-weight: 700;
         font-size: 15px;
         color: var(--heading);

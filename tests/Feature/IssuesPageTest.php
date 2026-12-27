@@ -32,6 +32,6 @@ class IssuesPageTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('href="'.route('issues').'"', false);
-        $response->assertSee('Проблемы Nadoswap');
+        $response->assertSee('Выявленные проблемы');
     }
 }

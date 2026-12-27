@@ -15,14 +15,9 @@
 
 @push('styles')
 <style>
-    :root{--ink:#152f2c;--green:#006c55;--rust:#a43e25;--line:#d9dfd9;--muted:#516662;--heading:var(--ink);--accent:var(--green);--accent-hover:#034339;--font-serif:Georgia,serif}
-    body{background:#f7f8f4;color:var(--ink);font:16px/1.53 var(--font-sans)}
-    .topbar{background:#f7f8f4f5;border-color:var(--line)}
-    .container,.topbar-inner{max-width:1220px}
-    .nav a,.brand{font-family:var(--font-sans)}
-    .brand{letter-spacing:-.045em}
-    .nav a{font-size:14px}
-    .nav a:hover{background:#e2ede7}
+    :root{--ink:#152f2c;--green:#006c55;--rust:#a43e25;--line:var(--border);--sage:#e7eddf;--muted:#516662;--heading:var(--ink);--accent:var(--green);--accent-hover:#034339}
+    body{color:var(--ink)}
+    .container{max-width:1220px}
     .container{padding-bottom:68px}
     .hero{display:grid;grid-template-columns:1.8fr 1fr;gap:6%;align-items:center;padding:34px 0 44px}
     .eyebrow,.kicker,th{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
@@ -46,15 +41,15 @@
     .section-head a,.note,small{font-size:14px}
     .note,small{display:block;color:var(--muted)}
     .note{margin-top:12px}
-    .switch{display:inline-flex;gap:3px;background:#e3e9e4;border-radius:10px;padding:4px}
+    .switch{display:inline-flex;gap:3px;background:var(--accent-soft);border-radius:10px;padding:4px}
     .switch button{color:#415852;border:0;background:none;cursor:pointer;border-radius:7px;font:600 14px var(--font-sans);padding:9px 14px}
-    .switch button[aria-pressed="true"]{background:white;color:var(--ink);box-shadow:0 1px 4px #152f2c20}
+    .switch button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px #152f2c20}
     .table-wrap:not(.corrected) .after,.table-wrap.corrected .before{display:none}
-    .corrected .badge{background:#e3eee8;color:var(--green)}
-    .table-wrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white}
+    .corrected .badge{background:var(--sage);color:var(--green)}
+    .table-wrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
     table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
     th,td{text-align:left;vertical-align:top;padding:22px 20px}
-    th{background:#e8eee9;color:#47605a;padding-block:13px}
+    th{background:var(--surface-alt);color:#47605a;padding-block:13px}
     th:nth-child(1){width:17%}th:nth-child(2){width:20%}th:nth-child(3){width:10%}
     td{border-top:1px solid var(--line)}
     td:first-child a{font-weight:700;font-size:17px;letter-spacing:-.025em}
@@ -68,43 +63,25 @@
     summary{cursor:pointer;font-weight:600;color:var(--green);padding:14px 0}
     summary:hover{text-decoration:underline}
     .method{padding:6px 0 14px;max-width:88ch}
-    #cyber-money{scroll-margin-top:85px;margin:20px 0;padding:clamp(18px,3vw,32px);border:1px solid #e2d6c1;border-radius:16px;background:#fffbf3;break-inside:avoid}
+    #cyber-money{scroll-margin-top:85px;margin:20px 0;padding:clamp(18px,3vw,32px);border:1px solid #e2d6c1;border-radius:16px;background:#fcf1e2;break-inside:avoid}
     #cyber-money .kicker{color:var(--rust)}
     #cyber-money .section-head{align-items:center;margin:8px 0 12px}
     #cyber-money h2{line-height:1.15}
     #cyber-money .score-change{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:650;font-variant-numeric:tabular-nums}
     #cyber-money .score-change small{font-size:12px;font-weight:500}
     #cyber-money blockquote{border-color:#c68158;margin:16px 0}
-    code{overflow-wrap:anywhere;background:#e4ebe5}
-    .fix{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:24px 0 36px;padding:32px;border-radius:16px;background:#e3eee8}
+    code{overflow-wrap:anywhere;background:var(--code-bg)}
+    .fix{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:24px 0 36px;padding:32px;border-radius:16px;background:var(--sage)}
     .fix p{margin-top:12px}
-    .demo{min-width:0;align-self:center;background:white;border-radius:12px;padding:22px}
+    .demo{min-width:0;align-self:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
     .demo strong{display:block;font:24px/1.24 var(--font-serif);margin:12px 0}
     .demo label{display:block;line-height:1.4}
-    #policy{
-        appearance:none;
-        display:block;
-        box-sizing:border-box;
-        width:100%;
-        min-height:46px;
-        margin:10px 0 18px;
-        padding:10px 40px 10px 14px;
-        border:1px solid #9db7ab;
-        border-radius:8px;
-        background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='m4 7 5 5 5-5' fill='none' stroke='%23006c55' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
-        color:var(--ink);
-        font:inherit;
-        line-height:1.4;
-        text-overflow:ellipsis;
-        cursor:pointer;
-    }
-    #policy:hover,#policy:focus-visible{border-color:var(--green)}
-    @media(forced-colors:active){#policy{appearance:auto;background-image:none;padding-right:10px}}
+    #policy{width:100%;margin:10px 0 18px}
     .demo output{display:block;color:var(--green);font-weight:650}
     .proof{border-top:1px solid var(--line);margin-top:16px}
     .proof details{border-bottom:1px solid var(--line)}
     .proof summary{overflow-wrap:anywhere}
-    pre{max-height:440px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#142f2b;color:#e1f2eb;border-radius:10px;font:14px/1.6 var(--font-mono);padding:18px}
+    pre{max-height:440px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--ink);color:#e1f2eb;border-radius:10px;font:14px/1.6 var(--font-mono);padding:18px}
     :focus-visible{outline:3px solid #148764;outline-offset:3px}
     @media(max-width:970px){
         .hero{gap:26px;grid-template-columns:1.4fr 1fr}
@@ -114,10 +91,6 @@
         .fix{padding:22px;gap:18px}
     }
     @media(max-width:800px){
-        .topbar{position:static}
-        .topbar-inner{height:auto;padding:12px 16px;flex-wrap:wrap;gap:6px}
-        .nav{margin:0;gap:4px 14px;flex-wrap:wrap}
-        .nav a{font-size:13px;height:auto;padding:2px 0}
         .hero,.fix{grid-template-columns:1fr}
         .hero{padding:12px 0 32px}
         .lead{font-size:16px}
@@ -127,7 +100,7 @@
         .table-wrap{background:none;border:0;border-radius:0}
         table,tbody,td{display:block}
         thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-        tr{display:grid;grid-template-columns:1fr auto;gap:12px;background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
+        tr{display:grid;grid-template-columns:1fr auto;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
         td{padding:0;border:0;grid-column:1/-1}
         td:first-child{grid-column:1}
         td:first-child a{font-size:18px}
@@ -238,7 +211,7 @@
         </div>
         <div class="demo">
             <label for="policy" class="kicker">OneMoment · проверка исправления</label>
-            <select id="policy">
+            <select class="report-select" id="policy">
                 @foreach(['Conditional' => 'Есть условия, как у OneMoment', 'Guaranteed' => 'Возврат гарантирован', 'DocumentsRequired' => 'Документы обязательны', 'Unknown' => 'Сведений недостаточно'] as $key => $title)
                     @php($result = constant(\App\Nadoswap\AmlRefund::class.'::'.$key)->present($cards['onemoment']))
                     <option value="{{ $key }}" data-label="{{ $result['label'] }}" data-score="{{ $result['score'] }}" data-bonus="{{ $result['bonus'] }}">{{ $title }}</option>
