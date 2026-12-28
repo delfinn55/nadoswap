@@ -82,9 +82,21 @@
     #cyber-money .score-change small{font-size:12px;font-weight:500}
     #cyber-money blockquote{border-color:#c68158;margin:16px 0}
     code{overflow-wrap:anywhere;background:var(--code-bg)}
-    .fix{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:24px 0 36px;padding:32px;border-radius:16px;background:var(--sage)}
+    .fix{display:grid;grid-template-columns:4fr 5fr;align-items:start;gap:36px;margin:24px 0 36px;padding:32px;border-radius:16px;background:var(--sage)}
     .fix p{margin-top:12px}
     .demo{min-width:0;align-self:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+    .outcomes{display:grid;grid-template-columns:1fr 1fr;margin:14px 0 16px;gap:20px}
+    .outcomes section{display:flex;flex-direction:column}
+    .outcomes h4{margin:0;color:var(--rust);font-size:14px}
+    .outcomes section:last-child h4{color:var(--green)}
+    .outcomes p{margin:6px 0 14px;flex:1;font-size:16px}
+    .outcomes b{font-size:14px;font-variant-numeric:tabular-nums}
+    .demo details{border-top:1px solid var(--line)}
+    .demo details:not([open]) summary{padding-bottom:0}
+    @media(max-width:540px),(min-width:801px) and (max-width:930px){
+        .outcomes{grid-template-columns:1fr;gap:16px}
+        .outcomes p{margin-bottom:6px}
+    }
     .demo strong{display:block;font:24px/1.24 var(--font-serif);margin:12px 0}
     .demo label{display:block;line-height:1.4}
     #policy{width:100%;margin:10px 0 18px}
@@ -207,6 +219,49 @@
         </div>
     </details>
 
+    <section class="fix">
+        <div>
+            <h2>Одно решение для подписи и балла</h2>
+            <p>Сейчас подпись и бонус зависят от разных полей. В четырёх карточках частный случай превратился в общее обещание.</p>
+            <p>После проверки правил сохраняем одно условие возврата. Только гарантия даёт +4 и подпись «Вернут без документов». Если есть ограничения, показываем их рядом со ссылкой на правила.</p>
+            <p class="note">У OneMoment меняется только подпись. Бонус за возврат без документов и раньше не начислялся.</p>
+        </div>
+        <div class="demo">
+            @php
+                $original = $cards['onemoment'];
+                $initial = $reviews['onemoment']['policy']->present($original);
+            @endphp
+            <h3 class="kicker">OneMoment</h3>
+            <div class="outcomes">
+                <section>
+                    <h4>До исправления</h4>
+                    <p>«{{ $original['label'] }}»</p>
+                    <b>TrustScore {{ $original['trust_score'] }} · бонус +{{ $original['kyc_refund_aml_no_kyc'] ? 4 : 0 }}</b>
+                </section>
+                <section>
+                    <h4>После исправления</h4>
+                    <p>«{{ $initial['label'] }}»</p>
+                    <b>TrustScore {{ $initial['score'] }} · бонус +{{ $initial['bonus'] }}</b>
+                </section>
+            </div>
+            <details>
+                <summary>Проверить другие сценарии</summary>
+                <label for="policy">Условия возврата</label>
+                <select class="report-select" id="policy">
+                    @foreach(['Conditional' => 'Есть условия, как у OneMoment', 'Guaranteed' => 'Возврат гарантирован', 'ServiceDecides' => 'Решение за сервисом', 'DocumentsRequired' => 'Документы обязательны', 'Unknown' => 'Сведений недостаточно'] as $key => $title)
+                        @php($result = constant(\App\Nadoswap\AmlRefund::class.'::'.$key)->present($cards['onemoment']))
+                        <option value="{{ $key }}" data-label="{{ $result['label'] }}" data-score="{{ $result['score'] }}" data-bonus="{{ $result['bonus'] }}">{{ $title }}</option>
+                    @endforeach
+                </select>
+                <div aria-live="polite">
+                    <strong id="label">{{ $initial['label'] }}</strong>
+                    <output for="policy" id="score">TrustScore {{ $initial['score'] }} · бонус +{{ $initial['bonus'] }}</output>
+                </div>
+                <small id="context">Исключение для высокого риска приведено в первой строке таблицы.</small>
+            </details>
+        </div>
+    </section>
+
     <aside id="cyber-money" aria-labelledby="cyber-title">
         <div class="kicker">Дополнительная находка · обратный случай</div>
         <div class="section-head">
@@ -228,30 +283,6 @@
             По восстановленной формуле этот признак даёт +4. Если убрать только этот бонус, получится {{ $cyberEstimate['trust_score'] }}.
             Тот же код снимает бонус и сохраняет подпись «решает сервис». Это отдельный пример. В список четырёх правок он не входит.</p>
     </aside>
-
-    <section class="fix">
-        <div>
-            <h2>Одно решение для подписи и балла</h2>
-            <p>Сейчас подпись и бонус зависят от разных полей. В четырёх карточках частный случай превратился в общее обещание.</p>
-            <p>После проверки правил сохраняем одно условие возврата. Только гарантия даёт +4 и подпись «Вернут без документов». Если есть ограничения, показываем их рядом со ссылкой на правила.</p>
-            <p class="note">В примере меняется только вклад возврата. Остальные составляющие TrustScore остаются прежними.</p>
-        </div>
-        <div class="demo">
-            <label for="policy" class="kicker">OneMoment · проверка исправления</label>
-            <select class="report-select" id="policy">
-                @foreach(['Conditional' => 'Есть условия, как у OneMoment', 'Guaranteed' => 'Возврат гарантирован', 'ServiceDecides' => 'Решение за сервисом', 'DocumentsRequired' => 'Документы обязательны', 'Unknown' => 'Сведений недостаточно'] as $key => $title)
-                    @php($result = constant(\App\Nadoswap\AmlRefund::class.'::'.$key)->present($cards['onemoment']))
-                    <option value="{{ $key }}" data-label="{{ $result['label'] }}" data-score="{{ $result['score'] }}" data-bonus="{{ $result['bonus'] }}">{{ $title }}</option>
-                @endforeach
-            </select>
-            @php($initial = $reviews['onemoment']['policy']->present($cards['onemoment']))
-            <div aria-live="polite">
-                <strong id="label">{{ $initial['label'] }}</strong>
-                <output for="policy" id="score">TrustScore {{ $initial['score'] }} · бонус +{{ $initial['bonus'] }}</output>
-            </div>
-            <small id="context">Исключение для высокого риска приведено в первой строке таблицы.</small>
-        </div>
-    </section>
 
     @include('solution-steps')
 
