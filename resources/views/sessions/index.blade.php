@@ -9,7 +9,9 @@
         @if($archive ?? false)<a class="download" href="{{ $archive }}" download>Скачать архив ↓</a>@endif
     </div>
     <p>В диалогах оставлены запросы и ответы по проекту. Выберите тему, чтобы перейти к нужной части разговора.</p>
-    @if($archive ?? false)
+    @if($isStaticExport ?? false)
+        <p class="desc">В архиве все {{ count($sessions) }} опубликованных диалогов. Для каждого есть Markdown для чтения и JSONL для обработки.</p>
+    @elseif($archive ?? false)
         <p class="desc">В ZIP входят {{ count($sessions) }} исходных JSONL без редактирования. Они содержат служебные записи и локальные пути. Проверьте архив перед передачей другим людям.</p>
     @endif
     <div class="tools">

@@ -12,7 +12,11 @@
         <span class="tag" data-source="{{ $entry['source'] }}">{{ $entry['source'] }}</span>
         <span>{{ date('d.m.Y', strtotime($entry['date'])) }}</span><span>{{ $entry['id'] }}</span>
     </div>
-    @if($archive ?? false)<p class="desc">На странице показана подборка реплик. В ZIP находится полный исходный файл со служебными данными.</p>@endif
+    @if($isStaticExport ?? false)
+        <p class="desc">В архиве опубликованная переписка в форматах Markdown и JSONL.</p>
+    @elseif($archive ?? false)
+        <p class="desc">На странице показана подборка реплик. В ZIP находится полный исходный файл со служебными данными.</p>
+    @endif
     <nav class="topics" aria-label="Темы диалога">
         @foreach($entry['parts'] as $n => $part)<a href="#part-{{ $n }}">{{ $part }}</a>@endforeach
     </nav>

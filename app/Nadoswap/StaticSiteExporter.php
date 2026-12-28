@@ -8,6 +8,8 @@ use App\Http\Controllers\ExchangerSnapshotController;
 use App\Http\Controllers\ResearchSessionController;
 use Illuminate\Support\Facades\File;
 use InvalidArgumentException;
+use RuntimeException;
+use ZipArchive;
 
 class StaticSiteExporter
 {
@@ -48,23 +50,35 @@ class StaticSiteExporter
 
         $research = app(ResearchSessionController::class);
         $sessions = $research->sessions();
+        $archiveFiles = [];
         $pages[] = 'sessions/index.html';
         $totalBytes += $this->writeFile($resolvedOutputDir.'/sessions/index.html', view('sessions.index', [
             'activeNav' => 'sessions',
             'sessions' => $sessions,
+            'isStaticExport' => true,
+            'archive' => './nadoswap-sessions.zip',
             'navUrls' => $this->navUrls(depth: 1),
         ])->render());
 
         foreach ($sessions as $key => $entry) {
+            $messages = $research->messages($key);
+            $files = $this->publicSessionFiles($entry, $messages);
+            $archiveFiles += $files;
+            $totalBytes += $this->writeArchive($resolvedOutputDir."/sessions/{$key}/session-{$key}.zip", $files);
+
             $page = "sessions/{$key}/index.html";
             $pages[] = $page;
             $totalBytes += $this->writeFile($resolvedOutputDir.'/'.$page, view('sessions.show', [
                 'activeNav' => 'sessions',
                 'entry' => $entry,
-                'messages' => $research->messages($key),
+                'messages' => $messages,
+                'isStaticExport' => true,
+                'archive' => "./session-{$key}.zip",
                 'navUrls' => $this->navUrls(depth: 2),
             ])->render());
         }
+
+        $totalBytes += $this->writeArchive($resolvedOutputDir.'/sessions/nadoswap-sessions.zip', $archiveFiles);
 
         foreach (['repositories', 'multi-model-analysis'] as $view) {
             $page = $view.'/index.html';
@@ -159,6 +173,46 @@ class StaticSiteExporter
         }
 
         return $urls;
+    }
+
+    /** Build downloads exclusively from the public dialogue shown on the page. */
+    private function publicSessionFiles(array $entry, array $messages): array
+    {
+        $name = $entry['source'].'/'.$entry['id'];
+        $markdown = "# {$entry['title']}\n\n{$entry['source']} · {$entry['date']} · {$entry['id']}\n";
+        $jsonl = '';
+        foreach ($messages as $message) {
+            if ($message['part']) {
+                $markdown .= "\n## {$message['part']}\n";
+            }
+            $author = $message['role'] === 'user' ? 'Пользователь' : $entry['source'];
+            $markdown .= "\n### {$author}\n\n{$message['text']}\n";
+            $jsonl .= json_encode($message, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n";
+        }
+
+        return [$name.'.md' => $markdown, $name.'.jsonl' => $jsonl];
+    }
+
+    /** @param array<string, string> $files */
+    private function writeArchive(string $path, array $files): int
+    {
+        File::ensureDirectoryExists(dirname($path));
+        $zip = new ZipArchive;
+        if ($zip->open($path, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+            throw new RuntimeException("Не удалось создать архив {$path}");
+        }
+
+        foreach ($files as $name => $contents) {
+            // A fixed timestamp keeps unchanged archives stable across exports.
+            if (! $zip->addFromString($name, $contents) || ! $zip->setMtimeName($name, 946684800)) {
+                throw new RuntimeException("Не удалось добавить {$name} в архив {$path}");
+            }
+        }
+        if (! $zip->close()) {
+            throw new RuntimeException("Не удалось сохранить архив {$path}");
+        }
+
+        return (int) File::size($path);
     }
 
     private function copyPublicAssets(string $outputDir): int
