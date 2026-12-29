@@ -581,40 +581,83 @@
     .lightbox__nav--prev { left: 18px; }
     .lightbox__nav--next { right: 18px; }
 
-    /* Gauge gradient preview strip */
-    .gauge-strip {
-        margin: 12px 0 14px;
-        padding: 12px 14px;
-        border-radius: 9px;
-        background: var(--surface-alt);
+    .gauge-control {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 8px 12px;
+        margin-top: 18px;
+        font-size: 14px;
+    }
+    .gauge-control label { grid-column: 1 / -1; }
+    .gauge-control input {
+        width: 100%;
+        margin: 0;
+        accent-color: #915015;
+        cursor: pointer;
+    }
+    .gauge-comparison {
+        --angle: 138.6deg;
+        --tone: #00b774;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 154px), 1fr));
+        gap: 10px;
+        margin: 16px 0;
+    }
+    .gauge-example {
+        padding: 14px 10px;
         border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface-alt);
+        text-align: center;
+        font-size: 14px;
+        line-height: 1.45;
     }
-    .gauge-strip__bar {
-        position: relative;
-        height: 12px;
-        border-radius: 999px;
-        background: linear-gradient(90deg, #ff0000 0%, #ff612a 22.6%, #bcd700 50%, #0097ff 75%, #00d53f 100%);
-    }
-    .gauge-strip__marker {
-        position: absolute;
-        top: 50%;
-        left: 77%;
-        transform: translate(-50%, -50%);
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        background: #ffffff;
-        border: 3px solid #28282d;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-    }
-    .gauge-strip__stops {
-        display: flex;
-        justify-content: space-between;
-        gap: 6px;
-        margin-top: 8px;
-        font-family: var(--font-mono);
-        font-size: 11.5px;
+    .gauge-example small {
+        display: block;
         color: var(--muted);
+        font-size: 13px;
+        margin-top: 6px;
+    }
+    .gauge-dial {
+        position: relative;
+        width: min(92%, 190px);
+        aspect-ratio: 2;
+        margin: 18px auto 10px;
+        display: grid;
+        align-items: end;
+        font: bold clamp(20px, 4vw, 28px)/1 var(--font-mono);
+        --arc: #ff0000, #ff612a 40.68deg, #bcd700 90deg, #0097ff 135deg, #00d53f 180deg;
+    }
+    .gauge-dial--solid {
+        --arc: var(--tone) 0deg 180deg;
+    }
+    .gauge-dial--levels {
+        --arc: #e45048 0deg 63deg, #f69340 63deg 126deg, #00b774 126deg 153deg, #00734b 153deg 180deg;
+    }
+    .gauge-dial::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: conic-gradient(from 270deg at 50% 100%, var(--arc));
+        mask: radial-gradient(circle at 50% 100%, transparent 59%, black 59.5% 70%, transparent 70.7%);
+    }
+    .gauge-dial:not(.gauge-dial--levels)::before {
+        background: conic-gradient(from 270deg at 50% 100%, transparent var(--angle), #deddd6 var(--angle)),
+                    conic-gradient(from 270deg at 50% 100%, var(--arc));
+    }
+    .gauge-dial::after {
+        content: "";
+        position: absolute;
+        left: calc(50% - 46% * cos(var(--angle)));
+        bottom: calc(92% * sin(var(--angle)));
+        transform: translate(-50%, 50%);
+        width: 11%;
+        aspect-ratio: 1;
+        box-sizing: border-box;
+        border: 2px solid #28282d;
+        border-radius: 50%;
+        background: white;
     }
     .shot-grid--single {
         grid-template-columns: minmax(0, 420px);
@@ -1215,16 +1258,30 @@
                     Шкала <code>TrustGauge</code> в блоке «Обзор надёжности» использует фиксированный 5-цветный градиент от <code>0</code> до <code>100</code>, который не совпадает с порогами уровней доверия Nadoswap (<code>35 / 70 / 85</code>) и визуально создаёт тревожное впечатление даже у обменников с высоким рейтингом (например, <a href="https://nadoswap.com/onemoment" target="_blank" rel="noopener">OneMoment</a>, 77 баллов — 6-е место в каталоге).
                 </p>
 
-                <div class="gauge-strip" aria-label="Градиент TrustGauge с отметкой 77">
-                    <div class="gauge-strip__bar">
-                        <span class="gauge-strip__marker" title="Позиция 77 баллов"></span>
+                <div class="gauge-control">
+                    <label for="gauge-score">Пример TrustScore · <strong><output for="gauge-score">77</output> из 100</strong></label>
+                    <span>0</span>
+                    <input id="gauge-score" type="range" min="0" max="100" step="1" value="77">
+                    <span>100</span>
+                </div>
+                <div class="gauge-comparison" role="group" aria-label="Сравнение шкал TrustScore">
+                    <div class="gauge-example">
+                        <strong>Сейчас</strong>
+                        <div class="gauge-dial">77</div>
+                        Градиент
+                        <small>Цвет плавно меняется без привязки к порогам доверия.</small>
                     </div>
-                    <div class="gauge-strip__stops">
-                        <span>0% #FF0000</span>
-                        <span>22.6% #FF612A</span>
-                        <span>50% #BCD700</span>
-                        <span>75% #0097FF (← 77)</span>
-                        <span>100% #00D53F</span>
+                    <div class="gauge-example">
+                        <strong>Вариант 1</strong>
+                        <div class="gauge-dial gauge-dial--solid">77</div>
+                        Один цвет
+                        <small>Вся активная дуга меняет цвет вместе с уровнем доверия.</small>
+                    </div>
+                    <div class="gauge-example">
+                        <strong>Вариант 2</strong>
+                        <div class="gauge-dial gauge-dial--levels">77</div>
+                        Цветовые зоны
+                        <small>Маркер показывает положение балла относительно порогов 35, 70 и 85.</small>
                     </div>
                 </div>
 
@@ -1253,7 +1310,7 @@
                 </div>
 
                 <div class="issue-verdict">
-                    <strong>Рекомендация:</strong> красить активную дугу одним цветом текущего уровня (<code>&lt; 35</code> красный, <code>35–69</code> оранжевый, <code>70+</code> зелёный) либо привязать остановки градиента к реальным порогам методики (<code>35 / 70 / 85</code>) без постороннего синего <code>#0097FF</code>.
+                    <strong>Рекомендация:</strong> красить активную дугу одним цветом текущего уровня (<code>&lt; 35</code> красный, <code>35–69</code> оранжевый, <code>70+</code> зелёный) либо привязать границы цветовых зон к реальным порогам методики (<code>35 / 70 / 85</code>) без постороннего синего <code>#0097FF</code>.
                 </div>
             </article>
 
@@ -1332,6 +1389,21 @@
 @push('scripts')
 <script>
     (() => {
+        const slider = document.getElementById('gauge-score');
+        const scoreOutput = document.querySelector('.gauge-control output');
+        const comparison = document.querySelector('.gauge-comparison');
+        const dials = comparison.querySelectorAll('.gauge-dial');
+        const updateGauges = () => {
+            const score = slider.valueAsNumber;
+            const tone = score < 35 ? '#e45048' : score < 70 ? '#f69340' : score < 85 ? '#00b774' : '#00734b';
+            comparison.style.setProperty('--angle', (score * 1.8) + 'deg');
+            comparison.style.setProperty('--tone', tone);
+            scoreOutput.value = slider.value;
+            dials.forEach((dial) => { dial.textContent = slider.value; });
+        };
+        slider.addEventListener('input', updateGauges);
+        updateGauges();
+
         const buttons = document.querySelectorAll('.filter-card[data-filter]');
         const groups = document.querySelectorAll('.priority-group[data-group]');
         const rows = document.querySelectorAll('.matrix-table tbody tr[data-priority]');
