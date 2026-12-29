@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="836" viewBox="0 0 360 418" font-family="Arial, sans-serif" fill="#28282d" font-size="14">
+  <defs>
+    <linearGradient id="edge" x2="1" y2="1">
+      <stop stop-color="#ed4599"/><stop offset=".45" stop-color="#9255f5"/><stop offset="1" stop-color="#ff5763"/>
+    </linearGradient>
+    <g id="field">
+      <rect width="312" height="94" rx="10" fill="#f3f4f8"/>
+      <rect x="170" y="29" width="130" height="36" rx="8" fill="#ebe6ff" stroke="#c6b9fa"/>
+      <path d="M278 45l5 5 5-5" stroke="#6949cd" stroke-width="2" fill="none"/>
+    </g>
+  </defs>
+  <rect width="360" height="418" fill="white"/>
+  <rect x="9" y="9" width="342" height="400" rx="16" fill="white" stroke="url(#edge)" stroke-width="5"/>
+  <path d="M12 54V25Q12 12 25 12H180V54Z" fill="#f3f4f8"/>
+  <text x="96" y="38" text-anchor="middle" fill="#646571">Онлайн</text>
+  <text x="264" y="38" text-anchor="middle" font-weight="bold">Наличные</text>
+  <use href="#field" x="24" y="66"/>
+  <use href="#field" x="24" y="170"/>
+  <rect x="24" y="274" width="312" height="60" rx="10" fill="#f3f4f8"/>
+  <text x="38" y="87">Отдаю</text>
+  <text x="38" y="191">Получаю</text>
+  <text x="38" y="295">Локация</text>
+  <g font-weight="bold" font-size="23" fill="#15192b">
+    <text x="38" y="121">700,00</text>
+    <text x="38" y="225">60 103,40</text>
+  </g>
+  <g fill="#6041bf" font-size="13">
+    <text x="204" y="118">USDT TRC20</text>
+    <text x="204" y="222">CASH RUB</text>
+  </g>
+  <g fill="#595e6c" font-size="13">
+    <text x="38" y="148">1 USDT TRC20 ≈ 85,862 RUB</text>
+    <text x="38" y="252">1 RUB ≈ 0,011647 USDT TRC20</text>
+  </g>
+  <text x="38" y="320" font-size="17">Москва, Россия</text>
+  <path d="M301 309l6 6 6-6" stroke="#28282d" stroke-width="2" fill="none"/>
+  <rect x="24" y="348" width="312" height="46" rx="10" fill="#28282d"/>
+  <text x="180" y="376" text-anchor="middle" fill="white" font-size="15">ОБМЕНЯТЬ</text>
+</svg>

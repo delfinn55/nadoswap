@@ -486,6 +486,31 @@
     }
 
     /* Lightbox Popup */
+    .mobile-comparison {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+        gap: 14px;
+    }
+    .mobile-comparison .shot-thumb {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 2;
+        gap: 0;
+        background: white;
+    }
+    .mobile-comparison .shot-thumb__cap {
+        background: var(--surface-alt);
+    }
+    .mobile-comparison .shot-thumb__frame {
+        aspect-ratio: auto;
+        border: 0;
+        padding-bottom: 36px;
+    }
+    .mobile-comparison .shot-thumb__frame img {
+        height: auto;
+        max-width: 400px;
+        margin: auto;
+    }
     .lightbox {
         position: fixed;
         inset: 0;
@@ -1180,39 +1205,41 @@
                     <li><strong>Блок «Обзор надёжности»:</strong> левая карточка со шкалой <code>TrustGauge</code> не вмещает контент рядом с правой колонкой счётчиков — маркер на дуге наезжает прямо на цифру <code>77</code>, а текст описания под вердиктом «Высокий уровень доверия» обрезается по правому краю (<code>…при неверной</code>, <code>…техническ</code>, <code>…и по</code>).</li>
                 </ul>
 
-                <div class="shot-grid">
-                    <button
-                        type="button"
-                        class="shot-thumb"
-                        data-lightbox-src="{{ $mobileExchangeImg }}"
-                        data-lightbox-caption="Виджет обмена «Наличные» на странице обменника: обрезаны суммы «Отдаю» / «Получаю», строки курса и город («Мо…»)."
-                    >
-                        <span class="shot-thumb__frame">
-                            <img src="{{ $mobileExchangeImg }}" alt="Обрезание сумм, курса и локации в виджете обмена на мобильном экране" loading="lazy">
-                            <span class="shot-thumb__zoom">Увеличить ↗</span>
-                        </span>
-                        <span class="shot-thumb__cap">
-                            <strong>Виджет обмена («Наличные»)</strong>
-                            Суммы, курс и город обрезаны справа
-                        </span>
-                    </button>
-
-                    <button
-                        type="button"
-                        class="shot-thumb"
-                        data-lightbox-src="{{ $mobileTrustImg }}"
-                        data-lightbox-caption="Блок «Обзор надёжности OneMoment»: маркер дуги TrustGauge наезжает на цифру 77, текст описания обрезается по правому краю."
-                    >
-                        <span class="shot-thumb__frame">
-                            <img src="{{ $mobileTrustImg }}" alt="Наложение маркера на цифру 77 и обрезание текста в блоке Обзор надёжности" loading="lazy">
-                            <span class="shot-thumb__zoom">Увеличить ↗</span>
-                        </span>
-                        <span class="shot-thumb__cap">
-                            <strong>Блок «Обзор надёжности»</strong>
-                            Маркер наезжает на «77», описание обрезано справа
-                        </span>
-                    </button>
-                </div>
+                @foreach ([
+                    [
+                        'title' => 'Виджет обмена «Наличные»',
+                        'current' => $mobileExchangeImg,
+                        'proposal' => $assetsPrefix.'images/issues/mobile-exchange-proposal.svg',
+                        'problem' => 'Суммы, курс и город обрезаны справа.',
+                        'solution' => 'Поля идут друг под другом. Суммы, курс и город приведены для примера.',
+                    ],
+                    [
+                        'title' => 'Обзор надёжности OneMoment',
+                        'current' => $mobileTrustImg,
+                        'proposal' => $assetsPrefix.'images/issues/mobile-trust-proposal.svg',
+                        'problem' => 'Маркер наезжает на «77», описание обрезано справа.',
+                        'solution' => 'Балл по центру дуги. Описание занимает всю ширину, счётчики перенесены под него.',
+                    ],
+                ] as $example)
+                    <h4>{{ $example['title'] }}</h4>
+                    <div class="mobile-comparison">
+                        @foreach (['current' => 'Сейчас', 'proposal' => 'Предлагаемый макет'] as $key => $label)
+                            @php($detail = $example[$key === 'current' ? 'problem' : 'solution'])
+                            <button type="button" class="shot-thumb"
+                                data-lightbox-src="{{ $example[$key] }}"
+                                data-lightbox-caption="{{ $example['title'] }} · {{ $label }}. {{ $detail }}">
+                                <span class="shot-thumb__cap">
+                                    <strong>{{ $label }}</strong>
+                                    {{ $detail }}
+                                </span>
+                                <span class="shot-thumb__frame">
+                                    <img src="{{ $example[$key] }}" alt="{{ $example['title'] }} — {{ $label }}" loading="lazy">
+                                    <span class="shot-thumb__zoom">Увеличить ↗</span>
+                                </span>
+                            </button>
+                        @endforeach
+                    </div>
+                @endforeach
             </article>
         </div>
     </section>
